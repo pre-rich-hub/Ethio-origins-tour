@@ -74,7 +74,7 @@ export const translations = {
       description:
         "Journey through historic wonders, dramatic landscapes, and authentic cultural experiences across one of Africa's most diverse destinations.",
       exploreDestinations: 'Explore Destinations',
-      exploreTrip: 'Explore Trip',
+      exploreTrip: 'Explore Destination',
       exploreMore: 'Explore More',
     },
     why: {
@@ -237,7 +237,7 @@ export const translations = {
       continueExploring: 'Continue Exploring',
       moreDestinations: 'More destinations to consider',
       allDestinations: 'All destinations',
-      exploreTrip: 'Explore Trip',
+      exploreTrip: 'Explore Destination',
       ctaEyebrow: 'Begin Planning',
       ctaTitlePrefix: 'Let us shape the right route for',
       ctaDescription:
@@ -475,7 +475,7 @@ export const translations = {
       description:
         'Reisen Sie durch historische Wunder, dramatische Landschaften und authentische Kulturerlebnisse in einem der vielfältigsten Reiseziele Afrikas.',
       exploreDestinations: 'Reiseziele entdecken',
-      exploreTrip: 'Reise ansehen',
+      exploreTrip: 'Reiseziel entdecken',
       exploreMore: 'Mehr entdecken',
     },
     why: {
@@ -638,7 +638,7 @@ export const translations = {
       continueExploring: 'Weiter entdecken',
       moreDestinations: 'Weitere Reiseziele zum Erwägen',
       allDestinations: 'Alle Reiseziele',
-      exploreTrip: 'Reise entdecken',
+      exploreTrip: 'Reiseziel entdecken',
       ctaEyebrow: 'Planung beginnen',
       ctaTitlePrefix: 'Lassen Sie uns die passende Route gestalten für',
       ctaDescription:
@@ -876,7 +876,7 @@ export const translations = {
       description:
         'Viaja por maravillas históricas, paisajes dramáticos y experiencias culturales auténticas en uno de los destinos más diversos de África.',
       exploreDestinations: 'Explorar destinos',
-      exploreTrip: 'Explorar viaje',
+      exploreTrip: 'Explorar destino',
       exploreMore: 'Ver más',
     },
     why: {
@@ -1039,7 +1039,7 @@ export const translations = {
       continueExploring: 'Seguir explorando',
       moreDestinations: 'Más destinos para considerar',
       allDestinations: 'Todos los destinos',
-      exploreTrip: 'Explorar viaje',
+      exploreTrip: 'Explorar destino',
       ctaEyebrow: 'Comenzar planificación',
       ctaTitlePrefix: 'Permítenos diseñar la ruta adecuada para',
       ctaDescription:
@@ -1277,7 +1277,7 @@ export const translations = {
       description:
         "Parcourez des merveilles historiques, des paysages spectaculaires et des expériences culturelles authentiques dans l'une des destinations les plus diverses d'Afrique.",
       exploreDestinations: 'Explorer les destinations',
-      exploreTrip: 'Explorer le voyage',
+      exploreTrip: 'Découvrir la destination',
       exploreMore: 'Voir plus',
     },
     why: {
@@ -1440,7 +1440,7 @@ export const translations = {
       continueExploring: 'Continuer à explorer',
       moreDestinations: 'Autres destinations à considérer',
       allDestinations: 'Toutes les destinations',
-      exploreTrip: 'Explorer le voyage',
+      exploreTrip: 'Découvrir la destination',
       ctaEyebrow: 'Commencer la planification',
       ctaTitlePrefix: 'Laissez-nous créer le bon itinéraire pour',
       ctaDescription:

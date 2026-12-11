@@ -110,7 +110,6 @@ export function HomeGallery({ items }: { items: HomeGalleryImage[] }) {
               <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
                 {t.gallery.notes.map((note) => (
                   <div key={note} className="flex items-center gap-3">
-                    <span className="h-px w-10 bg-gold" />
                     <p className="font-sans text-[0.62rem] font-bold uppercase tracking-[0.22em] text-cream/70">
                       {note}
                     </p>

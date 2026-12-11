@@ -53,9 +53,7 @@ export function Hero() {
           <p
             className="mb-5 flex items-center justify-center gap-2 font-sans text-[0.66rem] uppercase tracking-[0.2em] text-gold sm:gap-3 sm:text-xs sm:tracking-luxe md:text-sm"
           >
-            <span className="h-px w-7 bg-gold/80 sm:w-10" />
             {t.hero.eyebrow}
-            <span className="h-px w-7 bg-gold/80 sm:w-10" />
           </p>
           <h1
             className="mx-auto max-w-[22rem] text-balance font-serif text-4xl font-medium leading-[0.98] text-cream min-[380px]:text-5xl sm:max-w-none sm:text-6xl md:text-7xl lg:text-8xl"
