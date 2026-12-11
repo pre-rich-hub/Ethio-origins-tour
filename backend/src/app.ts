@@ -16,12 +16,21 @@ import { healthRouter } from "./modules/health/health.routes.js";
 
 export const app = express();
 
+// Behind one reverse proxy (LiteSpeed on cPanel, Vercel's edge): use the
+// client IP it appends to X-Forwarded-For, not a spoofable leftmost value.
+app.set("trust proxy", 1);
+app.disable("x-powered-by");
+
+const allowedOrigins = env.FRONTEND_ORIGIN.split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(
   typeof helmet === "function" ? (helmet as any)() : (helmet as any).default(),
 );
 app.use(
   cors({
-    origin: env.FRONTEND_ORIGIN,
+    origin: allowedOrigins.length > 1 ? allowedOrigins : allowedOrigins[0],
     credentials: true,
   }),
 );
