@@ -34,7 +34,6 @@ export function DestinationDetailHero({
         className="absolute inset-0 z-0 size-full scale-105 object-cover"
       />
       <div className="absolute inset-0 z-0 bg-[linear-gradient(90deg,rgba(12,17,14,0.96)_0%,rgba(29,25,20,0.76)_48%,rgba(12,17,14,0.3)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 z-0 h-1/2 bg-gradient-to-t from-background via-background/45 to-transparent" />
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-7rem)] max-w-7xl flex-col justify-end px-4 pb-10 sm:px-6 md:px-8 md:pb-16">
         <Link

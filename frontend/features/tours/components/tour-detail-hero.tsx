@@ -34,7 +34,6 @@ export function TourDetailHero({ gallery, tour }: TourDetailHeroProps) {
         className="absolute inset-0 z-0 size-full object-cover"
       />
       <div className="absolute inset-0 z-0 bg-[linear-gradient(90deg,rgba(12,18,15,0.96)_0%,rgba(24,55,43,0.84)_48%,rgba(0,0,0,0.32)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 z-0 h-56 bg-gradient-to-t from-stone to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-12 sm:px-6 md:px-8 md:pb-16">
         <Link
