@@ -11,6 +11,7 @@ const widthsByPhoto: Record<string, number[]> = {
   'gondar-castle': [828, 1280],
   elephants: [828, 1280, 1536],
   'highland-lake': [828, 1280, 1600],
+  'story-guide': [960, 1280],
   // Only small originals exist of these.
   geladas: [736],
   'omo-dancers': [736],

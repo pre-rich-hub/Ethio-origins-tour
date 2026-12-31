@@ -1,11 +1,8 @@
 'use client'
 
-import Image from '@/components/shared/site-image'
+import { HomePhoto } from '@/components/shared/home-photo'
 import { Reveal } from '@/components/shared/reveal'
 import { useLanguage } from '@/lib/i18n/language'
-
-const storyPhoto =
-  'https://res.cloudinary.com/divimnzxa/image/upload/f_auto,q_auto:good,w_1400/v1782422821/IMG-20260125-WA0025_fxc4nh.jpg'
 
 export function BrandStory() {
   const { t } = useLanguage()
@@ -15,8 +12,8 @@ export function BrandStory() {
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 lg:grid-cols-12 lg:gap-14">
         <Reveal effect="curtain" className="lg:col-span-5">
           <div className="relative h-[320px] overflow-hidden rounded-2xl bg-stone md:h-[460px]">
-            <Image
-              src={storyPhoto}
+            <HomePhoto
+              name="story-guide"
               alt="An Ethio Origins guide with two travelers at the edge of the Ethiopian highlands"
               fill
               sizes="(max-width: 640px) 80vw, (max-width: 1024px) 100vw, 42vw"
