@@ -33,6 +33,17 @@ fi
 renice -n 15 $$ > /dev/null 2>&1 || true
 export NEXT_TELEMETRY_DISABLED=1 UV_THREADPOOL_SIZE=2 TOKIO_WORKER_THREADS=2 RAYON_NUM_THREADS=2
 unset HOSTNAME PORT || true
+# The hosting shell caps address space; without this flag every WebAssembly
+# instance (fetch, webpack hashing) reserves ~10 GB of it and fails.
+export NODE_OPTIONS=--disable-wasm-trap-handler
+
+TEST_PID=
+cleanup() {
+  [ -z "$TEST_PID" ] || kill "$TEST_PID" 2>/dev/null || true
+  # The build rewrites these; cPanel refuses to deploy a modified checkout.
+  git -C "$SRC" checkout -q -- frontend/next-env.d.ts frontend/tsconfig.json 2>/dev/null || true
+}
+trap cleanup EXIT
 
 step "Commit $(git -C "$SRC" rev-parse --short HEAD 2>/dev/null || echo unknown), node $(node -v)"
 test -f "$LIVE/app.cjs"
@@ -40,11 +51,12 @@ test -f "$LIVE/.env.production"
 
 cd "$SRC/frontend"
 cp "$LIVE/.env.production" .env.production
+step "Limits: address space $(ulimit -v) KB, data $(ulimit -d) KB, processes $(ulimit -u)"
 step "Installing packages"
 NODE_ENV=development npm install --no-save --no-audit --no-fund --maxsockets=3
 step "Building"
 rm -rf .next
-LOW_MEMORY_BUILD=1 NODE_ENV=production NODE_OPTIONS=--max-old-space-size=900 \
+LOW_MEMORY_BUILD=1 NODE_ENV=production NODE_OPTIONS="$NODE_OPTIONS --max-old-space-size=900" \
   node node_modules/next/dist/bin/next build --webpack
 test -f .next/standalone/server.js
 
@@ -61,7 +73,6 @@ BUILD_ID=$(cat "$NEW/.next/BUILD_ID")
 step "Testing build $BUILD_ID before it goes live"
 (cd "$NEW" && exec env PORT="$PORT_TEST" NODE_ENV=production node app.cjs 9>&-) > "$LOGDIR/test-server.log" 2>&1 &
 TEST_PID=$!
-trap 'kill $TEST_PID 2>/dev/null || true' EXIT
 for _ in $(seq 30); do
   curl -s -o /dev/null -m 3 "http://127.0.0.1:$PORT_TEST/robots.txt" && break
   sleep 1
@@ -94,5 +105,4 @@ if [ "$ok" != 1 ]; then
   step "ROLLED BACK"
   exit 1
 fi
-git -C "$SRC" checkout -q -- frontend/next-env.d.ts frontend/tsconfig.json 2>/dev/null || true
 step "DONE: build $BUILD_ID is live"
