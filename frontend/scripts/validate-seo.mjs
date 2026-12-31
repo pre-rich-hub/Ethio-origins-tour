@@ -128,6 +128,7 @@ function publicRouteSet({ tours, destinations, tourCategories, posts, isPublishe
     '/gallery',
     '/terms',
     '/privacy',
+    '/photo-credits',
     '/tours',
     '/login',
     '/admin',

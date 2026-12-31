@@ -595,6 +595,9 @@ export function SiteFooter() {
             <a href="/privacy" className="font-sans text-sm text-cream/60 transition-colors hover:text-cream">
               {t.footer.privacy}
             </a>
+            <a href="/photo-credits" className="font-sans text-sm text-cream/60 transition-colors hover:text-cream">
+              {t.footer.photoCredits}
+            </a>
           </div>
         </div>
       </div>

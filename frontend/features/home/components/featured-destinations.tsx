@@ -1,16 +1,16 @@
 'use client'
 
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SectionHeading } from '@/components/shared/section-heading'
 import type { Destination } from '@/features/destinations'
 import { trackSeoEvent } from '@/lib/analytics/events'
 import { useLanguage } from '@/lib/i18n/language'
 import { cloudinaryImage, cloudinaryTransforms } from '@/lib/images/cloudinary'
 
-const AUTOPLAY_INTERVAL_MS = 4500
+const AUTOPLAY_INTERVAL_MS = 1000
 
 const featuredDestinationSlugs = [
   'lalibela',
@@ -36,71 +36,61 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
   ).slice(0, 6)
 
   const scrollerRef = useRef<HTMLDivElement>(null)
-  const [canScrollPrev, setCanScrollPrev] = useState(false)
-  const [canScrollNext, setCanScrollNext] = useState(false)
+  const count = visibleDestinations.length
+  const [playing, setPlaying] = useState(true)
 
-  const updateScrollState = useCallback(() => {
+  // The cards are on the page twice, so the row can keep moving in one direction:
+  // once it reaches the second set it jumps back to the same card in the first set.
+  const step = (direction: 1 | -1) => {
     const el = scrollerRef.current
-    if (!el) return
-    setCanScrollPrev(el.scrollLeft > 4)
-    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
-  }, [])
+    const cards = el?.querySelectorAll<HTMLElement>('a')
+    if (!el || !cards || cards.length <= count) return
 
-  useEffect(() => {
-    const el = scrollerRef.current
-    if (!el) return
-    updateScrollState()
-    el.addEventListener('scroll', updateScrollState, { passive: true })
-    window.addEventListener('resize', updateScrollState)
-    return () => {
-      el.removeEventListener('scroll', updateScrollState)
-      window.removeEventListener('resize', updateScrollState)
-    }
-  }, [updateScrollState, visibleDestinations.length])
-
-  const scrollByCard = (direction: 1 | -1) => {
-    const el = scrollerRef.current
-    if (!el) return
-    const card = el.querySelector<HTMLElement>('a')
-    const step = card ? card.offsetWidth + 24 : el.clientWidth * 0.8
-    el.scrollBy({ left: direction * step, behavior: 'smooth' })
+    const cardStep = cards[1].offsetLeft - cards[0].offsetLeft
+    let index = Math.round(el.scrollLeft / cardStep)
+    if (direction === 1 && index >= count) index -= count
+    if (direction === -1 && index <= 0) index += count
+    el.scrollTo({ left: index * cardStep, behavior: 'instant' })
+    el.scrollTo({ left: (index + direction) * cardStep, behavior: 'smooth' })
   }
 
-  // Auto-advance the carousel; pauses on hover, focus, touch, off-screen,
-  // hidden tab, and for visitors who prefer reduced motion.
+  // Moves on every second. Rests only while a visitor swipes or tabs through the
+  // cards, off screen, in a hidden tab, and for visitors who prefer reduced motion.
   const pausedRef = useRef(false)
-  const visibleRef = useRef(false)
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     const el = scrollerRef.current
-    if (!el) return
+    if (!el || !playing) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    let visible = false
     const observer = new IntersectionObserver(
       ([entry]) => {
-        visibleRef.current = entry.isIntersecting
+        visible = entry.isIntersecting
       },
-      { threshold: 0.4 },
+      { threshold: 0.2 },
     )
     observer.observe(el)
 
     const id = setInterval(() => {
-      if (pausedRef.current || !visibleRef.current || document.hidden) return
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4
-      if (atEnd) {
-        el.scrollTo({ left: 0, behavior: 'smooth' })
-      } else {
-        scrollByCard(1)
-      }
+      if (pausedRef.current || !visible || document.hidden) return
+      step(1)
     }, AUTOPLAY_INTERVAL_MS)
 
     return () => {
       clearInterval(id)
       observer.disconnect()
-      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current)
     }
-  }, [visibleDestinations.length])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [count, playing])
+
+  useEffect(
+    () => () => {
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current)
+    },
+    [],
+  )
 
   const pauseAutoplay = () => {
     if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current)
@@ -114,7 +104,7 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
   }
 
   const arrowClass =
-    'inline-flex size-11 items-center justify-center border border-cream/40 text-cream transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-30'
+    'inline-flex size-11 items-center justify-center border border-cream/40 text-cream transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold'
 
   return (
     <section
@@ -139,18 +129,29 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
         </div>
 
         <div
-          onMouseEnter={pauseAutoplay}
-          onMouseLeave={() => resumeAutoplay()}
-          onFocusCapture={pauseAutoplay}
+          onFocusCapture={(event) => {
+            if (event.target.matches(':focus-visible')) pauseAutoplay()
+          }}
           onBlurCapture={() => resumeAutoplay()}
           onTouchStart={pauseAutoplay}
-          onTouchEnd={() => resumeAutoplay(6000)}
+          onTouchEnd={() => resumeAutoplay(2000)}
         >
-        <div className="mt-10 hidden justify-end gap-3 md:mt-12 md:flex">
+        <div className="mt-10 flex justify-end gap-3 md:mt-12">
           <button
             type="button"
-            onClick={() => scrollByCard(-1)}
-            disabled={!canScrollPrev}
+            onClick={() => setPlaying((value) => !value)}
+            aria-label={playing ? t.hero.pause : t.hero.play}
+            className={`${arrowClass} motion-reduce:hidden`}
+          >
+            {playing ? (
+              <Pause className="size-4" aria-hidden="true" />
+            ) : (
+              <Play className="size-4" aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => step(-1)}
             aria-label="Previous destinations"
             className={arrowClass}
           >
@@ -158,8 +159,7 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
           </button>
           <button
             type="button"
-            onClick={() => scrollByCard(1)}
-            disabled={!canScrollNext}
+            onClick={() => step(1)}
             aria-label="Next destinations"
             className={arrowClass}
           >
@@ -167,10 +167,12 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
           </button>
         </div>
 
-        <div ref={scrollerRef} className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 pt-2 [scrollbar-width:thin] [scrollbar-color:rgba(250,246,236,0.35)_transparent] md:mt-5 md:gap-6">
-          {visibleDestinations.map((d, index) => (
+        <div ref={scrollerRef} className="relative mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-6">
+          {[...visibleDestinations, ...visibleDestinations].map((d, index) => (
             <Link
-              key={d.name}
+              key={`${d.slug}-${index}`}
+              aria-hidden={index >= count || undefined}
+              tabIndex={index >= count ? -1 : undefined}
               href={`/destinations/${d.slug}`}
               onClick={() =>
                 trackSeoEvent('destination_card_clicked', {
@@ -179,7 +181,7 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
                 })
               }
               aria-label={`Open dedicated page for ${d.name}`}
-              className="group block h-[400px] min-w-[calc(100vw-2rem)] snap-center cursor-pointer touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold transition-transform duration-500 ease-out hover:-translate-y-1.5 sm:h-[440px] sm:min-w-[360px] lg:h-[480px] lg:min-w-[370px] xl:min-w-[390px]"
+              className="group block h-[400px] min-w-[calc(100vw-2rem)] snap-start cursor-pointer touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold transition-transform duration-500 ease-out hover:-translate-y-1.5 sm:h-[440px] sm:min-w-[360px] lg:h-[480px] lg:min-w-[370px] xl:min-w-[390px]"
             >
               <article
                 className="relative flex size-full overflow-hidden rounded-none border border-cream/18 bg-coffee shadow-2xl shadow-black/25 transition-colors duration-500 group-hover:border-gold/60"
@@ -195,7 +197,7 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
                 <div className="absolute inset-0 bg-coffee/0 transition-colors duration-500 group-hover:bg-coffee/10" />
                 <div className="absolute inset-x-5 top-5 z-10 flex items-start justify-between gap-3 sm:inset-x-6 sm:top-6">
                   <span className="font-serif text-2xl leading-none text-gold drop-shadow">
-                    {String(index + 1).padStart(2, '0')}
+                    {String((index % count) + 1).padStart(2, '0')}
                   </span>
                   {d.duration ? (
                     <span className="border border-cream/25 bg-black/35 px-3 py-1.5 font-sans text-[0.6rem] font-bold uppercase tracking-[0.16em] text-cream backdrop-blur-sm sm:text-[0.62rem]">

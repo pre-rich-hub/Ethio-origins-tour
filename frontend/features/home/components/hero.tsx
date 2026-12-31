@@ -6,20 +6,26 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, ChevronDown, Pause, Play } from 'lucide-react'
 import { trackSeoEvent } from '@/lib/analytics/events'
 import { useLanguage } from '@/lib/i18n/language'
+import { homePhotoLoader } from '@/lib/images/home-photos'
 
-// Scene names live in t.hero.scenes, in the same order.
 const heroFrames = [
   {
-    src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782244137/Ancient_Wonders_The_Monolithic_Rock-Cut_Church_of_Lalibela_Ethiopia_gh7iwx.jpg',
-    alt: 'Church of St. George carved into the rock at Lalibela',
+    src: '/images/home/lalibela.webp',
+    alt: 'Church of St. George in Lalibela at sunset, carved down into the rock',
     move: 'hero-push-in',
-    position: '50% 64%',
+    position: '50% 45%',
   },
   {
-    src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782373760/Day_trek_to_Simien_Mountain_m7u1xw.jpg',
-    alt: 'Gelada monkeys grazing below the Simien Mountains',
+    src: '/images/home/timkat.webp',
+    alt: 'Crowds in white gathered around the bath of Fasilides in Gondar for Timkat',
+    move: 'hero-pull-out',
+    position: '45% 50%',
+  },
+  {
+    src: '/images/home/simien.webp',
+    alt: 'Rock towers and deep valleys of the Simien Mountains',
     move: 'hero-pan-left',
-    position: '50% 55%',
+    position: '45% 55%',
   },
   {
     src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782422861/IMG-20260511-WA0023_l9w0jc.jpg',
@@ -28,10 +34,40 @@ const heroFrames = [
     position: '50% 76%',
   },
   {
+    src: '/images/home/erta-ale.webp',
+    alt: 'Glowing lava inside the crater of the Erta Ale volcano',
+    move: 'hero-push-in',
+    position: '50% 55%',
+  },
+  {
+    src: '/images/home/addis-ababa.webp',
+    alt: 'Addis Ababa at night with the Science Museum lit up',
+    move: 'hero-pan-right',
+    position: '50% 50%',
+  },
+  {
     src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782246561/Private_Omo_Valley_Tours_From_Addis_Ababa_xvpppa.jpg',
     alt: 'Dancers silhouetted at sunset in the Omo Valley',
     move: 'hero-pan-right',
     position: '50% 45%',
+  },
+  {
+    src: '/images/home/blue-nile-falls.webp',
+    alt: 'Blue Nile Falls with a rainbow in the spray',
+    move: 'hero-pull-out',
+    position: '60% 55%',
+  },
+  {
+    src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782373760/Day_trek_to_Simien_Mountain_m7u1xw.jpg',
+    alt: 'Gelada monkeys grazing below the Simien Mountains',
+    move: 'hero-pan-left',
+    position: '50% 55%',
+  },
+  {
+    src: '/images/home/harar.webp',
+    alt: 'Harar Gate lit up at night beside the Living Museum sign',
+    move: 'hero-push-in',
+    position: '65% 50%',
   },
   {
     src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782248872/4996249580453896_lrt6x7.jpg',
@@ -40,37 +76,55 @@ const heroFrames = [
     position: '50% 60%',
   },
   {
+    src: '/images/home/gondar.webp',
+    alt: 'Fasilides Castle in Gondar under a cloudy sky',
+    move: 'hero-push-in',
+    position: '50% 45%',
+  },
+  {
     src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782422791/IMG-20251228-WA0021_xliusy.jpg',
     alt: 'Lake winding between green hills in the Ethiopian highlands',
     move: 'hero-pan-left',
     position: '50% 50%',
   },
   {
-    src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782367798/Site_-_Fasil_Ghebbi_-_Gondar_1_ailinf.jpg',
-    alt: 'Royal castles of Fasil Ghebbi in Gondar seen from above',
-    move: 'hero-pull-out',
-    position: '50% 45%',
+    src: '/images/home/lake-assale.webp',
+    alt: 'Rock island mirrored in the salt water of Lake Assale at dusk',
+    move: 'hero-pan-right',
+    position: '35% 45%',
   },
 ]
 
+const SCENE_MS = 6000
+
 const heroLoader = ({ src, width }: ImageLoaderProps) =>
-  src.replace('/image/upload/', `/image/upload/f_auto,q_auto:good,w_${width},c_limit/`)
+  src.startsWith('/images/home/')
+    ? homePhotoLoader({ src, width })
+    : src.replace('/image/upload/', `/image/upload/f_auto,q_auto:good,w_${width},c_limit/`)
 
 export function Hero() {
   const { t } = useLanguage()
   const sectionRef = useRef<HTMLElement>(null)
-  // `run` changes on every step so the progress line restarts even on the same scene.
-  const [scene, setScene] = useState({ active: 0, previous: -1, run: 0 })
+  const [scene, setScene] = useState({ active: 0, previous: -1 })
   const [paused, setPaused] = useState(false)
   const [inView, setInView] = useState(true)
-  // Photos are requested one after another, each once the one before has arrived.
-  const [requested, setRequested] = useState(1)
+  // The film starts once the first photo has arrived. Only the current photo, the one
+  // fading out and the one coming next are on the page, so later photos load as needed.
+  const [started, setStarted] = useState(false)
   const loaded = useRef(new Set<number>())
+  const failed = useRef(new Set<number>())
+  const [upNext, setUpNext] = useState(1)
 
   const handleLoad = (index: number) => {
     loaded.current.add(index)
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    setRequested((count) => Math.max(count, Math.min(index + 2, heroFrames.length)))
+    setStarted(true)
+  }
+
+  const handleError = (index: number) => {
+    failed.current.add(index)
+    setStarted(true)
+    setUpNext((current) => (current === index ? (index + 1) % heroFrames.length : current))
   }
 
   useEffect(() => {
@@ -82,21 +136,26 @@ export function Hero() {
     return () => observer.disconnect()
   }, [])
 
-  const goTo = (index: number) =>
-    setScene((current) => ({
-      active: index,
-      previous: index === current.active ? current.previous : current.active,
-      run: current.run + 1,
-    }))
+  useEffect(() => {
+    if (!started || paused || !inView) return
 
-  // Skip photos that have not arrived yet instead of fading to an empty frame.
-  const advance = () => {
-    for (let step = 1; step < heroFrames.length; step += 1) {
-      const next = (scene.active + step) % heroFrames.length
-      if (next === 0 || loaded.current.has(next)) return goTo(next)
+    let timer: ReturnType<typeof setTimeout>
+    const advance = () => {
+      // Wait for a photo that is still on its way instead of fading to an empty frame.
+      if (document.hidden || !loaded.current.has(upNext)) {
+        timer = setTimeout(advance, 400)
+        return
+      }
+      let following = (upNext + 1) % heroFrames.length
+      while (failed.current.has(following) && following !== upNext) {
+        following = (following + 1) % heroFrames.length
+      }
+      setScene({ active: upNext, previous: scene.active })
+      setUpNext(following)
     }
-    goTo(scene.active)
-  }
+    timer = setTimeout(advance, SCENE_MS)
+    return () => clearTimeout(timer)
+  }, [started, paused, inView, scene, upNext])
 
   return (
     <section
@@ -106,8 +165,9 @@ export function Hero() {
     >
       <div className="absolute inset-0 z-0">
         {heroFrames.map((frame, index) => {
-          if (index >= requested) return null
           const isActive = index === scene.active
+          const isNext = started && index === upNext
+          if (!isActive && !isNext && index !== scene.previous) return null
           const isMoving = isActive || index === scene.previous
 
           return (
@@ -125,8 +185,9 @@ export function Hero() {
                 fill
                 priority={index === 0}
                 loading={index === 0 ? undefined : 'eager'}
-                sizes="100vw"
+                sizes="(max-width: 640px) 130vw, 100vw"
                 onLoad={() => handleLoad(index)}
+                onError={() => handleError(index)}
                 style={
                   { objectPosition: frame.position, '--hero-move': frame.move } as CSSProperties
                 }
@@ -136,8 +197,8 @@ export function Hero() {
           )
         })}
       </div>
-      <div className="absolute inset-0 z-[1] bg-black/40" />
-      <div className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_50%_52%,rgba(8,16,12,0.5)_0%,rgba(8,16,12,0.28)_45%,transparent_75%)]" />
+      <div className="absolute inset-0 z-[1] bg-black/20" />
+      <div className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_50%_52%,rgba(8,16,12,0.5)_0%,rgba(8,16,12,0.26)_42%,transparent_75%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-40 bg-gradient-to-b from-black/60 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-1/2 bg-gradient-to-t from-black/70 via-black/24 to-transparent" />
 
@@ -181,38 +242,6 @@ export function Hero() {
               {t.hero.secondaryCta}
             </a>
           </div>
-
-          <div className="mt-7 grid grid-cols-[2.25rem_auto_2.25rem] items-center justify-center gap-x-4 gap-y-2 motion-reduce:hidden sm:grid-cols-[11rem_auto_11rem]">
-            <span className="col-span-3 text-center font-serif text-sm text-cream/90 sm:col-span-1 sm:text-right sm:text-base">
-              {t.hero.scenes[scene.active]}
-            </span>
-            <span aria-hidden className="col-start-2 row-start-2 flex gap-1.5 sm:row-start-1">
-              {heroFrames.map((frame, index) => (
-                <span
-                  key={frame.src}
-                  className="h-0.5 w-4 overflow-hidden rounded-full bg-cream/30 sm:w-7"
-                >
-                  {requested > 1 && index === scene.active && (
-                    <span
-                      key={scene.run}
-                      onAnimationEnd={advance}
-                      className="hero-progress block size-full origin-left bg-gold"
-                    />
-                  )}
-                </span>
-              ))}
-            </span>
-            <span className="col-start-1 row-start-2 flex sm:col-start-3 sm:row-start-1">
-              <button
-                type="button"
-                onClick={() => setPaused((value) => !value)}
-                aria-label={paused ? t.hero.play : t.hero.pause}
-                className="inline-flex size-9 items-center justify-center rounded-full border border-cream/35 text-cream transition-colors hover:border-gold hover:text-gold"
-              >
-                {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
-              </button>
-            </span>
-          </div>
         </div>
       </div>
 
@@ -223,6 +252,14 @@ export function Hero() {
       >
         <ChevronDown className="size-7" />
       </a>
+      <button
+        type="button"
+        onClick={() => setPaused((value) => !value)}
+        aria-label={paused ? t.hero.play : t.hero.pause}
+        className="absolute bottom-3 left-1/2 z-10 ml-6 inline-flex size-10 items-center justify-center text-cream/50 transition-colors hover:text-gold motion-reduce:hidden sm:bottom-6"
+      >
+        {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
+      </button>
     </section>
   )
 }

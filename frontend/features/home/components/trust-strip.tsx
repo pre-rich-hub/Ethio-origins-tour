@@ -18,18 +18,18 @@ export function TrustStrip() {
   }))
 
   return (
-    <section id="trust" className="bg-forest py-16 md:py-20">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-10 px-6 lg:grid-cols-4">
+    <section id="trust" className="bg-forest py-6 md:py-7">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-5 px-6 lg:grid-cols-4">
         {translatedStats.map((s, i) => (
           <Reveal
             key={s.label}
             delay={i}
             className="flex flex-col items-center text-center"
           >
-            <span className="font-serif text-4xl font-medium text-gold md:text-5xl">
+            <span className="font-serif text-3xl font-medium leading-none text-gold md:text-4xl">
               {s.value}
             </span>
-            <span className="mt-2 font-sans text-xs uppercase tracking-widest text-cream/70 md:text-sm">
+            <span className="mt-1.5 font-sans text-[0.68rem] uppercase tracking-widest text-cream/70 md:text-xs">
               {s.label}
             </span>
           </Reveal>

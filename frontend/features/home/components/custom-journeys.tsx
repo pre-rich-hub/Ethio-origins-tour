@@ -9,7 +9,7 @@ import {
   UserRound,
 } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/language'
-import { cloudinaryImage, cloudinaryTransforms } from '@/lib/images/cloudinary'
+import { homePhotoLoader } from '@/lib/images/home-photos'
 
 const features = [
   {
@@ -54,14 +54,12 @@ export function CustomJourneys() {
     >
       <div className="absolute inset-0 z-0">
         <Image
-          src={cloudinaryImage(
-            'https://res.cloudinary.com/divimnzxa/image/upload/v1782244137/Ethiopia_h1whvn.jpg',
-            cloudinaryTransforms.hero,
-          )}
-          alt="Luxury safari camp overlooking the Ethiopian highlands at dusk"
+          loader={homePhotoLoader}
+          src="/images/home/gondar-palace.webp"
+          alt="Royal castles of Gondar in warm evening light"
           fill
           sizes="100vw"
-          className="size-full object-cover"
+          className="size-full object-cover object-[70%_40%]"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(24,55,43,0.96),rgba(31,77,58,0.82)_48%,rgba(0,0,0,0.42))]" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-coffee/80 to-transparent" />

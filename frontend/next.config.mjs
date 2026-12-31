@@ -134,6 +134,16 @@ const nextConfig = {
           },
         ],
       },
+      {
+        // Homepage photos: give a changed photo a new file name.
+        source: "/images/home/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=2592000",
+          },
+        ],
+      },
     ];
   },
   async redirects() {

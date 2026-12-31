@@ -55,7 +55,6 @@ export const translations = {
       primaryCta: 'Explore Tours',
       secondaryCta: 'Talk to Expert',
       scroll: 'Scroll down',
-      scenes: ['Lalibela', 'Simien Mountains', 'Wild Ethiopia', 'Omo Valley', 'Danakil Depression', 'The Highlands', 'Gondar'],
       pause: 'Pause slideshow',
       play: 'Play slideshow',
     },
@@ -188,6 +187,7 @@ export const translations = {
       rights: 'All rights reserved.',
       terms: 'Terms and Conditions',
       privacy: 'Privacy Policy',
+      photoCredits: 'Photo Credits',
     },
     destinationsPage: {
       heroBack: 'Back Home',
@@ -461,7 +461,6 @@ export const translations = {
       primaryCta: 'Touren entdecken',
       secondaryCta: 'Reise planen',
       scroll: 'Nach unten scrollen',
-      scenes: ['Lalibela', 'Simien-Gebirge', 'Wildes Äthiopien', 'Omo-Tal', 'Danakil-Senke', 'Das Hochland', 'Gondar'],
       pause: 'Diashow anhalten',
       play: 'Diashow abspielen',
     },
@@ -594,6 +593,7 @@ export const translations = {
       rights: 'Alle Rechte vorbehalten.',
       terms: 'Allgemeine Geschäftsbedingungen',
       privacy: 'Datenschutzrichtlinie',
+      photoCredits: 'Bildnachweise',
     },
     destinationsPage: {
       heroBack: 'Zurück zur Startseite',
@@ -867,7 +867,6 @@ export const translations = {
       primaryCta: 'Explorar tours',
       secondaryCta: 'Planifica tu viaje',
       scroll: 'Desplazarse hacia abajo',
-      scenes: ['Lalibela', 'Montañas Simien', 'Etiopía salvaje', 'Valle del Omo', 'Depresión de Danakil', 'Las tierras altas', 'Gondar'],
       pause: 'Pausar presentación',
       play: 'Reproducir presentación',
     },
@@ -1000,6 +999,7 @@ export const translations = {
       rights: 'Todos los derechos reservados.',
       terms: 'Términos y condiciones',
       privacy: 'Política de privacidad',
+      photoCredits: 'Créditos de las fotos',
     },
     destinationsPage: {
       heroBack: 'Volver al inicio',
@@ -1273,7 +1273,6 @@ export const translations = {
       primaryCta: 'Explorer les circuits',
       secondaryCta: 'Planifier votre voyage',
       scroll: 'Faire défiler',
-      scenes: ['Lalibela', 'Monts Simien', 'Éthiopie sauvage', 'Vallée de l’Omo', 'Dépression du Danakil', 'Les hauts plateaux', 'Gondar'],
       pause: 'Mettre le diaporama en pause',
       play: 'Lancer le diaporama',
     },
@@ -1406,6 +1405,7 @@ export const translations = {
       rights: 'Tous droits réservés.',
       terms: 'Conditions générales',
       privacy: 'Politique de confidentialité',
+      photoCredits: 'Crédits photo',
     },
     destinationsPage: {
       heroBack: "Retour à l'accueil",
