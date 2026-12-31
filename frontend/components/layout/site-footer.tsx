@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import {
   ArrowRight,
+  ChevronDown,
   Mail,
   MapPin,
   Phone,
@@ -55,31 +56,31 @@ const socialLinks: Array<{
   {
     label: 'Instagram',
     href: siteConfig.social.instagram,
-    color: '#E8B4CC',
+    color: '#D62976',
     icon: 'instagram',
   },
   {
     label: 'Facebook',
     href: siteConfig.social.facebook,
-    color: '#8AB4F8',
+    color: '#1877F2',
     icon: 'facebook',
   },
   {
     label: 'LinkedIn',
     href: siteConfig.social.linkedin,
-    color: '#8CC8FF',
+    color: '#0A66C2',
     icon: 'linkedin',
   },
   {
     label: 'YouTube',
     href: siteConfig.social.youtube,
-    color: '#FF6B6B',
+    color: '#FF0000',
     icon: 'youtube',
   },
   {
     label: 'TikTok',
     href: siteConfig.social.tiktok,
-    color: '#69F0E5',
+    color: '#111111',
     icon: 'tiktok',
   },
 ]
@@ -282,6 +283,8 @@ export function SiteFooter() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [feedback, setFeedback] = useState('')
   const [emailError, setEmailError] = useState('')
+  // On phones the link lists fold away; one opens at a time.
+  const [openColumn, setOpenColumn] = useState<string | null>(null)
   const [renderedAt, setRenderedAt] = useState(() => Date.now())
 
   async function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {
@@ -371,34 +374,36 @@ export function SiteFooter() {
   ]
 
   const linkClass =
-    'inline-block bg-[linear-gradient(var(--gold),var(--gold))] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat py-1 font-sans text-base font-light text-cream/80 transition-[background-size,color] duration-500 hover:bg-[length:100%_1px] hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold'
+    'inline-block bg-[linear-gradient(var(--gold),var(--gold))] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat py-1 font-sans text-sm font-light text-cream/80 transition-[background-size,color] duration-500 hover:bg-[length:100%_1px] hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold'
 
   return (
     <footer className="relative isolate overflow-hidden bg-forest text-cream">
       {/* Green-tinted mountains rising behind the lower part of the footer. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[34rem] opacity-30 mix-blend-luminosity [mask-image:linear-gradient(transparent,black_75%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-80 opacity-45 mix-blend-luminosity [mask-image:linear-gradient(transparent,black_85%)]"
       >
-        <HomePhoto name="simien" alt="" fill sizes="100vw" className="object-cover object-[50%_35%]" />
+        <HomePhoto name="simien" alt="" fill sizes="100vw" className="object-cover object-[50%_38%]" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-10 py-14 md:py-20 lg:grid-cols-2 lg:items-end lg:gap-20">
-          <div>
-            <Image
-              src="/brand/ethio-origin-logo-dark-transparent-2026.webp"
-              alt="Ethio Origins Ethiopia Tours"
-              width={420}
-              height={223}
-              className="h-28 w-auto object-contain md:h-32"
-            />
-            <p className="mt-6 max-w-md font-sans text-base font-light leading-relaxed text-cream/80">
-              {t.footer.description}
-            </p>
+      <div className="border-b border-cream/15">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex gap-2.5">
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={link.label}
+                className="flex size-11 items-center justify-center rounded-full bg-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                style={{ color: link.color }}
+              >
+                <SocialLogo icon={link.icon} />
+              </a>
+            ))}
           </div>
-
-          <form onSubmit={handleSubscribe} className="relative">
+          <form onSubmit={handleSubscribe} className="relative w-full md:max-w-lg">
             <label className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
               Company
               <input
@@ -407,27 +412,27 @@ export function SiteFooter() {
                 autoComplete="off"
               />
             </label>
-            <label htmlFor="footer-email" className="font-serif text-2xl font-medium text-cream md:text-3xl">
+            <label htmlFor="footer-email" className="sr-only">
               {t.footer.response}
             </label>
-            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end">
+            <div className="flex items-end gap-3">
               <input
                 id="footer-email"
                 type="email"
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder={t.footer.response}
                 required
                 maxLength={120}
                 aria-invalid={Boolean(emailError)}
                 aria-describedby={emailError ? 'footer-email-error' : undefined}
-                className="h-14 w-full shrink-0 border-0 sm:w-auto sm:min-w-0 sm:flex-1 border-b border-cream/40 bg-transparent font-sans text-base text-cream outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-cream/60 hover:border-cream/70 focus:border-gold focus:shadow-[0_1px_0_0_var(--gold)]"
+                className="h-12 min-w-0 flex-1 border-0 border-b border-cream/40 bg-transparent font-sans text-base text-cream outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-cream/60 hover:border-cream/70 focus:border-gold focus:shadow-[0_1px_0_0_var(--gold)]"
               />
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="group inline-flex h-14 items-center justify-center gap-3 rounded-sm bg-gold px-8 font-sans text-xs font-bold uppercase tracking-widest text-coffee transition-colors duration-500 hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold disabled:opacity-50"
+                className="group inline-flex h-12 shrink-0 items-center justify-center gap-3 rounded-sm bg-gold px-5 font-sans text-xs font-bold uppercase tracking-widest text-coffee transition-colors duration-500 hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold disabled:opacity-50"
               >
                 {status === 'loading' ? t.footer.subscribing || 'Subscribing...' : t.footer.subscribe}
                 <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1.5" />
@@ -449,26 +454,19 @@ export function SiteFooter() {
             ) : null}
           </form>
         </div>
+      </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-cream/15 py-12 md:py-16 lg:grid-cols-[1fr_1fr_1fr_1.35fr]">
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="font-serif text-2xl font-medium text-cream">{col.title}</h3>
-              <ul className="mt-4 space-y-1.5">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <a href={link.href} className={linkClass}>
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          <div className="col-span-2 sm:col-span-1">
-            <h3 className="font-serif text-2xl font-medium text-cream">{t.footer.contact}</h3>
-            <ul className="mt-4 space-y-1.5">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid gap-x-8 gap-y-7 pb-7 pt-8 sm:grid-cols-3 lg:pb-9 lg:pt-9 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
+          <div className="sm:col-span-3 lg:col-span-1">
+            <Image
+              src="/brand/ethio-origin-logo-dark-transparent-2026.webp"
+              alt="Ethio Origins Ethiopia Tours"
+              width={420}
+              height={223}
+              className="h-20 w-auto object-contain"
+            />
+            <ul className="mt-4 sm:max-lg:grid sm:max-lg:grid-cols-[auto_1fr] sm:max-lg:gap-x-10">
               {[
                 { icon: Phone, label: '+251 93 525 7197', href: 'tel:+251935257197' },
                 { icon: Phone, label: '+251 70 799 0306', href: 'tel:+251707990306' },
@@ -480,7 +478,7 @@ export function SiteFooter() {
                 },
               ].map((item) => (
                 <li key={item.label} className="flex items-start gap-3">
-                  <item.icon className="mt-2 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <item.icon className="mt-1.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                   <a
                     href={item.href}
                     target={item.href.startsWith('http') ? '_blank' : undefined}
@@ -492,52 +490,69 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={link.label}
-                  className="flex size-11 items-center justify-center rounded-full border border-cream/25 transition-colors duration-300 hover:border-gold hover:bg-cream/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                  style={{ color: link.color }}
-                >
-                  <SocialLogo icon={link.icon} />
-                </a>
-              ))}
-            </div>
+          </div>
+
+          <div className="contents">
+            {columns.map((col) => {
+              const isOpen = openColumn === col.title
+
+              return (
+                <div key={col.title} className="-mt-px border-y border-cream/15 max-sm:-mb-7 sm:mt-0 sm:border-0">
+                  <h3 className="font-serif text-xl font-medium text-cream">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenColumn(isOpen ? null : col.title)}
+                      className="flex h-13 w-full items-center justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold sm:hidden"
+                    >
+                      {col.title}
+                      <ChevronDown
+                        className={`size-5 text-gold transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    <span className="hidden sm:inline">{col.title}</span>
+                  </h3>
+                  <ul className={`pb-4 sm:mt-2 sm:block sm:pb-0 ${isOpen ? '' : 'hidden'}`}>
+                    {col.links.map((link) => (
+                      <li key={link.label}>
+                        <a href={link.href} className={linkClass}>
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            })}
           </div>
         </div>
 
-        <div className="border-t border-cream/15 py-12 md:py-14">
-          <h3 className="max-w-2xl font-serif text-2xl font-medium leading-tight text-cream md:text-3xl">
-            {t.footer.platformTitle}
-          </h3>
-          <div className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-coffee/15 sm:grid-cols-6 lg:grid-cols-5">
-            {partnerLinks.map((link, index) => (
+        <div className="grid gap-6 pb-7 pt-7 sm:border-t sm:border-cream/15 xl:grid-cols-[1fr_auto] xl:gap-12">
+          <div>
+            <h3 className="font-serif text-xl font-medium text-cream">{t.footer.platforms}</h3>
+            <div className="mt-3 grid grid-cols-6 gap-2 lg:grid-cols-5 [&>*:nth-child(-n+3)]:col-span-2 [&>*]:col-span-3 lg:[&>*]:!col-span-1">
+            {partnerLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`View Ethio Origins on ${link.label}`}
-                className={`flex h-20 items-center justify-center bg-white px-4 transition-colors duration-300 hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold lg:col-span-1 ${
-                  index < 3 ? 'sm:col-span-2' : 'sm:col-span-3'
-                } ${index === partnerLinks.length - 1 ? 'col-span-2' : ''}`}
+                className="flex h-14 items-center justify-center rounded-lg bg-white px-2 transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 <PartnerLogo brand={link.brand} />
               </a>
             ))}
+            </div>
           </div>
-
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <p className="font-sans text-sm text-cream/80">We accept</p>
-            <div className="flex flex-wrap gap-2">
+          <div>
+            <h3 className="font-serif text-xl font-medium text-cream">We accept</h3>
+            <div className="mt-3 grid grid-cols-4 gap-2 sm:flex">
               {(['paypal', 'visa', 'mastercard', 'amex'] as const).map((brand) => (
                 <span
                   key={brand}
-                  className={`flex h-9 w-16 items-center justify-center rounded px-2 ${
+                  className={`flex h-14 items-center justify-center rounded-lg sm:w-20 ${
                     brand === 'paypal'
                       ? 'bg-[#253B80]'
                       : brand === 'visa'
@@ -554,8 +569,8 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-cream/15 pb-28 pt-6 md:pb-10 lg:flex-row lg:items-center lg:justify-between">
-          <p className="font-sans text-sm text-cream/75">
+        <div className="flex flex-col gap-2.5 border-t border-cream/20 pb-6 pr-16 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pb-4 min-[1500px]:pr-0">
+          <p className="font-sans text-xs text-cream/75">
             © {new Date().getFullYear()} Ethio Origins Tours. {t.footer.rights}{' '}
             <span className="whitespace-nowrap">
               Built by{' '}
@@ -569,7 +584,7 @@ export function SiteFooter() {
               </a>
             </span>
           </p>
-          <div className="flex flex-wrap gap-x-7 gap-y-2 lg:pr-20">
+          <div className="flex flex-wrap gap-x-7 gap-y-2">
             {[
               { label: t.footer.terms, href: '/terms' },
               { label: t.footer.privacy, href: '/privacy' },
@@ -578,7 +593,7 @@ export function SiteFooter() {
               <a
                 key={link.href}
                 href={link.href}
-                className="font-sans text-sm text-cream/75 transition-colors hover:text-gold"
+                className="font-sans text-xs text-cream/75 transition-colors hover:text-gold"
               >
                 {link.label}
               </a>
