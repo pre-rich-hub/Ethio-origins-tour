@@ -14,6 +14,7 @@ export function PhotoCard({
   badge,
   title,
   detail,
+  note,
   description,
   delay = 0,
 }: {
@@ -25,6 +26,8 @@ export function PhotoCard({
   badge?: string
   title: string
   detail: string
+  /** Always visible, for example the price. */
+  note?: string
   description: string
   delay?: number
 }) {
@@ -54,15 +57,16 @@ export function PhotoCard({
 
         <div className="absolute inset-x-0 bottom-0 flex items-end gap-5 p-5 text-cream sm:p-7">
           <div className="min-w-0 max-w-lg flex-1">
-            <h3 className="font-serif text-[1.55rem] font-medium leading-tight text-cream drop-shadow sm:text-2xl">
+            <h3 className="line-clamp-3 font-serif text-[1.55rem] font-medium leading-tight text-cream drop-shadow sm:text-2xl">
               {title}
             </h3>
-            <p className="mt-2 font-sans text-xs uppercase tracking-wider text-gold drop-shadow">
+            <p className="mt-2 line-clamp-2 font-sans text-xs uppercase tracking-wider text-gold drop-shadow">
               {detail}
             </p>
+            {note ? <p className="mt-2 font-sans text-sm font-semibold text-cream">{note}</p> : null}
             <div className="grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-700 ease-out sm:grid-rows-[0fr] sm:opacity-0 sm:group-hover:grid-rows-[1fr] sm:group-hover:opacity-100 sm:group-focus-visible:grid-rows-[1fr] sm:group-focus-visible:opacity-100">
               <p className="overflow-hidden font-sans text-sm font-light leading-relaxed text-cream/86">
-                <span className="mt-3 line-clamp-2 sm:line-clamp-5">{description}</span>
+                <span className={`mt-3 line-clamp-2 ${note ? 'sm:line-clamp-3' : 'sm:line-clamp-5'}`}>{description}</span>
               </p>
             </div>
           </div>
