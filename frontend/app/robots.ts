@@ -1,6 +1,19 @@
 import type { MetadataRoute } from 'next'
 import { siteConfig } from '@/lib/seo/site-config'
 
+const aiCrawlers = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'Applebot-Extended',
+]
+
 export default function robots(): MetadataRoute.Robots {
   if (!siteConfig.publicIndexingAllowed) {
     return {
@@ -18,7 +31,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: '*',
+        // Named AI assistants follow the same rules as every other visitor.
+        userAgent: ['*', ...aiCrawlers],
         allow: '/',
         disallow: [
           '/api/',
@@ -27,8 +41,6 @@ export default function robots(): MetadataRoute.Robots {
           '/admin/',
           '/dashboard/',
           '/preview/',
-          '/*?gclid=',
-          '/*?utm_',
         ],
       },
     ],

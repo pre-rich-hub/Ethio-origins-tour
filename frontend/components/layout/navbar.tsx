@@ -80,13 +80,13 @@ const navTours: NavChild[] = [
   },
   {
     label: 'Debre Libanos Monastery',
-    href: '/tours/1-day-debre-libanos-portuguese-bridge-tour',
+    href: '/tours/1-day-debre-libanos-monastery-and-portuguese-bridge-excursion',
     meta: '1 Day',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782305234/Debre_Libanos_anvjli.jpg',
   },
   {
     label: 'Lalibela Christmas Festival',
-    href: '/tours/3-day-lalibela-genna-festival-tour',
+    href: '/tours/3-day-lalibela-christmas-genna-festival-tour',
     meta: '3 Days',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782365606/Africa___Church_of_St_George__Lalibela_Ethiopia_1_yw8f4i.jpg',
   },
@@ -104,7 +104,7 @@ const navTours: NavChild[] = [
   },
   {
     label: 'Omo Valley & Bale Mountains',
-    href: '/tours/10-day-omo-valley-bale-mountains-cultural-adventure',
+    href: '/tours/10-day-omo-valley-and-bale-mountains-cultural-adventure',
     meta: '10 Days',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782246561/40462096650629206_q68ntv.jpg',
   },

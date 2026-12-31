@@ -7,7 +7,10 @@ import { Navbar } from '@/components/layout/navbar'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { getBlogPostBySlug } from '@/lib/api/cms'
 import { cloudinaryImage, cloudinaryTransforms } from '@/lib/images/cloudinary'
+import { JsonLd } from '@/components/seo/json-ld'
 import { createMetadata } from '@/lib/seo/create-metadata'
+import { createBlogPostingSchema, createBreadcrumbSchema } from '@/lib/seo/schemas'
+import { searchDescription } from '@/lib/seo/search-text'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -28,8 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return createMetadata({
-    title: `${post.title} — Ethio Origins Tour Blog`,
-    description: post.excerpt,
+    title: post.title,
+    description: searchDescription(post.excerpt),
     canonicalPath: `/blog/${slug}`,
     primaryKeyword: 'Ethiopia Travel Guide',
     ogImage: post.image,
@@ -48,6 +51,22 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <main className="bg-background text-foreground">
       <Navbar />
+      <JsonLd
+        data={createBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog' },
+          { name: post.title, path: `/blog/${slug}` },
+        ])}
+      />
+      <JsonLd
+        data={createBlogPostingSchema({
+          description: searchDescription(post.excerpt),
+          image: post.image,
+          path: `/blog/${slug}`,
+          publishedAt: post.publishedAt,
+          title: post.title,
+        })}
+      />
 
       <section className="relative isolate overflow-hidden bg-forest pt-28 text-cream md:pt-36">
         <Image

@@ -464,9 +464,9 @@ const categoryQuality: Record<
     indexabilityReason: 'Commercial holiday-package intent with two relevant packages.',
   },
   'festival-tours': {
-    contentStatus: 'thin',
-    indexable: false,
-    indexabilityReason: 'Only one matching tour; hold from indexing until more festival content exists.',
+    contentStatus: 'complete',
+    indexable: true,
+    indexabilityReason: 'Several festival departures are published in the admin.',
   },
   'nature-adventure-tours': {
     contentStatus: 'complete',
@@ -479,9 +479,9 @@ const categoryQuality: Record<
     indexabilityReason: 'Regional commercial category with several southern Ethiopia packages.',
   },
   'nature-tours': {
-    contentStatus: 'partial',
-    indexable: false,
-    indexabilityReason: 'Overlaps adventure and wildlife categories; noindex until differentiated.',
+    contentStatus: 'complete',
+    indexable: true,
+    indexabilityReason: 'Many published nature tours.',
   },
   'nature-geological-tours': {
     contentStatus: 'complete',
@@ -489,9 +489,9 @@ const categoryQuality: Record<
     indexabilityReason: 'Primary broad Danakil/geological tour category with clear intent.',
   },
   'trekking-hiking-tours': {
-    contentStatus: 'thin',
-    indexable: false,
-    indexabilityReason: 'Only one matching package; noindex until trekking content expands.',
+    contentStatus: 'complete',
+    indexable: true,
+    indexabilityReason: 'Many published tours include trekking or hiking.',
   },
   'wildlife-tours': {
     contentStatus: 'complete',
@@ -509,9 +509,9 @@ const categoryQuality: Record<
     indexabilityReason: 'Many relevant tours can serve photography-aware travel intent.',
   },
   'birdwatching-tours': {
-    contentStatus: 'partial',
-    indexable: false,
-    indexabilityReason: 'Two matching tours but strong overlap with nature/wildlife pages.',
+    contentStatus: 'complete',
+    indexable: true,
+    indexabilityReason: 'Several published birdwatching tours.',
   },
   'city-tours': {
     contentStatus: 'complete',
@@ -519,9 +519,9 @@ const categoryQuality: Record<
     indexabilityReason: 'Two relevant city-tour packages with clear sightseeing intent.',
   },
   'addis-ababa-excursions': {
-    contentStatus: 'thin',
-    indexable: false,
-    indexabilityReason: 'Only one matching excursion; day-tours remains the stronger landing page.',
+    contentStatus: 'complete',
+    indexable: true,
+    indexabilityReason: 'Several published trips start in Addis Ababa.',
   },
   'unesco-heritage-tours': {
     contentStatus: 'complete',

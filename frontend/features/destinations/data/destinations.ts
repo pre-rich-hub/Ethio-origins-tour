@@ -1,3 +1,4 @@
+import { searchDescription } from '../../../lib/seo/search-text'
 import type { Destination, DestinationCategory } from '../types/destination'
 
 // Fallback asset used only when no approved destination-specific image exists yet.
@@ -435,16 +436,16 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782309635/Ethiopian_Museum_of_Science_ugmsqk.jpg',
     imageAlt: 'Addis Ababa market and city culture',
     relatedTourSlugs: [
-      '3-day-lalibela-genna-festival-tour',
+      '3-day-lalibela-christmas-genna-festival-tour',
       '20-day-ethiopia-historical-cultural-adventure',
-      '6-day-ethiopia-holiday-package',
-      '1-day-debre-libanos-portuguese-bridge-tour',
+      '6-day-ethiopia-holiday-package-tour',
+      '1-day-debre-libanos-monastery-and-portuguese-bridge-excursion',
       '5-day-lalibela-danakil-depression-tour',
       '3-day-harar-cultural-historical-tour',
       'addis-ababa-full-day-city-tour',
       'wonchi-crater-lake-day-tour',
       '5-day-ethiopia-historic-route-tour',
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
       '12-day-historic-north-omo-valley-tour',
     ],
   },
@@ -472,9 +473,9 @@ const destinationSeeds: DestinationSeed[] = [
     ],
     bestFor: 'History, architecture, faith heritage, and highland culture',
     relatedTourSlugs: [
-      '3-day-lalibela-genna-festival-tour',
+      '3-day-lalibela-christmas-genna-festival-tour',
       '20-day-ethiopia-historical-cultural-adventure',
-      '6-day-ethiopia-holiday-package',
+      '6-day-ethiopia-holiday-package-tour',
       '5-day-lalibela-danakil-depression-tour',
       '5-day-ethiopia-historic-route-tour',
       '12-day-historic-north-omo-valley-tour',
@@ -502,7 +503,7 @@ const destinationSeeds: DestinationSeed[] = [
     imageAlt: 'Gondar heritage route in northern Ethiopia',
     relatedTourSlugs: [
       '20-day-ethiopia-historical-cultural-adventure',
-      '6-day-ethiopia-holiday-package',
+      '6-day-ethiopia-holiday-package-tour',
       '5-day-ethiopia-historic-route-tour',
       '12-day-historic-north-omo-valley-tour',
     ],
@@ -541,7 +542,7 @@ const destinationSeeds: DestinationSeed[] = [
     region: 'Central Ethiopia',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782365607/Tiya_World_Heritage_Site_1_mskicc.jpg',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     ],
   },
   {
@@ -624,7 +625,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782365606/Africa___Church_of_St_George__Lalibela_Ethiopia_1_yw8f4i.jpg',
     imageAlt: 'Lalibela heritage route including St. George Church',
     relatedTourSlugs: [
-      '3-day-lalibela-genna-festival-tour',
+      '3-day-lalibela-christmas-genna-festival-tour',
     ],
   },
   {
@@ -636,7 +637,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782365605/Bole_Medhani_Alem_Saviour_of_the_world_Church__jkbj2f.jpg',
     imageAlt: 'Lalibela heritage route including Medhane Alem Church',
     relatedTourSlugs: [
-      '3-day-lalibela-genna-festival-tour',
+      '3-day-lalibela-christmas-genna-festival-tour',
     ],
   },
   {
@@ -648,7 +649,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782365605/Island_in_Lake_Tana_containing_monestary_Ethiopia_1_fufjqr.jpg',
     relatedTourSlugs: [
       '20-day-ethiopia-historical-cultural-adventure',
-      '6-day-ethiopia-holiday-package',
+      '6-day-ethiopia-holiday-package-tour',
       '5-day-ethiopia-historic-route-tour',
       '12-day-historic-north-omo-valley-tour',
     ],
@@ -663,7 +664,7 @@ const destinationSeeds: DestinationSeed[] = [
     primaryKeyword: 'Blue Nile Falls Tours',
     relatedTourSlugs: [
       '20-day-ethiopia-historical-cultural-adventure',
-      '6-day-ethiopia-holiday-package',
+      '6-day-ethiopia-holiday-package-tour',
       '12-day-historic-north-omo-valley-tour',
     ],
   },
@@ -733,7 +734,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782373033/Art_Print__Su_s_Abaya_Lake_at_sunrise_Arbaminch_Ethiopia_36x24in__kgs2br.jpg',
     imageAlt: 'Lake Chamo route near Arba Minch',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
       '12-day-historic-north-omo-valley-tour',
     ],
   },
@@ -758,7 +759,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782373033/lake_hawassa_gqzntl.jpg',
     imageAlt: 'Lake Hawassa and southern Ethiopia route',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     ],
   },
   {
@@ -818,7 +819,7 @@ const destinationSeeds: DestinationSeed[] = [
     ],
     bestFor: 'Wildlife, soft adventure, birding, and highland scenery',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     ],
     seoTitle: 'Bale Mountains Tours, Trekking & Wildlife',
     seoDescription: 'Explore Bale Mountains tours featuring trekking, wildlife, bird watching and dramatic highland landscapes in one of Ethiopia\'s major national parks.',
@@ -883,7 +884,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782373760/Discover_the_Untamed_Beauty_of_Mkomazi_National_oeptox.jpg',
     imageAlt: 'Omo Valley route near Mago National Park',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     ],
   },
   {
@@ -1030,7 +1031,7 @@ const destinationSeeds: DestinationSeed[] = [
     ],
     bestFor: 'Cultural immersion, photography, markets, and overland travel',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
       '12-day-historic-north-omo-valley-tour',
     ],
     seoTitle: 'Omo Valley Tours & Cultural Experiences',
@@ -1052,7 +1053,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782375190/Jinka_Ethiopia_zbbipi.jpg',
     imageAlt: 'Omo Valley route through Jinka',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
       '12-day-historic-north-omo-valley-tour',
     ],
   },
@@ -1065,7 +1066,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782375172/Hamer_man_at_a_bull_jumping_ceremony_near_Turmi_in_the_Omo_Valley_Ethiopia__zskgzu.jpg',
     imageAlt: 'Omo Valley route through Turmi',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
       '12-day-historic-north-omo-valley-tour',
     ],
   },
@@ -1078,7 +1079,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782375171/535083999491885120_o3th1x.jpg',
     imageAlt: 'Arba Minch route in southern Ethiopia',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
       '12-day-historic-north-omo-valley-tour',
     ],
   },
@@ -1091,7 +1092,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782375795/Dorze_Tribe_Ethiopia_ppus8s.jpg',
     imageAlt: 'Dorze cultural village route in Southern Ethiopia',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
       '12-day-historic-north-omo-valley-tour',
     ],
   },
@@ -1104,7 +1105,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782375795/Konso_Cultural_Landscape_pyrj7x.jpg',
     imageAlt: 'Southern Ethiopia cultural route through Konso',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
       '12-day-historic-north-omo-valley-tour',
     ],
   },
@@ -1135,7 +1136,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782409308/Blue_Nile_Ethiopia_xi94qy.jpg',
     relatedTourSlugs: [
       '20-day-ethiopia-historical-cultural-adventure',
-      '6-day-ethiopia-holiday-package',
+      '6-day-ethiopia-holiday-package-tour',
       '5-day-ethiopia-historic-route-tour',
       '12-day-historic-north-omo-valley-tour',
     ],
@@ -1194,7 +1195,7 @@ const destinationSeeds: DestinationSeed[] = [
     region: 'Amhara Region',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782409309/%E1%8A%A0%E1%8B%8D%E1%88%AB%E1%89%A3_%E1%89%A0%E1%88%81%E1%88%88%E1%89%B5_%E1%8C%88%E1%8C%BF_%E1%8A%A0%E1%88%AB%E1%89%A3_%E1%8B%AD%E1%88%8F%E1%89%BD%E1%8A%8B%E1%88%8D_%E1%8B%AD%E1%88%85_%E1%8A%90%E1%8B%8D_AWRA_AMBA_IS_AN_u8j7l6.jpg',
     relatedTourSlugs: [
-      '6-day-ethiopia-holiday-package',
+      '6-day-ethiopia-holiday-package-tour',
     ],
   },
   {
@@ -1205,7 +1206,7 @@ const destinationSeeds: DestinationSeed[] = [
     region: 'North Shewa',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782367798/Debre_Damo_Monastery_1_stbkmb.jpg',
     relatedTourSlugs: [
-      '1-day-debre-libanos-portuguese-bridge-tour',
+      '1-day-debre-libanos-monastery-and-portuguese-bridge-excursion',
     ],
   },
   {
@@ -1216,7 +1217,7 @@ const destinationSeeds: DestinationSeed[] = [
     region: 'North Shewa',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782305237/Portuguese_bridge_in_Ethiopia_lcrpjy.jpg',
     relatedTourSlugs: [
-      '1-day-debre-libanos-portuguese-bridge-tour',
+      '1-day-debre-libanos-monastery-and-portuguese-bridge-excursion',
     ],
   },
   {
@@ -1227,7 +1228,7 @@ const destinationSeeds: DestinationSeed[] = [
     region: 'North Shewa',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782420837/b1d1ef428ec22c684bfb91f85e21bdcc_ofk69q.jpg',
     relatedTourSlugs: [
-      '1-day-debre-libanos-portuguese-bridge-tour',
+      '1-day-debre-libanos-monastery-and-portuguese-bridge-excursion',
     ],
   },
   {
@@ -1343,7 +1344,7 @@ const destinationSeeds: DestinationSeed[] = [
     region: 'Central Ethiopia',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782418812/images_19_tbsm7z.jpg',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     ],
   },
 
@@ -1355,7 +1356,7 @@ const destinationSeeds: DestinationSeed[] = [
     region: 'Central Ethiopia',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782418810/b7629a45b4fddb499922b561f6d9e452_q7rlwp.jpg',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     ],
   },
   {
@@ -1367,7 +1368,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782418810/28dc268081262da536816558cda045b7_ptzzb1.jpg',
     imageAlt: 'Omo Valley route through Karo villages',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
       '12-day-historic-north-omo-valley-tour',
     ],
   },
@@ -1381,7 +1382,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782418810/b80708fa1e01b9c8a27a17cfa98d399d_wteen9.jpg',
     imageAlt: 'Omo Valley route through Nyangatom communities',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     ],
   },
   {
@@ -1393,7 +1394,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782418810/f07270bdea82c893b67f1591a22ad452_vfxody.jpg',
     imageAlt: 'Omo River route near Omorate',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     ],
   },
   {
@@ -1405,7 +1406,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782418810/ef68c3f54e3e53cc5c577c5861481054_i9vh0f.jpg',
     imageAlt: 'Omo Valley route through Dassanech communities',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     ],
   },
   {
@@ -1417,7 +1418,7 @@ const destinationSeeds: DestinationSeed[] = [
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782418811/1e495d865c921ec714a6292880d7a338_rjokov.jpg',
     imageAlt: 'Hawassa lake region in Southern Ethiopia',
     relatedTourSlugs: [
-      '10-day-omo-valley-bale-mountains-cultural-adventure',
+      '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     ],
   },
 ]
@@ -1458,7 +1459,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
       'Plan Addis Ababa city touring with museums, Entoto views, churches, Merkato, food stops and private Ethiopia tour connections.',
     primaryKeyword: 'Addis Ababa Travel Guide',
     secondaryKeywords: ['Addis Ababa City Tours', 'Addis Ababa Sightseeing Tour'],
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   gondar: {
     shortDescription:
@@ -1481,7 +1482,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Explore Gondar castles, Fasil Ghebbi, Debre Birhan Selassie Church and northern Ethiopia historic-route connections.',
     primaryKeyword: 'Gondar Historical Tours',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   aksum: {
     shortDescription:
@@ -1504,7 +1505,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Plan Axum heritage touring with stelae fields, archaeological sites, royal history and northern Ethiopia route connections.',
     primaryKeyword: 'Axum Tours Ethiopia',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   harar: {
     shortDescription:
@@ -1527,7 +1528,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Explore Harar cultural tours featuring Jugol, Harari homes, markets, museums, Dire Dawa and the Hyena Feeding Ceremony.',
     primaryKeyword: 'Harar Cultural Tours',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   'lake-tana': {
     shortDescription:
@@ -1550,7 +1551,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Plan Lake Tana boat tours from Bahir Dar with monastery visits and northern Ethiopia historic-route connections.',
     primaryKeyword: 'Lake Tana Monastery Tours',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   'blue-nile-falls': {
     shortDescription:
@@ -1573,7 +1574,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Visit Blue Nile Falls from Bahir Dar as part of northern Ethiopia tours with Lake Tana and Gondar route connections.',
     primaryKeyword: 'Blue Nile Falls Tours',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   'simien-mountains-national-park': {
     shortDescription:
@@ -1596,7 +1597,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Plan Simien Mountains tours with guided highland walks, wildlife viewing and northern Ethiopia route connections.',
     primaryKeyword: 'Simien Mountains Tours',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   'erta-ale': {
     shortDescription:
@@ -1619,7 +1620,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Plan Erta Ale volcano touring as part of supported Danakil Depression expeditions with Dallol and Afar desert routes.',
     primaryKeyword: 'Erta Ale Volcano Tour',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   dallol: {
     shortDescription:
@@ -1642,7 +1643,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Explore Dallol as part of supported Danakil Depression tours with salt flats, mineral formations and Afar desert routes.',
     primaryKeyword: 'Dallol Tour Ethiopia',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   jinka: {
     shortDescription:
@@ -1665,7 +1666,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Plan Jinka travel within Omo Valley tours including Ari village visits, Omo Valley Museum and Mago National Park access.',
     primaryKeyword: 'Jinka Omo Valley Tours',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   turmi: {
     shortDescription:
@@ -1688,7 +1689,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Plan Turmi visits within Omo Valley cultural tours featuring Hamer experiences and excursions to nearby communities.',
     primaryKeyword: 'Turmi Omo Valley Tours',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   'bahir-dar': {
     shortDescription:
@@ -1711,7 +1712,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Plan Bahir Dar touring with Lake Tana monasteries, Blue Nile Falls and northern Ethiopia historic-route connections.',
     primaryKeyword: 'Bahir Dar Tours',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
   'arba-minch': {
     shortDescription:
@@ -1734,7 +1735,7 @@ const destinationContentOverrides: Record<string, Partial<DestinationSeed>> = {
     seoDescription:
       'Plan Arba Minch travel within Southern Ethiopia tours including Lake Chamo, Dorze, Konso, Jinka and Omo Valley routes.',
     primaryKeyword: 'Arba Minch Tours',
-    contentStatus: 'partial',
+    contentStatus: 'complete',
   },
 }
 
@@ -1769,8 +1770,7 @@ function buildDestination(seed: DestinationSeed): Destination {
   const primaryKeyword = mergedSeed.primaryKeyword || `${mergedSeed.name} Tours`
   const title = mergedSeed.seoTitle || `${mergedSeed.name} Travel Information`
   const description =
-    mergedSeed.seoDescription ||
-    `${shortDescription} This page is available for itinerary context while detailed destination content is being reviewed.`
+    mergedSeed.seoDescription || searchDescription(shortDescription)
   const highlights =
     mergedSeed.highlights || categoryCopy.highlights(mergedSeed.name, mergedSeed.region)
   const itinerary =

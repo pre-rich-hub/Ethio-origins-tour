@@ -7,6 +7,8 @@ import {
   MapPin,
 } from 'lucide-react'
 import { Navbar } from '@/components/layout/navbar'
+import { JsonLd } from '@/components/seo/json-ld'
+import { createFounderSchema } from '@/lib/seo/schemas'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { FinalCta } from '@/components/shared/final-cta'
 import { createMetadata } from '@/lib/seo/create-metadata'
@@ -39,6 +41,7 @@ export default function AboutPage() {
   return (
     <main className="overflow-hidden bg-background text-foreground">
       <Navbar />
+      <JsonLd data={createFounderSchema(founderImage)} />
 
       <section className="relative isolate flex min-h-[68svh] items-end overflow-hidden bg-coffee text-cream">
         <div className="absolute inset-x-0 top-0 -z-20 h-[66%] md:h-full">
@@ -63,7 +66,7 @@ export default function AboutPage() {
               </p>
             </div>
             <h1 className="mt-7 text-balance font-serif text-5xl font-medium leading-[0.94] sm:text-6xl md:text-8xl">
-              Discover the heart
+              Discover the heart{' '}
               <span className="block italic text-gold">of Ethiopia.</span>
             </h1>
             <p className="mt-8 max-w-2xl text-pretty font-sans text-base leading-relaxed text-cream/78 md:text-lg">

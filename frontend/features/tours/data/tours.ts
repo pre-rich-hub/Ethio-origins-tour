@@ -1,7 +1,7 @@
 export const tours = [
   {
     id: 1,
-    slug: '10-day-omo-valley-bale-mountains-cultural-adventure',
+    slug: '10-day-omo-valley-and-bale-mountains-cultural-adventure',
     title: '10-Day Omo Valley & Bale Mountains Cultural Adventure',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/f_auto,q_auto,w_600/v1782246561/Private_Omo_Valley_Tours_From_Addis_Ababa_xvpppa.jpg',
     gallery: [
@@ -157,7 +157,7 @@ export const tours = [
       title: '10-Day Omo Valley & Bale Mountains Cultural Adventure',
       description:
         'Explore the Omo Valley, Mursi, Hamer, Karo, Dassanech, Konso, Dorze, Hawassa and Bale Mountains on a ten-day Southern Ethiopia adventure.',
-      canonicalPath: '/tours/10-day-omo-valley-bale-mountains-cultural-adventure',
+      canonicalPath: '/tours/10-day-omo-valley-and-bale-mountains-cultural-adventure',
       primaryKeyword: '10 Day Omo Valley and Bale Mountains Tour',
       secondaryKeywords: [
         'Omo Valley Cultural Tour',
@@ -343,7 +343,7 @@ export const tours = [
   },
   {
     id: 2,
-    slug: '3-day-lalibela-genna-festival-tour',
+    slug: '3-day-lalibela-christmas-genna-festival-tour',
     title: '3-Day Lalibela Christmas (Genna) Festival Tour',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/f_auto,q_auto,w_1920,c_fill,g_auto/v1782247186/Bet_Giyorgis_Rock-Hewn_Church_at_Lalibela___qffnvp.jpg',
       gallery: [
@@ -422,7 +422,7 @@ export const tours = [
       title: '3-Day Lalibela Christmas (Genna) Festival Tour',
       description:
         'Experience Lalibela\'s rock-hewn churches, candlelight ceremonies and Ethiopia\'s Genna Christmas Festival on a three-day cultural and religious tour.',
-      canonicalPath: '/tours/3-day-lalibela-genna-festival-tour',
+      canonicalPath: '/tours/3-day-lalibela-christmas-genna-festival-tour',
       primaryKeyword: '3 Day Lalibela Christmas Tour',
       secondaryKeywords: [
         'Lalibela Genna Festival Tour',
@@ -438,7 +438,7 @@ export const tours = [
   },
   {
     id: 3,
-    slug: '6-day-ethiopia-holiday-package',
+    slug: '6-day-ethiopia-holiday-package-tour',
     title: '6-Day Ethiopia Holiday Package Tour',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782248448/12_Traditions_To_Know_About_Whilst_Celebrating_Ethiopian_New_Year_Enkutatash___HandZaround_HandZaround_kt1wai.jpg',
     gallery: [
@@ -545,7 +545,7 @@ export const tours = [
       title: '6-Day Ethiopia Holiday Package Tour',
       description:
         'Explore Addis Ababa, Bahir Dar, Lake Tana, Blue Nile Falls, Gondar and Lalibela on a six-day historical and cultural Ethiopia holiday package.',
-      canonicalPath: '/tours/6-day-ethiopia-holiday-package',
+      canonicalPath: '/tours/6-day-ethiopia-holiday-package-tour',
       primaryKeyword: '6 Day Ethiopia Holiday Package',
       secondaryKeywords: [
         'Northern Ethiopia Tour',
@@ -844,7 +844,7 @@ export const tours = [
   },
   {
     id: 7,
-    slug: '1-day-debre-libanos-portuguese-bridge-tour',
+    slug: '1-day-debre-libanos-monastery-and-portuguese-bridge-excursion',
     title: '1-Day Debre Libanos Monastery & Portuguese Bridge Excursion',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/f_auto,q_auto,w_1920,c_fill,g_auto/v1782305234/Debre_Libanos_anvjli.jpg',
     gallery: [
@@ -929,7 +929,7 @@ export const tours = [
       title: '1-Day Debre Libanos & Portuguese Bridge Tour',
       description:
         'Take a full-day trip from Addis Ababa to Debre Libanos Monastery, Portuguese Bridge, Jemma River Gorge, waterfalls and Gelada Baboon viewpoints.',
-      canonicalPath: '/tours/1-day-debre-libanos-portuguese-bridge-tour',
+      canonicalPath: '/tours/1-day-debre-libanos-monastery-and-portuguese-bridge-excursion',
       primaryKeyword: 'Debre Libanos Day Tour',
       secondaryKeywords: [
         'Debre Libanos Monastery Tour',
@@ -1926,7 +1926,7 @@ export const tours = [
   },
   {
     id: 17,
-    slug: '14-day-ethiopia-historic-route-danakil-depression',
+    slug: '14-day-ethiopia-historic-route-and-danakil-depression-tour',
     title: '14-Day Ethiopia Historic Route & Danakil Depression Tour',
     image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782373760/Day_trek_to_Simien_Mountain_m7u1xw.jpg',
     gallery: [
@@ -2105,7 +2105,7 @@ export const tours = [
       title: '14-Day Ethiopia Historic Route Tour',
       description:
         'Explore Addis Ababa, Axum, Tigray, Bahir Dar, Lake Tana, Gondar, Simien Mountains and Lalibela on a 14-day Northern Ethiopia journey.',
-      canonicalPath: '/tours/14-day-ethiopia-historic-route-danakil-depression',
+      canonicalPath: '/tours/14-day-ethiopia-historic-route-and-danakil-depression-tour',
       primaryKeyword: '14 Day Ethiopia Historic Route Tour',
       secondaryKeywords: [
         'Northern Ethiopia Historic Route Tour',

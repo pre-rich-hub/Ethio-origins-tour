@@ -58,8 +58,8 @@ export function CustomJourneys() {
         <Parallax>
         <Image
           loader={homePhotoLoader}
-          src="/images/home/gondar-palace.webp"
-          alt="Royal castles of Gondar in warm evening light"
+          src="/images/home/gondar-castle.webp"
+          alt="Stone towers and walls of the royal castle in Gondar"
           fill
           // The section is very tall on phones, so the photo is shown far wider than the screen.
           sizes="(max-width: 768px) 400vw, 100vw"
@@ -71,7 +71,7 @@ export function CustomJourneys() {
       <div className="relative z-10 mx-auto max-w-7xl px-6 [text-shadow:0_1px_3px_rgba(0,0,0,0.75),0_0_14px_rgba(0,0,0,0.45)]">
         <Reveal className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
           <div className="max-w-2xl">
-            <p className="mb-3 font-sans text-xs font-bold uppercase tracking-luxe text-gold">
+            <p className="mb-3 font-sans text-xs font-bold uppercase tracking-luxe text-[#f2cf63] [text-shadow:0_0_4px_rgba(0,0,0,0.9),0_1px_10px_rgba(0,0,0,0.8)]">
               {t.custom.eyebrow}
             </p>
             <h2 className="text-balance font-serif text-4xl font-medium leading-tight text-cream md:text-6xl">

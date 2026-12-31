@@ -128,7 +128,6 @@ function publicRouteSet({ tours, destinations, tourCategories, posts, isPublishe
     '/gallery',
     '/terms',
     '/privacy',
-    '/photo-credits',
     '/tours',
     '/login',
     '/admin',
@@ -296,13 +295,13 @@ for (const link of collectLiteralInternalLinks()) {
 }
 
 const metadataRecords = [
-  { route: '/', title: 'Ethiopia Tour Company for International Travelers', description: 'Explore Ethiopia with trusted destination experts. Discover cultural, historical, adventure, trekking and customized tour packages with Ethio Origins Tour.', primaryKeyword: 'Ethiopia Tour Company', indexable: true },
+  { route: '/', title: 'Ethio Origins Tour | Local Ethiopia Tour Company', description: 'Ethio Origins Tour is a local tour company in Addis Ababa. Private and guided tours to Lalibela, Gondar, the Omo Valley, Danakil and Simien Mountains.', primaryKeyword: 'Ethiopia Tour Company', indexable: true },
   { route: '/tours', title: 'Ethiopia Tour Packages & Guided Tours', description: 'Browse Ethiopia tour packages for cultural journeys, historical routes, trekking, wildlife, coffee experiences, private tours and group adventures.', primaryKeyword: 'Ethiopia Tour Packages', indexable: true },
-  { route: '/destinations', title: 'Ethiopia Travel Destinations & Places to Visit', description: "Discover Ethiopia's leading travel destinations, including Lalibela, Omo Valley, Danakil Depression, Bale Mountains, Wenchi Crater Lake, Awash National Park, festivals and adventure experiences.", primaryKeyword: 'Ethiopia Travel Destinations', indexable: true },
+  { route: '/destinations', title: 'Ethiopia Travel Destinations & Places to Visit', description: "Discover Ethiopia's top places to visit: Lalibela, Gondar, Axum, the Omo Valley, Danakil Depression, Simien and Bale Mountains, with local guides.", primaryKeyword: 'Ethiopia Travel Destinations', indexable: true },
   { route: '/about', title: 'About Our Local Ethiopia Tour Company', description: 'Learn about Ethio Origins Tour, our local guides, travel expertise, values and commitment to responsible, memorable journeys across Ethiopia.', primaryKeyword: 'About Ethio Origins Tour', indexable: true },
   { route: '/contact', title: 'Customized Ethiopia Tours & Private Travel Planning', description: 'Plan private and customized Ethiopia tours with local travel experts. Share your dates, interests and preferred destinations for a tailored itinerary.', primaryKeyword: 'Ethiopia Customized Tours', indexable: true },
   { route: '/gallery', title: 'Ethiopia Travel Gallery', description: "Explore photographs of Ethiopia's landscapes, historical sites, cultural experiences, wildlife and destinations featured in our guided tours.", primaryKeyword: 'Ethiopia Travel Gallery', indexable: true },
-  { route: '/blog', title: 'Ethiopia Travel Guide, Tips & Inspiration', description: 'Follow the Ethio Origins Tour journal for Ethiopia travel planning notes, destination context and future guide articles as they are published.', primaryKeyword: 'Ethiopia Travel Guide', indexable: true },
+  { route: '/blog', title: 'Ethiopia Travel Guide, Tips & Inspiration', description: 'Travel stories and planning tips from Ethio Origins Tour, a local tour company in Addis Ababa: places, festivals, culture and heritage in Ethiopia.', primaryKeyword: 'Ethiopia Travel Guide', indexable: true },
   { route: '/terms', title: 'Terms and Conditions', description: 'Read the terms and conditions for using Ethio Origins Tour services and booking travel in Ethiopia.', primaryKeyword: 'Ethio Origins Tour Terms and Conditions', indexable: true },
   { route: '/privacy', title: 'Privacy Policy', description: 'Learn how Ethio Origins Tour collects, uses, protects, and shares personal information.', primaryKeyword: 'Ethio Origins Tour Privacy Policy', indexable: true },
   ...tours.map((tour) => ({ route: `/tours/${tour.slug}`, ...tour.seo, indexable: true })),

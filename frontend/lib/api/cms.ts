@@ -4,6 +4,8 @@ import type { Destination } from '@/features/destinations/types/destination'
 import { galleryImages } from '@/features/gallery/data/gallery-images'
 import { tours as fallbackTours } from '@/features/tours/data/tours'
 import type { Tour } from '@/features/tours/types/tour'
+import { tourCategories } from '@/features/tours/data/tour-categories'
+import { searchDescription } from '@/lib/seo/search-text'
 import { apiFetch, getPublicApiBaseUrl, isApiError } from './client'
 
 type Paginated<T> = {
@@ -109,6 +111,12 @@ function imageUrl(value: string | null | undefined, fallback: string) {
   }
   if (value.startsWith('/')) return value
   return `${getPublicApiBaseUrl()}/${value.replace(/^\/+/, '')}`
+}
+
+/** The admin stores category names; the site's category pages use their own short addresses. */
+function categorySlug(name: string) {
+  const slug = slugify(name)
+  return tourCategories.find((category) => slugify(category.name) === slug)?.slug ?? slug
 }
 
 function mapApiBlogPost(post: ApiBlogPost) {
@@ -230,7 +238,7 @@ export function mapApiTour(apiTour: ApiTour): Tour {
   const destination = apiDestinations.length
     ? apiDestinations.map((item) => item.name).join(' & ')
     : matchedFallback?.destination ?? 'Ethiopia'
-  const categorySlugs = apiTour.categories.map((category) => slugify(category.name)).filter(Boolean)
+  const categorySlugs = apiTour.categories.map((category) => categorySlug(category.name)).filter(Boolean)
   const description = apiTour.description || apiTour.overview || matchedFallback?.description || `Explore ${destination} with Ethio Origins Tour.`
   const moments = itinerary.map((day) => day.title).filter(Boolean)
   const highlights = apiTour.categories.map((category) => category.name).filter(Boolean).join(' · ') || destination
@@ -262,9 +270,12 @@ export function mapApiTour(apiTour: ApiTour): Tour {
     destinationSlugs: apiDestinations.map((item) => slugify(item.name)).filter(Boolean),
     categorySlugs,
     seo: {
-      ...template.seo,
       title: apiTour.name,
-      description,
+      description: searchDescription(description),
+      primaryKeyword: apiTour.name,
+      ...matchedFallback?.seo,
+      ogImage: imageUrl(apiTour.mainImage, template.image),
+      ogImageAlt: `${apiTour.name} in ${destination}`,
       canonicalPath: `/tours/${slug}`,
       noIndex: false,
     },

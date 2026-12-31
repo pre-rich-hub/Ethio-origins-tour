@@ -4,7 +4,7 @@ import type { ImageLoaderProps } from 'next/image'
 // so the server never has to resize them.
 const LARGE_WIDTHS = [828, 1280, 1920, 2560]
 const SMALL_WIDTHS = [828, 1280]
-const smallPhotos = ['timkat', 'addis-ababa', 'harar', 'gondar']
+const smallPhotos = ['timkat', 'addis-ababa', 'harar', 'gondar', 'gondar-castle']
 
 export function homePhotoLoader({ src, width }: ImageLoaderProps) {
   const name = src.slice(src.lastIndexOf('/') + 1).replace(/\.webp$/, '')

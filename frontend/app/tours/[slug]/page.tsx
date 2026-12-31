@@ -19,7 +19,11 @@ import {
   createMetadata,
   createNotFoundMetadata,
 } from '@/lib/seo/create-metadata'
-import { createBreadcrumbSchema, createTourSchema } from '@/lib/seo/schemas'
+import {
+  createBreadcrumbSchema,
+  createItemListSchema,
+  createTourSchema,
+} from '@/lib/seo/schemas'
 import { TourBreadcrumbs } from './tour-breadcrumbs'
 
 type TourPageProps = {
@@ -29,14 +33,14 @@ type TourPageProps = {
 }
 
 const tourRedirects: Record<string, string> = {
-  '13-days-southern-ethiopia-cultural-nature-adventure': '10-day-omo-valley-bale-mountains-cultural-adventure',
+  '13-days-southern-ethiopia-cultural-nature-adventure': '10-day-omo-valley-and-bale-mountains-cultural-adventure',
   '12-days-ethiopia-grand-circuit': '20-day-ethiopia-historical-cultural-adventure',
-  '6-days-simien-mountains-trekking': '6-day-ethiopia-holiday-package',
-  '3-days-addis-ababa-cultural-city-break': '1-day-debre-libanos-portuguese-bridge-tour',
+  '6-days-simien-mountains-trekking': '6-day-ethiopia-holiday-package-tour',
+  '3-days-addis-ababa-cultural-city-break': '1-day-debre-libanos-monastery-and-portuguese-bridge-excursion',
   '5-days-awash-wildlife-and-hot-springs': '5-day-lalibela-danakil-depression-tour',
   '9-days-coffee-heritage-and-highlands': '3-day-harar-cultural-historical-tour',
   '5-days-danakil-depression-expedition': '4-day-danakil-depression-erta-ale-tour',
-  '8-days-historic-northern-route': '3-day-lalibela-genna-festival-tour',
+  '8-days-historic-northern-route': '3-day-lalibela-christmas-genna-festival-tour',
 }
 
 function getDurationDays(duration: string) {
@@ -152,6 +156,14 @@ export default async function TourPage({ params }: TourPageProps) {
             { name: category.name, path: `/tours/${category.slug}` },
           ])}
         />
+        {categoryTours.length ? (
+          <JsonLd
+            data={createItemListSchema(
+              category.name,
+              categoryTours.map((item) => ({ name: item.title, path: `/tours/${item.slug}` })),
+            )}
+          />
+        ) : null}
         <TourCategoryHero category={category} />
         <TourCategoryTours category={category} categoryTours={categoryTours} />
         <SiteFooter />
@@ -191,6 +203,7 @@ export default async function TourPage({ params }: TourPageProps) {
         data={createTourSchema({
           description: tour.description,
           image: tour.image,
+          itinerary: tour.itinerary,
           name: tour.title,
           path: `/tours/${tour.slug}`,
           price: tour.adultPrice,

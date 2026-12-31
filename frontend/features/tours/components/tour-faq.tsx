@@ -1,6 +1,6 @@
-import { tourFaqs } from '../data/tour-faqs'
+import type { TourFaqItem } from '../data/tour-faqs'
 
-export function TourFaq() {
+export function TourFaq({ items }: { items: readonly TourFaqItem[] }) {
   return (
     <section aria-labelledby="tour-faq-title" className="bg-stone py-16 md:py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 md:px-8">
@@ -9,7 +9,7 @@ export function TourFaq() {
           Ethiopia tour booking FAQs
         </h2>
         <div className="mt-10 divide-y divide-border border-y border-border">
-          {tourFaqs.map((item) => (
+          {items.map((item) => (
             <details key={item.question} className="group py-6">
               <summary className="cursor-pointer list-none pr-8 font-serif text-xl font-medium text-foreground marker:hidden md:text-2xl">
                 {item.question}

@@ -571,24 +571,23 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-2.5 border-t border-cream/20 pb-6 pr-16 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pb-4 min-[1500px]:pr-0">
           <p className="font-sans text-xs text-cream/75">
-            © {new Date().getFullYear()} Ethio Origins Tours. {t.footer.rights}{' '}
-            <span className="whitespace-nowrap">
-              Built by{' '}
-              <a
-                href="https://www.melba.et/"
-                target="_blank"
-                rel="noreferrer"
-                className="text-cream transition-colors hover:text-gold"
-              >
-                Melba Technology
-              </a>
-            </span>
+            © {new Date().getFullYear()} Ethio Origins Tours. {t.footer.rights}
+          </p>
+          <p className="font-sans text-sm font-medium text-cream">
+            Built by{' '}
+            <a
+              href="https://www.melba.et/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-gold transition-colors hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              Melba Technology
+            </a>
           </p>
           <div className="flex flex-wrap gap-x-7 gap-y-2">
             {[
               { label: t.footer.terms, href: '/terms' },
               { label: t.footer.privacy, href: '/privacy' },
-              { label: t.footer.photoCredits, href: '/photo-credits' },
             ].map((link) => (
               <a
                 key={link.href}

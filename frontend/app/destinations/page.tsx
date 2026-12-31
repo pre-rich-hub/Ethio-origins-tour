@@ -7,12 +7,14 @@ import {
   DestinationsHero,
 } from '@/features/destinations'
 import { getDestinations } from '@/lib/api/cms'
+import { JsonLd } from '@/components/seo/json-ld'
 import { createMetadata } from '@/lib/seo/create-metadata'
+import { createItemListSchema } from '@/lib/seo/schemas'
 
 export const metadata: Metadata = createMetadata({
   title: 'Ethiopia Travel Destinations & Places to Visit',
   description:
-    "Discover Ethiopia's leading travel destinations, including Lalibela, Omo Valley, Danakil Depression, Bale Mountains, Wenchi Crater Lake, Awash National Park, festivals and adventure experiences.",
+    "Discover Ethiopia's top places to visit: Lalibela, Gondar, Axum, the Omo Valley, Danakil Depression, Simien and Bale Mountains, with local guides.",
   canonicalPath: '/destinations',
   primaryKeyword: 'Ethiopia Travel Destinations',
   secondaryKeywords: [
@@ -31,6 +33,12 @@ export default async function DestinationsPage() {
   return (
     <main className="bg-background text-foreground">
       <Navbar />
+      <JsonLd
+        data={createItemListSchema(
+          'Places to visit in Ethiopia',
+          destinations.map((item) => ({ name: item.name, path: `/destinations/${item.slug}` })),
+        )}
+      />
       <DestinationsHero />
       <DestinationsGrid items={destinations} />
       <DestinationExtrasSection />

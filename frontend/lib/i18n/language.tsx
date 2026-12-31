@@ -187,7 +187,6 @@ export const translations = {
       rights: 'All rights reserved.',
       terms: 'Terms and Conditions',
       privacy: 'Privacy Policy',
-      photoCredits: 'Photo Credits',
     },
     destinationsPage: {
       heroBack: 'Back Home',
@@ -593,7 +592,6 @@ export const translations = {
       rights: 'Alle Rechte vorbehalten.',
       terms: 'Allgemeine Geschäftsbedingungen',
       privacy: 'Datenschutzrichtlinie',
-      photoCredits: 'Bildnachweise',
     },
     destinationsPage: {
       heroBack: 'Zurück zur Startseite',
@@ -999,7 +997,6 @@ export const translations = {
       rights: 'Todos los derechos reservados.',
       terms: 'Términos y condiciones',
       privacy: 'Política de privacidad',
-      photoCredits: 'Créditos de las fotos',
     },
     destinationsPage: {
       heroBack: 'Volver al inicio',
@@ -1405,7 +1402,6 @@ export const translations = {
       rights: 'Tous droits réservés.',
       terms: 'Conditions générales',
       privacy: 'Politique de confidentialité',
-      photoCredits: 'Crédits photo',
     },
     destinationsPage: {
       heroBack: "Retour à l'accueil",

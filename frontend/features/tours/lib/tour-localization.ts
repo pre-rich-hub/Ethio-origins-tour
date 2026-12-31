@@ -431,7 +431,7 @@ const categoryTranslations: Partial<
 
 const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> = {
   DE: {
-    '10-day-omo-valley-bale-mountains-cultural-adventure': {
+    '10-day-omo-valley-and-bale-mountains-cultural-adventure': {
       title: '10 Tage Omo-Tal und Bale Mountains Kulturabenteuer',
       description:
         'Erkunden Sie Omo-Tal, Mursi, Hamer, Karo, Dassanech, Konso, Dorze, Hawassa und Bale Mountains auf einer zehntägigen Südäthiopien-Reise.',
@@ -447,7 +447,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Omo-Tal-Kultur, Gemeinschaften Südäthiopiens, UNESCO-Erbe, Rift-Valley-Landschaft, Wildtierbeobachtung, Fotografie und private Kulturreisen',
     },
-    '3-day-lalibela-genna-festival-tour': {
+    '3-day-lalibela-christmas-genna-festival-tour': {
       title: '3 Tage Lalibela Weihnachtsfest Genna Tour',
       description:
         'Erleben Sie Lalibelas Felsenkirchen und die äthiopisch-orthodoxe Genna-Feier auf einer kompakten religiösen Kulturerbereise.',
@@ -455,7 +455,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Religiöse Festivals, Pilgerreisen, äthiopisch-orthodoxe Traditionen, Geschichte, Kultur und erste Lalibela-Besuche',
     },
-    '6-day-ethiopia-holiday-package': {
+    '6-day-ethiopia-holiday-package-tour': {
       title: '6 Tage Äthiopien Urlaubspaket',
       description:
         'Eine private Reise durch Addis Abeba, Bahir Dar, Gondar und Lalibela mit Kultur, Geschichte, Kirchen und Landschaften.',
@@ -479,7 +479,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Erstbesucher, private Gruppen, Kulturerbe, Kultur, Landschaft, Höhepunkte Nordäthiopiens und Omo-Tal-Gemeinschaften',
     },
-    '1-day-debre-libanos-portuguese-bridge-tour': {
+    '1-day-debre-libanos-monastery-and-portuguese-bridge-excursion': {
       title: '1 Tag Debre Libanos Kloster und Portugiesische Brücke',
       description:
         'Ein Tagesausflug ab Addis Abeba zum Debre Libanos Kloster, zur Portugiesischen Brücke, Hochlandblicken und Natur.',
@@ -535,7 +535,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Naturliebhaber, Ausflüge ab Addis Abeba, Wandern, optionales Reiten, Bootsfahrten, Vogelbeobachtung, Fotografie und lokale Kultur',
     },
-    '14-day-ethiopia-historic-route-danakil-depression': {
+    '14-day-ethiopia-historic-route-and-danakil-depression-tour': {
       title: '14 Tage Historische Route Äthiopien und Danakil-Senke',
       description:
         'Eine Nordäthiopien-Reise durch Axum, Tigray, Bahir Dar, Gondar, Simien Mountains, Lalibela und Danakil-Bezüge.',
@@ -553,7 +553,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
     },
   },
   ES: {
-    '10-day-omo-valley-bale-mountains-cultural-adventure': {
+    '10-day-omo-valley-and-bale-mountains-cultural-adventure': {
       title: '10 días Valle del Omo y Bale Mountains: aventura cultural',
       description:
         'Explora el Valle del Omo, Mursi, Hamer, Karo, Dassanech, Konso, Dorze, Hawassa y Bale Mountains en una aventura de diez días.',
@@ -569,7 +569,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Cultura Omo, comunidades del sur, patrimonio UNESCO, paisajes del Rift Valley, fauna, fotografía y viajes culturales privados',
     },
-    '3-day-lalibela-genna-festival-tour': {
+    '3-day-lalibela-christmas-genna-festival-tour': {
       title: '3 días Festival de Navidad Genna en Lalibela',
       description:
         'Vive las iglesias excavadas en roca de Lalibela y la celebración ortodoxa Genna en un viaje compacto de patrimonio religioso.',
@@ -577,7 +577,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Festivales religiosos, peregrinación, tradiciones ortodoxas etíopes, historia, cultura y primera visita a Lalibela',
     },
-    '6-day-ethiopia-holiday-package': {
+    '6-day-ethiopia-holiday-package-tour': {
       title: 'Paquete vacacional de 6 días por Etiopía',
       description:
         'Viaje privado por Addis Abeba, Bahir Dar, Gondar y Lalibela con cultura, historia, iglesias y paisajes.',
@@ -601,7 +601,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Primeros visitantes, grupos privados, patrimonio, cultura, paisajes, destacados del norte y comunidades del Omo',
     },
-    '1-day-debre-libanos-portuguese-bridge-tour': {
+    '1-day-debre-libanos-monastery-and-portuguese-bridge-excursion': {
       title: '1 día Monasterio Debre Libanos y Puente Portugués',
       description:
         'Excursión de un día desde Addis Abeba al monasterio Debre Libanos, el Puente Portugués, vistas de altura y naturaleza.',
@@ -657,7 +657,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Amantes de la naturaleza, excursiones desde Addis Abeba, senderismo, paseo a caballo opcional, bote, aves, fotografía y cultura local',
     },
-    '14-day-ethiopia-historic-route-danakil-depression': {
+    '14-day-ethiopia-historic-route-and-danakil-depression-tour': {
       title: '14 días Ruta histórica de Etiopía y Danakil',
       description:
         'Viaje por el norte con Axum, Tigray, Bahir Dar, Gondar, Simien Mountains, Lalibela y conexión con Danakil.',
@@ -675,7 +675,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
     },
   },
   FR: {
-    '10-day-omo-valley-bale-mountains-cultural-adventure': {
+    '10-day-omo-valley-and-bale-mountains-cultural-adventure': {
       title: '10 jours vallée de l’Omo et Bale Mountains: aventure culturelle',
       description:
         'Explorez la vallée de l’Omo, Mursi, Hamer, Karo, Dassanech, Konso, Dorze, Hawassa et Bale Mountains en dix jours.',
@@ -691,7 +691,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Culture de l’Omo, communautés du sud, patrimoine UNESCO, paysages du Rift, faune, photographie et voyage culturel privé',
     },
-    '3-day-lalibela-genna-festival-tour': {
+    '3-day-lalibela-christmas-genna-festival-tour': {
       title: '3 jours Festival de Noël Genna à Lalibela',
       description:
         'Vivez les églises rupestres de Lalibela et la célébration orthodoxe Genna lors d’un court voyage de patrimoine religieux.',
@@ -699,7 +699,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Festivals religieux, pèlerinage, traditions orthodoxes éthiopiennes, histoire, culture et première visite de Lalibela',
     },
-    '6-day-ethiopia-holiday-package': {
+    '6-day-ethiopia-holiday-package-tour': {
       title: 'Forfait vacances de 6 jours en Éthiopie',
       description:
         'Voyage privé par Addis-Abeba, Bahir Dar, Gondar et Lalibela avec culture, histoire, églises et paysages.',
@@ -723,7 +723,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Premiers visiteurs, groupes privés, patrimoine, culture, paysages, temps forts du nord et communautés de l’Omo',
     },
-    '1-day-debre-libanos-portuguese-bridge-tour': {
+    '1-day-debre-libanos-monastery-and-portuguese-bridge-excursion': {
       title: '1 jour monastère Debre Libanos et pont portugais',
       description:
         'Excursion d’une journée depuis Addis-Abeba vers Debre Libanos, le pont portugais, les vues de hauts plateaux et la nature.',
@@ -779,7 +779,7 @@ const tourTranslations: Partial<Record<LanguageCode, Record<string, TourText>>> 
       bestFor:
         'Amoureux de nature, excursions depuis Addis-Abeba, randonnée, cheval optionnel, bateau, oiseaux, photographie et culture locale',
     },
-    '14-day-ethiopia-historic-route-danakil-depression': {
+    '14-day-ethiopia-historic-route-and-danakil-depression-tour': {
       title: '14 jours route historique d’Éthiopie et Danakil',
       description:
         'Voyage dans le nord avec Axum, Tigray, Bahir Dar, Gondar, Simien Mountains, Lalibela et lien avec le Danakil.',

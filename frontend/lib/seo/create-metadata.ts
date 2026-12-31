@@ -20,7 +20,8 @@ export function createMetadata({
   const shouldNoIndex = noIndex || !siteConfig.publicIndexingAllowed
 
   return {
-    title,
+    // Search results cut titles near 60 characters, so a long one goes without the company name.
+    title: title.length > 50 ? { absolute: title } : title,
     description,
     alternates: {
       canonical: canonicalPath,

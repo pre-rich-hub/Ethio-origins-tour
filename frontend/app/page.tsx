@@ -21,9 +21,9 @@ import {
 import { tours } from '@/features/tours'
 
 export const metadata = createMetadata({
-  title: 'Ethiopia Tour Company for International Travelers',
+  title: 'Ethio Origins Tour | Local Ethiopia Tour Company',
   description:
-    'Explore Ethiopia with trusted destination experts. Discover cultural, historical, adventure, trekking and customized tour packages with Ethio Origins Tour.',
+    'Ethio Origins Tour is a local tour company in Addis Ababa. Private and guided tours to Lalibela, Gondar, the Omo Valley, Danakil and Simien Mountains.',
   canonicalPath: '/',
   primaryKeyword: 'Ethiopia Tour Company',
   secondaryKeywords: [
@@ -40,7 +40,7 @@ export const metadata = createMetadata({
 
 // The 10-day and 8-day Omo tours share a cover photo, so the homepage gives the first its own.
 const homeTourImages: Record<string, string> = {
-  '10-day-omo-valley-bale-mountains-cultural-adventure':
+  '10-day-omo-valley-and-bale-mountains-cultural-adventure':
     '/images/home/omo-valley-portrait.webp',
 }
 

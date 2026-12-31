@@ -1,10 +1,20 @@
 import type { MetadataRoute } from 'next'
-import { isPublishedCompletePost, posts } from '@/features/blog/data/posts'
+import { isPublishedCompletePost } from '@/features/blog/data/posts'
 import { destinations } from '@/features/destinations'
-import { tourCategories, tours } from '@/features/tours'
+import { tourCategories } from '@/features/tours'
+import { getBlogPosts, getTours } from '@/lib/api/cms'
 import { absoluteUrl } from '@/lib/seo/urls'
 
+// Tours and posts are managed in the admin, so the list is read live.
+export const dynamic = 'force-dynamic'
+
+/** Sitemap files are XML, so an address with `&` in it would break them. */
+function sitemapImages(image: string) {
+  return image.includes('&') ? undefined : [absoluteUrl(image)]
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [tours, posts] = await Promise.all([getTours(), getBlogPosts()])
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: absoluteUrl('/'),
@@ -57,6 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((destination) => destination.indexable)
     .map((destination) => ({
       url: absoluteUrl(destination.seo.canonicalPath),
+      images: sitemapImages(destination.image),
       changeFrequency: 'monthly',
       priority: 0.8,
     }))
@@ -79,6 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const tourPages: MetadataRoute.Sitemap = tours.map((tour) => ({
     url: absoluteUrl(tour.seo.canonicalPath),
+    images: sitemapImages(tour.image),
     changeFrequency: 'monthly',
     priority: 0.8,
   }))

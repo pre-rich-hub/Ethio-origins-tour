@@ -148,6 +148,32 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Old addresses of tours that the admin now names differently.
+      {
+        source: "/tours/10-day-omo-valley-bale-mountains-cultural-adventure",
+        destination: "/tours/10-day-omo-valley-and-bale-mountains-cultural-adventure",
+        permanent: true,
+      },
+      {
+        source: "/tours/3-day-lalibela-genna-festival-tour",
+        destination: "/tours/3-day-lalibela-christmas-genna-festival-tour",
+        permanent: true,
+      },
+      {
+        source: "/tours/6-day-ethiopia-holiday-package",
+        destination: "/tours/6-day-ethiopia-holiday-package-tour",
+        permanent: true,
+      },
+      {
+        source: "/tours/1-day-debre-libanos-portuguese-bridge-tour",
+        destination: "/tours/1-day-debre-libanos-monastery-and-portuguese-bridge-excursion",
+        permanent: true,
+      },
+      {
+        source: "/tours/14-day-ethiopia-historic-route-danakil-depression",
+        destination: "/tours/14-day-ethiopia-historic-route-and-danakil-depression-tour",
+        permanent: true,
+      },
       {
         source: "/destination.php",
         destination: "/destinations",
@@ -166,7 +192,7 @@ const nextConfig = {
       {
         source: "/tours/13-days-southern-ethiopia-cultural-nature-adventure",
         destination:
-          "/tours/10-day-omo-valley-bale-mountains-cultural-adventure",
+          "/tours/10-day-omo-valley-and-bale-mountains-cultural-adventure",
         permanent: true,
       },
       {
