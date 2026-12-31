@@ -66,17 +66,17 @@ export const translations = {
     ],
     experiences: {
       eyebrow: 'Signature Journeys',
-      title: 'Exceptional Journeys, Expertly Crafted',
+      title: 'Journeys Worth Traveling For',
       description:
-        'Discover Ethiopia through carefully curated experiences that blend culture, history, nature, and authentic cultural connections.',
+        'From three days in Lalibela to twelve days across the north and the Omo Valley. Every route can be shaped around your dates, pace and interests.',
       discover: 'Discover Journey',
       exploreMore: 'Explore More',
     },
     destinations: {
       eyebrow: 'Where to Explore',
-      title: "Discover Ethiopia's Remarkable Regions",
+      title: 'Highlands, Deserts and Sacred Cities',
       description:
-        "Journey through historic wonders, dramatic landscapes, and authentic cultural experiences across one of Africa's most diverse destinations.",
+        'Walk through churches cut from solid rock, trek high mountain trails, or stand beside a volcano in the Danakil. Start with the place that calls you.',
       exploreDestinations: 'Explore Destinations',
       exploreTrip: 'Explore Destination',
       exploreMore: 'Explore More',
@@ -85,7 +85,7 @@ export const translations = {
       eyebrow: 'Why Ethiopia',
       title: 'Why Ethiopia Captivates Travelers',
       description:
-        "Few destinations offer such a remarkable blend of history, culture, nature, and authenticity. Ethiopia is home to ancient civilizations, UNESCO World Heritage Sites, unique wildlife, vibrant traditions, and some of Africa's most spectacular landscapes.",
+        "Ethiopia has its own calendar, its own script and one of the world's oldest Christian traditions. In a single trip you can see churches carved from solid rock, wolves found nowhere else, and one of the hottest places on earth.",
       facts: [
         ['Ancient', 'History'],
         ['Living', 'Cultures'],
@@ -97,39 +97,39 @@ export const translations = {
       eyebrow: 'Why Travel With Ethio Origins',
       title: 'Why Travelers Choose Ethio Origins',
       description:
-        'Destination expertise, private planning, and authentic access come together to create journeys that feel personal, polished, and deeply connected to place.',
+        'We live here, we guide here, and we plan every trip ourselves. You get honest advice, a route that fits you, and a local team beside you from the first message to the last day.',
       features: [
         [
           '3+',
-          'Years of Destination Expertise',
-          'Deep regional knowledge shaped by years of planning and guiding journeys across Ethiopia.',
+          'Years Guiding Across Ethiopia',
+          'We know the roads, the seasons and the people, so every day of your trip is well planned.',
         ],
         [
           '100%',
           'Tailor-Made Journeys',
-          'Every itinerary is carefully designed around your pace, interests, comfort, and travel style.',
+          'Tell us your dates, pace and interests. We build the route around you, not the other way round.',
         ],
         [
           'Expert',
           'Guides Across Ethiopia',
-          'Travel with knowledgeable expert guides who bring history, culture, and landscapes to life.',
+          'Knowledgeable guides who bring the history, culture and landscapes to life in a way you will remember.',
         ],
         [
           'Authentic',
           'Cultural Access',
-          'Meaningful encounters with communities, traditions, and stories beyond ordinary sightseeing.',
+          'Markets, villages, festivals and coffee ceremonies, visited with respect and with people who know them.',
         ],
       ],
       promiseEyebrow: 'Our Promise',
       promise:
-        "We don't just show Ethiopia. We help you experience it through meaningful encounters, expert guidance, and carefully crafted journeys.",
+        "We don't just show you Ethiopia. We introduce you to its people, its stories and the places we love most.",
     },
     gallery: {
       reel: 'Ethio Origins / Visual Reel',
       eyebrow: 'Through the Traveler’s Lens',
       title: 'Ethiopia, Seen and Experienced',
       description:
-        'Discover the landscapes, heritage, wildlife, and everyday moments travelers encounter while exploring Ethiopia.',
+        'Landscapes, holy places, wildlife and everyday life, the way travelers meet them on the road.',
       notes: ['Landscapes', 'Traditions', 'Human Connections'],
       view: 'View Full Gallery',
       pause: 'Pause gallery reel',
@@ -151,12 +151,12 @@ export const translations = {
       eyebrow: 'Our Story',
       title: 'Travel With Purpose',
       paragraphs: [
-        'Ethio Origins Tours was founded with a simple mission: to share the richness of Ethiopia with the world through authentic, responsible, and unforgettable travel experiences.',
-        'Our team combines in-depth destination knowledge, professional expertise, and a genuine passion for Ethiopian culture, history, and nature. We go beyond sightseeing to create journeys that foster connection, understanding, and discovery.',
-        'Our journeys support community businesses, promote cultural preservation, encourage responsible travel practices, and contribute to sustainable tourism development across Ethiopia.',
+        'Ethio Origins Tour was founded by Asfaw Adane Ali, a tour guide born in Lalibela, with one simple wish: to share the real Ethiopia with the world.',
+        'Our team combines local knowledge with years of guiding. We take time for the stories behind each place, so you leave understanding it, not only having seen it.',
+        'We support local businesses, respect the communities we visit, and plan trips that help protect the culture and nature you came to see.',
       ],
       quote:
-        "We don't just guide journeys. We create meaningful connections between travelers and the soul of Ethiopia.",
+        "We don't just guide journeys. We connect travelers with the soul of Ethiopia.",
     },
     footer: {
       description:
@@ -471,17 +471,17 @@ export const translations = {
     ],
     experiences: {
       eyebrow: 'Signature-Reisen',
-      title: 'Außergewöhnliche Reisen, fachkundig gestaltet',
+      title: 'Reisen, für die sich der Weg lohnt',
       description:
-        'Entdecken Sie Äthiopien durch sorgfältig kuratierte Erlebnisse, die Kultur, Geschichte, Natur und authentische kulturelle Begegnungen verbinden.',
+        'Von drei Tagen in Lalibela bis zu zwölf Tagen durch den Norden und das Omo-Tal. Jede Route passen wir an Ihre Termine, Ihr Tempo und Ihre Interessen an.',
       discover: 'Reise entdecken',
       exploreMore: 'Mehr entdecken',
     },
     destinations: {
       eyebrow: 'Wohin reisen',
-      title: 'Entdecken Sie Äthiopiens bemerkenswerte Regionen',
+      title: 'Hochland, Wüsten und heilige Städte',
       description:
-        'Reisen Sie durch historische Wunder, dramatische Landschaften und authentische Kulturerlebnisse in einem der vielfältigsten Reiseziele Afrikas.',
+        'Gehen Sie durch Kirchen, die aus dem Fels gehauen sind, wandern Sie auf hohen Bergpfaden oder stehen Sie an einem Vulkan in der Danakil. Beginnen Sie dort, wo es Sie hinzieht.',
       exploreDestinations: 'Reiseziele entdecken',
       exploreTrip: 'Reiseziel entdecken',
       exploreMore: 'Mehr entdecken',
@@ -490,7 +490,7 @@ export const translations = {
       eyebrow: 'Warum Äthiopien',
       title: 'Warum Äthiopien Reisende fasziniert',
       description:
-        'Nur wenige Reiseziele bieten eine so besondere Verbindung aus Geschichte, Kultur, Natur und Authentizität. Äthiopien ist Heimat alter Zivilisationen, UNESCO-Welterbestätten, einzigartiger Tierwelt, lebendiger Traditionen und spektakulärer Landschaften.',
+        'Äthiopien hat einen eigenen Kalender, eine eigene Schrift und eine der ältesten christlichen Traditionen der Welt. Auf einer einzigen Reise sehen Sie aus dem Fels gehauene Kirchen, Wölfe, die nirgendwo sonst leben, und einen der heißesten Orte der Erde.',
       facts: [
         ['Alte', 'Geschichte'],
         ['Lebendige', 'Kulturen'],
@@ -502,39 +502,39 @@ export const translations = {
       eyebrow: 'Warum mit Ethio Origins reisen',
       title: 'Warum Reisende Ethio Origins wählen',
       description:
-        'Fundierte Reiseziel-Expertise, private Planung und authentischer Zugang schaffen Reisen, die persönlich, hochwertig und tief mit dem Ort verbunden sind.',
+        'Wir leben hier, wir führen hier und wir planen jede Reise selbst. Sie bekommen ehrliche Beratung, eine passende Route und ein Team vor Ort, von der ersten Nachricht bis zum letzten Tag.',
       features: [
         [
-          '15+',
-          'Jahre Reiseziel-Expertise',
-          'Tiefes regionales Wissen aus Jahren der Planung und Reiseleitung in ganz Äthiopien.',
+          '3+',
+          'Jahre als Guides in Äthiopien',
+          'Wir kennen die Straßen, die Jahreszeiten und die Menschen. So ist jeder Reisetag gut geplant.',
         ],
         [
           '100%',
           'Maßgeschneiderte Reisen',
-          'Jede Route wird sorgfältig auf Tempo, Interessen, Komfort und Reisestil abgestimmt.',
+          'Nennen Sie uns Termine, Tempo und Interessen. Wir richten die Route nach Ihnen, nicht umgekehrt.',
         ],
         [
           'Experten',
           'Guides in ganz Äthiopien',
-          'Reisen Sie mit kundigen, professionellen Guides, die Geschichte, Kultur und Landschaften lebendig machen.',
+          'Kundige Guides, die Geschichte, Kultur und Landschaften so lebendig machen, dass sie in Erinnerung bleiben.',
         ],
         [
           'Authentisch',
           'Kultureller Zugang',
-          'Bedeutungsvolle Begegnungen mit Gemeinschaften, Traditionen und Geschichten jenseits gewöhnlicher Besichtigungen.',
+          'Märkte, Dörfer, Feste und Kaffeezeremonien, mit Respekt besucht und mit Menschen, die sie kennen.',
         ],
       ],
       promiseEyebrow: 'Unser Versprechen',
       promise:
-        'Wir zeigen Äthiopien nicht nur. Wir helfen Ihnen, es durch bedeutungsvolle Begegnungen, fachkundige Begleitung und sorgfältig gestaltete Reisen zu erleben.',
+        'Wir zeigen Ihnen Äthiopien nicht nur. Wir machen Sie mit seinen Menschen, seinen Geschichten und unseren liebsten Orten bekannt.',
     },
     gallery: {
       reel: 'Ethio Origins / Visuelle Reise',
       eyebrow: 'Durch die Augen der Reisenden',
       title: 'Äthiopien sehen und erleben',
       description:
-        'Entdecken Sie die Landschaften, das Kulturerbe, die Tierwelt und die alltäglichen Momente, die Reisende bei ihrer Erkundung Äthiopiens erleben.',
+        'Landschaften, heilige Orte, Tierwelt und Alltag, so wie Reisende ihnen unterwegs begegnen.',
       notes: ['Landschaften', 'Traditionen', 'Menschliche Begegnungen'],
       view: 'Galerie ansehen',
       pause: 'Galerie pausieren',
@@ -556,12 +556,12 @@ export const translations = {
       eyebrow: 'Unsere Geschichte',
       title: 'Reisen mit Sinn',
       paragraphs: [
-        'Ethio Origins Tours wurde mit einer einfachen Mission gegründet: den Reichtum Äthiopiens durch authentische, verantwortungsvolle und unvergessliche Reiseerlebnisse mit der Welt zu teilen.',
-        'Unser Team verbindet fundiertes Reisezielwissen, professionelle Expertise und echte Leidenschaft für äthiopische Kultur, Geschichte und Natur. Wir gehen über Besichtigungen hinaus und schaffen Reisen, die Verbindung, Verständnis und Entdeckung fördern.',
-        'Unsere Reisen unterstützen Unternehmen in den besuchten Gemeinschaften, fördern kulturelle Bewahrung, ermutigen verantwortungsbewusstes Reisen und tragen zur nachhaltigen Tourismusentwicklung in Äthiopien bei.',
+        'Ethio Origins Tour wurde von Asfaw Adane Ali gegründet, einem in Lalibela geborenen Reiseleiter, mit einem einfachen Wunsch: der Welt das echte Äthiopien zu zeigen.',
+        'Unser Team verbindet Ortskenntnis mit jahrelanger Erfahrung als Guides. Wir nehmen uns Zeit für die Geschichten hinter jedem Ort, damit Sie ihn verstehen und nicht nur gesehen haben.',
+        'Wir unterstützen lokale Betriebe, achten die Gemeinschaften, die wir besuchen, und planen Reisen, die Kultur und Natur schützen helfen.',
       ],
       quote:
-        'Wir führen nicht nur Reisen. Wir schaffen bedeutungsvolle Verbindungen zwischen Reisenden und der Seele Äthiopiens.',
+        'Wir führen nicht nur Reisen. Wir verbinden Reisende mit der Seele Äthiopiens.',
     },
     footer: {
       description:
@@ -876,17 +876,17 @@ export const translations = {
     ],
     experiences: {
       eyebrow: 'Viajes destacados',
-      title: 'Viajes excepcionales, diseñados por expertos',
+      title: 'Viajes que merecen el camino',
       description:
-        'Descubre Etiopía mediante experiencias cuidadosamente curadas que combinan cultura, historia, naturaleza y conexiones culturales auténticas.',
+        'De tres días en Lalibela a doce días por el norte y el Valle del Omo. Cada ruta se adapta a tus fechas, tu ritmo y tus intereses.',
       discover: 'Descubrir viaje',
       exploreMore: 'Ver más',
     },
     destinations: {
       eyebrow: 'Dónde explorar',
-      title: 'Descubre las regiones más notables de Etiopía',
+      title: 'Montañas, desiertos y ciudades sagradas',
       description:
-        'Viaja por maravillas históricas, paisajes dramáticos y experiencias culturales auténticas en uno de los destinos más diversos de África.',
+        'Recorre iglesias talladas en la roca, camina por altos senderos de montaña o detente junto a un volcán en el Danakil. Empieza por el lugar que más te llame.',
       exploreDestinations: 'Explorar destinos',
       exploreTrip: 'Explorar destino',
       exploreMore: 'Ver más',
@@ -895,7 +895,7 @@ export const translations = {
       eyebrow: 'Por qué Etiopía',
       title: 'Por qué Etiopía cautiva a los viajeros',
       description:
-        'Pocos destinos ofrecen una mezcla tan notable de historia, cultura, naturaleza y autenticidad. Etiopía alberga civilizaciones antiguas, sitios UNESCO, fauna única, tradiciones vibrantes y algunos de los paisajes más espectaculares de África.',
+        'Etiopía tiene su propio calendario, su propia escritura y una de las tradiciones cristianas más antiguas del mundo. En un solo viaje puedes ver iglesias talladas en la roca, lobos que no viven en ningún otro lugar y uno de los sitios más calurosos de la Tierra.',
       facts: [
         ['Historia', 'Antigua'],
         ['Culturas', 'Vivas'],
@@ -907,39 +907,39 @@ export const translations = {
       eyebrow: 'Por qué viajar con Ethio Origins',
       title: 'Por qué los viajeros eligen Ethio Origins',
       description:
-        'La experiencia en el destino, la planificación privada y el acceso auténtico se unen para crear viajes personales, cuidados y profundamente conectados con el lugar.',
+        'Vivimos aquí, guiamos aquí y planificamos cada viaje nosotros mismos. Recibes consejos sinceros, una ruta a tu medida y un equipo local a tu lado desde el primer mensaje hasta el último día.',
       features: [
         [
-          '15+',
-          'Años de experiencia en el destino',
-          'Conocimiento regional profundo adquirido tras años de planificar y guiar viajes por Etiopía.',
+          '3+',
+          'Años guiando por Etiopía',
+          'Conocemos los caminos, las estaciones y a la gente, para que cada día de tu viaje esté bien planificado.',
         ],
         [
           '100%',
           'Viajes a medida',
-          'Cada itinerario se diseña cuidadosamente según tu ritmo, intereses, comodidad y estilo de viaje.',
+          'Cuéntanos tus fechas, tu ritmo y tus intereses. Adaptamos la ruta a ti, y no al revés.',
         ],
         [
           'Expertos',
           'Guías por toda Etiopía',
-          'Viaja con guías expertos que dan vida a la historia, la cultura y los paisajes.',
+          'Guías con conocimiento que dan vida a la historia, la cultura y los paisajes de una forma que recordarás.',
         ],
         [
           'Auténtico',
           'Acceso cultural',
-          'Encuentros significativos con comunidades, tradiciones e historias más allá del turismo común.',
+          'Mercados, aldeas, fiestas y ceremonias del café, visitados con respeto y con personas que los conocen.',
         ],
       ],
       promiseEyebrow: 'Nuestra promesa',
       promise:
-        'No solo mostramos Etiopía. Te ayudamos a vivirla mediante encuentros significativos, guía experta y viajes cuidadosamente diseñados.',
+        'No solo te mostramos Etiopía. Te presentamos a su gente, sus historias y los lugares que más queremos.',
     },
     gallery: {
       reel: 'Ethio Origins / Reel visual',
       eyebrow: 'A través de la mirada del viajero',
       title: 'Etiopía, vista y vivida',
       description:
-        'Descubre los paisajes, el patrimonio, la vida silvestre y los momentos cotidianos que encuentran los viajeros al explorar Etiopía.',
+        'Paisajes, lugares sagrados, fauna y vida cotidiana, tal como los viajeros los encuentran en el camino.',
       notes: ['Paisajes', 'Tradiciones', 'Conexiones humanas'],
       view: 'Ver galería completa',
       pause: 'Pausar galería',
@@ -961,12 +961,12 @@ export const translations = {
       eyebrow: 'Nuestra historia',
       title: 'Viajar con propósito',
       paragraphs: [
-        'Ethio Origins Tours nació con una misión simple: compartir la riqueza de Etiopía con el mundo mediante experiencias auténticas, responsables e inolvidables.',
-        'Nuestro equipo combina un profundo conocimiento del destino, experiencia profesional y una pasión genuina por la cultura, la historia y la naturaleza etíopes. Vamos más allá de las visitas para crear viajes que fomentan conexión, comprensión y descubrimiento.',
-        'Nuestros viajes apoyan negocios de las comunidades, promueven la preservación cultural, fomentan prácticas responsables y contribuyen al desarrollo sostenible del turismo en Etiopía.',
+        'Ethio Origins Tour fue fundada por Asfaw Adane Ali, guía turístico nacido en Lalibela, con un deseo sencillo: compartir la Etiopía real con el mundo.',
+        'Nuestro equipo une el conocimiento local con años de experiencia como guías. Dedicamos tiempo a las historias de cada lugar, para que te vayas comprendiéndolo y no solo habiéndolo visto.',
+        'Apoyamos a los negocios locales, respetamos a las comunidades que visitamos y planificamos viajes que ayudan a proteger la cultura y la naturaleza.',
       ],
       quote:
-        'No solo guiamos viajes. Creamos conexiones significativas entre los viajeros y el alma de Etiopía.',
+        'No solo guiamos viajes. Conectamos a los viajeros con el alma de Etiopía.',
     },
     footer: {
       description:
@@ -1281,17 +1281,17 @@ export const translations = {
     ],
     experiences: {
       eyebrow: 'Voyages signature',
-      title: 'Des voyages exceptionnels, conçus avec expertise',
+      title: 'Des voyages qui valent le détour',
       description:
-        "Découvrez l'Éthiopie à travers des expériences soigneusement sélectionnées qui mêlent culture, histoire, nature et rencontres culturelles authentiques.",
+        "De trois jours à Lalibela à douze jours à travers le nord et la vallée de l'Omo. Chaque itinéraire s'adapte à vos dates, à votre rythme et à vos envies.",
       discover: 'Découvrir le voyage',
       exploreMore: 'Voir plus',
     },
     destinations: {
       eyebrow: 'Où explorer',
-      title: "Découvrez les régions remarquables de l'Éthiopie",
+      title: 'Hauts plateaux, déserts et villes sacrées',
       description:
-        "Parcourez des merveilles historiques, des paysages spectaculaires et des expériences culturelles authentiques dans l'une des destinations les plus diverses d'Afrique.",
+        'Parcourez des églises taillées dans la roche, marchez sur de hauts sentiers de montagne ou approchez un volcan dans le Danakil. Commencez par le lieu qui vous attire.',
       exploreDestinations: 'Explorer les destinations',
       exploreTrip: 'Découvrir la destination',
       exploreMore: 'Voir plus',
@@ -1300,7 +1300,7 @@ export const translations = {
       eyebrow: "Pourquoi l'Éthiopie",
       title: "Pourquoi l'Éthiopie captive les voyageurs",
       description:
-        "Peu de destinations offrent un mélange aussi remarquable d'histoire, de culture, de nature et d'authenticité. L'Éthiopie abrite des civilisations anciennes, des sites UNESCO, une faune unique, des traditions vivantes et certains des paysages les plus spectaculaires d'Afrique.",
+        "L'Éthiopie a son propre calendrier, sa propre écriture et l'une des plus anciennes traditions chrétiennes du monde. En un seul voyage, vous pouvez voir des églises taillées dans la roche, des loups qui ne vivent nulle part ailleurs et l'un des endroits les plus chauds de la planète.",
       facts: [
         ['Histoire', 'Ancienne'],
         ['Cultures', 'Vivantes'],
@@ -1312,39 +1312,39 @@ export const translations = {
       eyebrow: 'Pourquoi voyager avec Ethio Origins',
       title: 'Pourquoi les voyageurs choisissent Ethio Origins',
       description:
-        'Expertise approfondie de la destination, planification privée et accès authentique se combinent pour créer des voyages personnels, raffinés et profondément liés au lieu.',
+        'Nous vivons ici, nous guidons ici et nous préparons chaque voyage nous-mêmes. Vous recevez des conseils honnêtes, un itinéraire qui vous convient et une équipe locale à vos côtés, du premier message au dernier jour.',
       features: [
         [
-          '15+',
-          "Années d'expertise de la destination",
-          "Une connaissance régionale approfondie acquise au fil des années de planification et d'accompagnement de voyages en Éthiopie.",
+          '3+',
+          'Années à guider en Éthiopie',
+          'Nous connaissons les routes, les saisons et les gens, pour que chaque jour de votre voyage soit bien préparé.',
         ],
         [
           '100%',
           'Voyages sur mesure',
-          'Chaque itinéraire est conçu selon votre rythme, vos intérêts, votre confort et votre style de voyage.',
+          "Donnez-nous vos dates, votre rythme et vos envies. L'itinéraire s'adapte à vous, et non l'inverse.",
         ],
         [
           'Experts',
           "Guides dans toute l'Éthiopie",
-          "Voyagez avec des guides experts qui donnent vie à l'histoire, à la culture et aux paysages.",
+          "Des guides compétents qui donnent vie à l'histoire, à la culture et aux paysages, et dont vous vous souviendrez.",
         ],
         [
           'Authentique',
           'Accès culturel',
-          'Des rencontres significatives avec des communautés, traditions et histoires au-delà des visites ordinaires.',
+          'Marchés, villages, fêtes et cérémonies du café, visités avec respect et avec des personnes qui les connaissent.',
         ],
       ],
       promiseEyebrow: 'Notre promesse',
       promise:
-        "Nous ne montrons pas seulement l'Éthiopie. Nous vous aidons à la vivre grâce à des rencontres significatives, un accompagnement expert et des voyages soigneusement conçus.",
+        "Nous ne vous montrons pas seulement l'Éthiopie. Nous vous présentons ses habitants, ses histoires et les lieux que nous aimons le plus.",
     },
     gallery: {
       reel: 'Ethio Origins / Carnet visuel',
       eyebrow: 'À travers le regard des voyageurs',
       title: "L’Éthiopie, vue et vécue",
       description:
-        'Découvrez les paysages, le patrimoine, la faune et les moments du quotidien que rencontrent les voyageurs en explorant l’Éthiopie.',
+        'Paysages, lieux sacrés, faune et vie quotidienne, tels que les voyageurs les rencontrent en chemin.',
       notes: ['Paysages', 'Traditions', 'Liens humains'],
       view: 'Voir toute la galerie',
       pause: 'Mettre la galerie en pause',
@@ -1366,12 +1366,12 @@ export const translations = {
       eyebrow: 'Notre histoire',
       title: 'Voyager avec sens',
       paragraphs: [
-        "Ethio Origins Tours a été fondé avec une mission simple : partager la richesse de l'Éthiopie avec le monde grâce à des expériences authentiques, responsables et inoubliables.",
-        "Notre équipe associe connaissance approfondie de la destination, expertise professionnelle et passion sincère pour la culture, l'histoire et la nature éthiopiennes. Nous allons au-delà des visites pour créer des voyages qui favorisent connexion, compréhension et découverte.",
-        "Nos voyages soutiennent les entreprises des communautés visitées, favorisent la préservation culturelle, encouragent les pratiques responsables et contribuent au développement durable du tourisme en Éthiopie.",
+        'Ethio Origins Tour a été fondée par Asfaw Adane Ali, guide touristique né à Lalibela, avec un souhait simple : partager la vraie Éthiopie avec le monde.',
+        "Notre équipe allie la connaissance du terrain à des années d'expérience comme guides. Nous prenons le temps de raconter l'histoire de chaque lieu, pour que vous le compreniez et ne l'ayez pas seulement vu.",
+        'Nous soutenons les entreprises locales, respectons les communautés que nous visitons et préparons des voyages qui aident à protéger la culture et la nature.',
       ],
       quote:
-        "Nous ne guidons pas seulement des voyages. Nous créons des liens significatifs entre les voyageurs et l'âme de l'Éthiopie.",
+        "Nous ne guidons pas seulement des voyages. Nous relions les voyageurs à l'âme de l'Éthiopie.",
     },
     footer: {
       description:

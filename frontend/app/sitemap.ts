@@ -5,8 +5,8 @@ import { tourCategories } from '@/features/tours'
 import { getBlogPosts, getTours } from '@/lib/api/cms'
 import { absoluteUrl } from '@/lib/seo/urls'
 
-// Tours and posts are managed in the admin, so the list is read live.
-export const dynamic = 'force-dynamic'
+// Tours and posts are managed in the admin, so the list is rebuilt from them every few minutes.
+export const revalidate = 300
 
 /** Sitemap files are XML, so an address with `&` in it would break them. */
 function sitemapImages(image: string) {

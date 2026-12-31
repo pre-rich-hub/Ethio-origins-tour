@@ -87,6 +87,12 @@ export type CmsTestimonial = {
   experience: string
 }
 
+/**
+ * Tours and posts are kept for a minute, so an edit in the admin shows up within about a minute,
+ * and a search engine reading many pages at once does not run into the API's request limit.
+ */
+const ADMIN_CONTENT_SECONDS = 60
+
 function slugify(value: string) {
   return value
     .toLowerCase()
@@ -316,7 +322,7 @@ export async function getTours() {
     {
       fallback: null,
       timeoutMs: 15000,
-      next: { revalidate: 0 },
+      next: { revalidate: ADMIN_CONTENT_SECONDS },
     },
   )
   const items = Array.isArray(data)
@@ -335,7 +341,7 @@ export async function getFeaturedTours() {
   const data = await apiFetch<ApiTour[] | null>('/api/v1/tours/featured', {
     fallback: null,
     timeoutMs: 15000,
-    next: { revalidate: 0 },
+    next: { revalidate: ADMIN_CONTENT_SECONDS },
   })
   const apiTours = (Array.isArray(data) ? data : [])
     .map(safeMapApiTour)
@@ -354,12 +360,13 @@ export async function getTourByRoute(route: string) {
   try {
     const data = await apiFetch<ApiTour | null>(path, {
       timeoutMs: 15000,
-      next: { revalidate: 0 },
+      next: { revalidate: ADMIN_CONTENT_SECONDS },
     })
     return data ? safeMapApiTour(data) ?? fallback : undefined
   } catch (error) {
-    if (isApiError(error) && error.code === 'not_found') return fallback
-    return fallback
+    if (fallback || (isApiError(error) && error.code === 'not_found')) return fallback
+    // The API did not answer. "Not found" here would make search engines drop a real tour.
+    throw error
   }
 }
 
@@ -420,7 +427,7 @@ export async function getGalleryImages() {
 export async function getTestimonials(): Promise<CmsTestimonial[]> {
   const data = await apiFetch<ApiTestimonial[]>('/api/v1/testimonials', {
     fallback: [],
-    next: { revalidate: 0 },
+    next: { revalidate: ADMIN_CONTENT_SECONDS },
   })
 
   return data.map((testimonial) => ({
@@ -437,7 +444,7 @@ export async function getBlogPosts() {
     {
       fallback: null,
       timeoutMs: 15000,
-      next: { revalidate: 0 },
+      next: { revalidate: ADMIN_CONTENT_SECONDS },
     },
   )
   const items = Array.isArray(data)
@@ -467,12 +474,13 @@ export async function getBlogPostBySlug(slug: string) {
   try {
     const data = await apiFetch<ApiBlogPost | null>(`/api/v1/blog/slug/${slug}`, {
       timeoutMs: 15000,
-      next: { revalidate: 0 },
+      next: { revalidate: ADMIN_CONTENT_SECONDS },
     })
     return data ? mapApiBlogPost(data) : null
   } catch (error) {
     if (isApiError(error) && error.code === 'not_found') return null
-    if (!fallback) return null
+    // As with tours: only the API may say that a post does not exist.
+    if (!fallback) throw error
 
     return {
       slug: fallback.slug,

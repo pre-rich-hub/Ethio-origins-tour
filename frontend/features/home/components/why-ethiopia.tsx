@@ -19,8 +19,8 @@ export function WhyEthiopia() {
   }))
 
   return (
-    <section id="about" className="bg-coffee py-14 md:py-16">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
+    <section id="about" className="bg-coffee py-16 md:py-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
         <Reveal effect="curtain">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <HomePhoto
@@ -45,12 +45,12 @@ export function WhyEthiopia() {
             {t.why.description}
           </p>
 
-          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-7">
             {translatedFacts.map((f) => (
               <div
                 key={f.label}
               >
-                <div className="font-serif text-2xl font-medium text-gold md:text-[1.7rem]">
+                <div className="font-serif text-3xl font-medium text-gold md:text-4xl">
                   {f.value}
                 </div>
                 <div className="mt-1 font-sans text-xs uppercase tracking-wider text-cream/70">

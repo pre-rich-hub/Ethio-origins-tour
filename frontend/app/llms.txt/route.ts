@@ -8,7 +8,7 @@ import { siteConfig } from '@/lib/seo/site-config'
 import { absoluteUrl } from '@/lib/seo/urls'
 
 // A plain-text summary of the company for AI assistants, always from the published tours.
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 export async function GET() {
   const tours = await getTours()
