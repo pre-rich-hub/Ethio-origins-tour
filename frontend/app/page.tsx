@@ -68,10 +68,11 @@ export default async function Page() {
       <FeaturedDestinations items={featuredDestinations} />
       <WhyEthiopia />
       <CustomJourneys />
-      <HomeGallery items={galleryImages.slice(0, 6)} />
       {/* Manual testimonials are temporarily hidden in favor of live Trustindex reviews. */}
       {/* <HomeTestimonials items={testimonials} /> */}
       <TrustindexReviews />
+      {/* Kept apart from CustomJourneys: two full-width photos in a row read as one. */}
+      <HomeGallery items={galleryImages.slice(0, 6)} />
       <BrandStory />
       <SiteFooter />
     </main>
