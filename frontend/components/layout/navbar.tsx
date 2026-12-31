@@ -181,6 +181,9 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
   const { language, setLanguage, t } = useLanguage()
   const [scrolled, setScrolled] = useState(false)
   const scrolledRef = useRef(false)
+  // Slides away while moving down the page and returns as soon as the visitor heads back up.
+  const [tucked, setTucked] = useState(false)
+  const lastScrollY = useRef(0)
   const [open, setOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   // A menu's photos are only requested once a visitor reaches for that menu.
@@ -223,6 +226,15 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
       if (scrolledRef.current !== nextScrolled) {
         scrolledRef.current = nextScrolled
         setScrolled(nextScrolled)
+      }
+
+      const y = window.scrollY
+      if (y <= 120) {
+        setTucked(false)
+        lastScrollY.current = y
+      } else if (Math.abs(y - lastScrollY.current) > 8) {
+        setTucked(y > lastScrollY.current)
+        lastScrollY.current = y
       }
     }
 
@@ -333,6 +345,10 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
         solid || scrolled || openMenu
           ? 'bg-forest/95 backdrop-blur-md shadow-lg shadow-forest/20'
           : 'bg-transparent'
+      } ${
+        tucked && !open && !openMenu && !languageMenuOpen
+          ? '-translate-y-full has-[:focus-visible]:translate-y-0'
+          : ''
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-8 md:py-4">
