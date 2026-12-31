@@ -19,12 +19,12 @@ export function ContactHero() {
         fill
         priority
         sizes="100vw"
-        className="-z-10 object-cover object-[42%_50%]"
+        className="z-0 object-cover object-center"
       />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,42,32,0.86)_0%,rgba(18,42,32,0.55)_50%,rgba(0,0,0,0.12)_100%)]" />
-      <div className="absolute inset-x-0 top-0 -z-10 h-44 bg-gradient-to-b from-black/50 to-transparent" />
+      <div className="absolute inset-0 z-0 bg-[linear-gradient(90deg,rgba(18,42,32,0.72)_0%,rgba(18,42,32,0.4)_50%,rgba(0,0,0,0)_85%)]" />
+      <div className="absolute inset-x-0 top-0 z-0 h-40 bg-gradient-to-b from-black/50 to-transparent" />
 
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8">
         <Link
           href="/"
           className="hero-rise inline-flex items-center gap-2 font-sans text-sm text-cream/80 transition-colors hover:text-gold"
