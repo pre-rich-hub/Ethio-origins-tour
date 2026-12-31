@@ -1,7 +1,6 @@
 'use client'
 
 import { HomePhoto } from '@/components/shared/home-photo'
-import { Parallax } from '@/components/shared/parallax'
 import { Reveal } from '@/components/shared/reveal'
 import { useLanguage } from '@/lib/i18n/language'
 
@@ -23,16 +22,14 @@ export function WhyEthiopia() {
     <section id="about" className="bg-coffee py-14 md:py-16">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
         <Reveal effect="curtain">
-          <div className="relative h-[340px] overflow-hidden rounded-2xl md:h-[460px]">
-            <Parallax>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <HomePhoto
               name="lalibela-guests"
               alt="A guide and a guest beside the rock-hewn Church of Saint George in Lalibela"
               fill
-              sizes="(max-width: 1024px) 110vw, 50vw"
-              className="object-cover object-[100%_70%]"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
             />
-            </Parallax>
             <div className="absolute inset-0 bg-gradient-to-t from-coffee/40 to-transparent" />
           </div>
         </Reveal>
