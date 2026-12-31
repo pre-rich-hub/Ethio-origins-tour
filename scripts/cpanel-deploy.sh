@@ -33,6 +33,13 @@ fi
 renice -n 15 $$ > /dev/null 2>&1 || true
 export NEXT_TELEMETRY_DISABLED=1 UV_THREADPOOL_SIZE=2 TOKIO_WORKER_THREADS=2 RAYON_NUM_THREADS=2
 unset HOSTNAME PORT || true
+# Native modules start one thread per visible core. The server shows 32 cores but
+# allows 100 processes/threads in total, so show the build only two of them.
+export VIPS_CONCURRENCY=1
+if command -v taskset > /dev/null; then
+  first=$((RANDOM % $(nproc)))
+  taskset -cp "$first,$(((first + 1) % $(nproc)))" $$ > /dev/null 2>&1 || true
+fi
 # The hosting shell caps address space; without this flag every WebAssembly
 # instance (fetch, webpack hashing) reserves ~10 GB of it and fails.
 export NODE_OPTIONS=--disable-wasm-trap-handler
@@ -51,7 +58,7 @@ test -f "$LIVE/.env.production"
 
 cd "$SRC/frontend"
 cp "$LIVE/.env.production" .env.production
-step "Limits: address space $(ulimit -v) KB, data $(ulimit -d) KB, processes $(ulimit -u)"
+step "Limits: address space $(ulimit -v) KB, data $(ulimit -d) KB, processes $(ulimit -u), cores visible $(nproc)"
 step "Installing packages"
 NODE_ENV=development npm install --no-save --no-audit --no-fund --maxsockets=3
 step "Building"
