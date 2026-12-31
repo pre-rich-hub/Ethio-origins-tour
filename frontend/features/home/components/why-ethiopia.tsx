@@ -20,21 +20,21 @@ export function WhyEthiopia() {
 
   return (
     <section id="about" className="bg-coffee py-16 md:py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
-        <Reveal effect="curtain">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 lg:grid-cols-12 lg:gap-14">
+        <Reveal effect="curtain" className="lg:col-span-5">
+          <div className="relative h-[320px] overflow-hidden rounded-2xl md:h-[460px]">
             <HomePhoto
               name="lalibela-guests"
               alt="A guide and a guest beside the rock-hewn Church of Saint George in Lalibela"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover object-[95%_50%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-coffee/40 to-transparent" />
           </div>
         </Reveal>
 
-        <Reveal delay={2}>
+        <Reveal delay={2} className="lg:col-span-7">
           <p className="mb-3 font-sans text-xs uppercase tracking-luxe text-gold">
             {t.why.eyebrow}
           </p>
