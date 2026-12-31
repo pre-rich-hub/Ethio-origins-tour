@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Clock, MapPin, Users } from 'lucide-react'
 import { trackSeoEvent } from '@/lib/analytics/events'

@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef } from 'react'
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import { ArrowLeft, ArrowRight, Quote } from 'lucide-react'
 import { SectionHeading } from '@/components/shared/section-heading'
 import { useLanguage } from '@/lib/i18n/language'

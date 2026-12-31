@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import Link from 'next/link'
 import { Pause, Play, Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'

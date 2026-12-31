@@ -69,6 +69,8 @@ const nextConfig = {
   }),
   poweredByHeader: false,
   images: {
+    // Uploaded photos never change under the same address, so a resized copy is kept for a month.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",

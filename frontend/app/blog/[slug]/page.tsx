@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import Link from 'next/link'
 import { ArrowLeft, CalendarDays } from 'lucide-react'
 import type { Metadata } from 'next'

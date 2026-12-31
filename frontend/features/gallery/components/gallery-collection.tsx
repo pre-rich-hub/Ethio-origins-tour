@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Reveal } from '@/components/shared/reveal'

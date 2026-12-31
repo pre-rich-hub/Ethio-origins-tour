@@ -75,6 +75,11 @@ cp -r public "$NEW/public"
 cp "$LIVE/app.cjs" "$NEW/app.cjs"
 cp "$LIVE/.env.production" "$NEW/.env.production"
 mkdir -p "$NEW/tmp"
+# Photos the live site has already resized: without these, every release starts slow again.
+if [ -d "$LIVE/.next/cache/images" ]; then
+  mkdir -p "$NEW/.next/cache"
+  cp -r "$LIVE/.next/cache/images" "$NEW/.next/cache/images" || rm -rf "$NEW/.next/cache/images"
+fi
 BUILD_ID=$(cat "$NEW/.next/BUILD_ID")
 
 step "Testing build $BUILD_ID before it goes live"
@@ -113,3 +118,12 @@ if [ "$ok" != 1 ]; then
   exit 1
 fi
 step "DONE: build $BUILD_ID is live"
+
+# Resize the admin's own photos now, so the first visitor does not wait for it.
+for path in / /tours /destinations /gallery /blog; do
+  curl -s -m 40 "$SITE$path" || true
+done | grep -oE '/_next/image\?url=%2Fapi[^" ]+' | sed 's/&amp;/\&/g' | grep -E 'w=(384|640|750|828|1080|1200)&' | sort -u > "$LOGDIR/photos.txt" || true
+while read -r photo; do
+  curl -s -o /dev/null -m 40 -H 'Accept: image/webp' "$SITE$photo" || true
+done < "$LOGDIR/photos.txt"
+step "Prepared $(wc -l < "$LOGDIR/photos.txt") photo sizes"

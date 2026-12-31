@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
@@ -358,7 +358,8 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
           aria-label="Ethio Origins Tour home"
         >
           <Image
-            src="/brand/ethio-origin-logo-dark-transparent-2026.webp"
+            src="/brand/ethio-origin-logo-dark-480.webp"
+            unoptimized
             alt="Ethio Origins Ethiopia Tours"
             width={420}
             height={223}
@@ -564,7 +565,8 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
                 className="flex h-14 w-28 shrink-0 items-center"
               >
                 <Image
-                  src="/brand/ethio-origin-logo-dark-transparent-2026.webp"
+                  src="/brand/ethio-origin-logo-dark-480.webp"
+            unoptimized
                   alt="Ethio Origins Ethiopia Tours"
                   width={420}
                   height={223}

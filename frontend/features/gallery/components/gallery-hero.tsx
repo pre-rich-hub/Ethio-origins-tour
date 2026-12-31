@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import Link from 'next/link'
 import { ArrowDown, ArrowLeft } from 'lucide-react'
 import type { CSSProperties } from 'react'

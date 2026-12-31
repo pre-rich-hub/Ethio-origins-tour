@@ -1,94 +1,93 @@
 'use client'
 
-import Image, { type ImageLoaderProps } from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, ChevronDown, Pause, Play } from 'lucide-react'
+import { HomePhoto } from '@/components/shared/home-photo'
 import { trackSeoEvent } from '@/lib/analytics/events'
 import { useLanguage } from '@/lib/i18n/language'
-import { homePhotoLoader } from '@/lib/images/home-photos'
 
 const heroFrames = [
   {
-    src: '/images/home/lalibela.webp',
+    name: 'lalibela',
     alt: 'Church of St. George in Lalibela at sunset, carved down into the rock',
     move: 'hero-push-in',
     position: '50% 45%',
   },
   {
-    src: '/images/home/timkat.webp',
+    name: 'timkat',
     alt: 'Crowds in white gathered around the bath of Fasilides in Gondar for Timkat',
     move: 'hero-pull-out',
     position: '45% 50%',
   },
   {
-    src: '/images/home/simien.webp',
+    name: 'simien',
     alt: 'Rock towers and deep valleys of the Simien Mountains',
     move: 'hero-pan-left',
     position: '45% 55%',
   },
   {
-    src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782422861/IMG-20260511-WA0023_l9w0jc.jpg',
+    name: 'elephants',
     alt: 'Two elephants meeting on a forest track in Ethiopia',
     move: 'hero-push-in',
     position: '50% 76%',
   },
   {
-    src: '/images/home/erta-ale.webp',
+    name: 'erta-ale',
     alt: 'Glowing lava inside the crater of the Erta Ale volcano',
     move: 'hero-push-in',
     position: '50% 55%',
   },
   {
-    src: '/images/home/addis-ababa.webp',
+    name: 'addis-ababa',
     alt: 'Addis Ababa at night with the Science Museum lit up',
     move: 'hero-pan-right',
     position: '50% 50%',
   },
   {
-    src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782246561/Private_Omo_Valley_Tours_From_Addis_Ababa_xvpppa.jpg',
+    name: 'omo-dancers',
     alt: 'Dancers silhouetted at sunset in the Omo Valley',
     move: 'hero-pan-right',
     position: '50% 45%',
   },
   {
-    src: '/images/home/blue-nile-falls.webp',
+    name: 'blue-nile-falls',
     alt: 'Blue Nile Falls with a rainbow in the spray',
     move: 'hero-pull-out',
     position: '60% 55%',
   },
   {
-    src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782373760/Day_trek_to_Simien_Mountain_m7u1xw.jpg',
+    name: 'geladas',
     alt: 'Gelada monkeys grazing below the Simien Mountains',
     move: 'hero-pan-left',
     position: '50% 55%',
   },
   {
-    src: '/images/home/harar.webp',
+    name: 'harar',
     alt: 'Harar Gate lit up at night beside the Living Museum sign',
     move: 'hero-push-in',
     position: '65% 50%',
   },
   {
-    src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782248872/4996249580453896_lrt6x7.jpg',
+    name: 'danakil',
     alt: 'Green and orange mineral pools in the Danakil Depression',
     move: 'hero-pull-out',
     position: '50% 60%',
   },
   {
-    src: '/images/home/gondar.webp',
+    name: 'gondar',
     alt: 'Fasilides Castle in Gondar under a cloudy sky',
     move: 'hero-push-in',
     position: '50% 45%',
   },
   {
-    src: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782422791/IMG-20251228-WA0021_xliusy.jpg',
+    name: 'highland-lake',
     alt: 'Lake winding between green hills in the Ethiopian highlands',
     move: 'hero-pan-left',
     position: '50% 50%',
   },
   {
-    src: '/images/home/lake-assale.webp',
+    name: 'lake-assale',
     alt: 'Rock island mirrored in the salt water of Lake Assale at dusk',
     move: 'hero-pan-right',
     position: '35% 45%',
@@ -99,10 +98,8 @@ const SCENE_MS = 6000
 
 const rise = (delay: number) => ({ '--rise-delay': `${delay}ms` }) as CSSProperties
 
-const heroLoader = ({ src, width }: ImageLoaderProps) =>
-  src.startsWith('/images/home/')
-    ? homePhotoLoader({ src, width })
-    : src.replace('/image/upload/', `/image/upload/f_auto,q_auto:good,w_${width},c_limit/`)
+// Only on screens at least this tall is the phone slice of a photo as wide as the screen.
+const PHONE = '(max-width: 640px) and (max-aspect-ratio: 3/5)'
 
 export function Hero() {
   const { t } = useLanguage()
@@ -174,15 +171,15 @@ export function Hero() {
 
           return (
             <div
-              key={frame.src}
+              key={frame.name}
               aria-hidden={!isActive}
               className={`absolute inset-0 transition-opacity duration-[1800ms] ease-in-out ${
                 isActive ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <Image
-                loader={heroLoader}
-                src={frame.src}
+              <HomePhoto
+                name={frame.name}
+                phoneMedia={PHONE}
                 alt={frame.alt}
                 fill
                 priority={index === 0}

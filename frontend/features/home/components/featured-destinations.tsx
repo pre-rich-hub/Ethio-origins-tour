@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Reveal } from '@/components/shared/reveal'
@@ -202,7 +202,7 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
                       src={cloudinaryImage(d.image || '/placeholder.svg', cloudinaryTransforms.card)}
                       alt={d.name}
                       fill
-                      sizes="(max-width: 640px) 82vw, 420px"
+                      sizes="(max-width: 640px) 60vw, 420px"
                       className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.07]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />

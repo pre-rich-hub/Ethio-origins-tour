@@ -460,7 +460,8 @@ export function SiteFooter() {
         <div className="grid gap-x-8 gap-y-7 pb-7 pt-8 sm:grid-cols-3 lg:pb-9 lg:pt-9 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
           <div className="sm:col-span-3 lg:col-span-1">
             <Image
-              src="/brand/ethio-origin-logo-dark-transparent-2026.webp"
+              src="/brand/ethio-origin-logo-dark-480.webp"
+            unoptimized
               alt="Ethio Origins Ethiopia Tours"
               width={420}
               height={223}

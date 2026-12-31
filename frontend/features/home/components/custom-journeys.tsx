@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import {
   Compass,
   Handshake,
@@ -9,9 +8,9 @@ import {
   UserRound,
 } from 'lucide-react'
 import { Parallax } from '@/components/shared/parallax'
+import { HomePhoto } from '@/components/shared/home-photo'
 import { Reveal } from '@/components/shared/reveal'
 import { useLanguage } from '@/lib/i18n/language'
-import { homePhotoLoader } from '@/lib/images/home-photos'
 
 const features = [
   {
@@ -56,12 +55,12 @@ export function CustomJourneys() {
     >
       <div className="absolute inset-0 z-0">
         <Parallax>
-        <Image
-          loader={homePhotoLoader}
-          src="/images/home/gondar-castle.webp"
+        <HomePhoto
+          name="gondar-castle"
           alt="Stone towers and walls of the royal castle in Gondar"
           fill
-          // The section is very tall on phones, so the photo is shown far wider than the screen.
+          // The section is very tall on phones, where only a narrow slice of the photo shows.
+          phoneMedia="(max-width: 480px)"
           sizes="(max-width: 768px) 400vw, 100vw"
           className="size-full object-cover object-[70%_40%]"
         />

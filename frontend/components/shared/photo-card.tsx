@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import Link from 'next/link'
 import { ArrowRight, Clock } from 'lucide-react'
 import { Reveal } from '@/components/shared/reveal'
@@ -43,7 +43,7 @@ export function PhotoCard({
           src={cloudinaryImage(image || '/placeholder.svg', cloudinaryTransforms.card)}
           alt={imageAlt}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 640px) 70vw, (max-width: 1024px) 50vw, 33vw"
           className="absolute inset-0 size-full object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.07]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent sm:from-black/80 sm:via-black/20" />

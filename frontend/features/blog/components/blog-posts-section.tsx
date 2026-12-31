@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import Link from 'next/link'
 import { ArrowRight, CalendarDays } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/language'
@@ -70,7 +70,7 @@ export function BlogPostsSection({ items = posts }: { items?: BlogPost[] }) {
                       src={cloudinaryImage(post.image, cloudinaryTransforms.card)}
                       alt=""
                       fill
-                      sizes="(min-width: 768px) 33vw, 100vw"
+                      sizes="(min-width: 768px) 33vw, 70vw"
                       className="size-full object-cover transition-transform duration-[1.2s] group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-transparent to-transparent" />

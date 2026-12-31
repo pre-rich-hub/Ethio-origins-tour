@@ -27,7 +27,7 @@ export function WhyEthiopia() {
               name="lalibela-guests"
               alt="A guide and a guest beside the rock-hewn Church of Saint George in Lalibela"
               fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 640px) 85vw, (max-width: 1024px) 100vw, 45vw"
               className="object-cover object-[95%_50%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-coffee/40 to-transparent" />

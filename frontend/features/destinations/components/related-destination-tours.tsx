@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { tours } from '@/features/tours/data/tours'
@@ -63,7 +63,7 @@ export function RelatedDestinationTours({
                   src={cloudinaryImage(tour.image, cloudinaryTransforms.card)}
                   alt={tour.imageAlt}
                   fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
+                  sizes="(min-width: 768px) 33vw, 70vw"
                   className="size-full object-cover transition-transform duration-[1.2s] group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/12 to-transparent" />

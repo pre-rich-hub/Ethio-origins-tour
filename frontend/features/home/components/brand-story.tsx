@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/shared/site-image'
 import { Reveal } from '@/components/shared/reveal'
 import { useLanguage } from '@/lib/i18n/language'
 
@@ -19,7 +19,7 @@ export function BrandStory() {
               src={storyPhoto}
               alt="An Ethio Origins guide with two travelers at the edge of the Ethiopian highlands"
               fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
+              sizes="(max-width: 640px) 80vw, (max-width: 1024px) 100vw, 42vw"
               className="object-cover object-[50%_60%]"
             />
           </div>
