@@ -1,4 +1,4 @@
-import { MessageCircle } from 'lucide-react'
+import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import { createWhatsAppUrl } from '@/lib/whatsapp'
 
 export function WhatsAppButton() {
@@ -10,7 +10,7 @@ export function WhatsAppButton() {
       aria-label="Chat with Ethio Origins Tour on WhatsApp"
       className="flex size-12 items-center justify-center rounded-full border border-white/30 bg-[#25D366] text-white shadow-lg backdrop-blur-md transition-transform hover:scale-105"
     >
-      <MessageCircle className="size-6" />
+      <WhatsAppIcon className="size-7" />
     </a>
   )
 }

@@ -1,4 +1,5 @@
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
+import { WhatsAppIcon } from '@/components/whatsapp-icon'
 import {
   createWhatsAppUrl,
   SECONDARY_PHONE,
@@ -8,7 +9,7 @@ import {
 
 export const contactMethods = [
   {
-    icon: MessageCircle,
+    icon: WhatsAppIcon,
     label: 'Call or WhatsApp',
     value: WHATSAPP_PHONE_DISPLAY,
     href: createWhatsAppUrl('Hello Ethio Origins Tour, I would like to plan a trip.'),
