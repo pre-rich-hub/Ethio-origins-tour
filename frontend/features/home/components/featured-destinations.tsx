@@ -181,7 +181,7 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
                 })
               }
               aria-label={`Open dedicated page for ${d.name}`}
-              className="group block h-[400px] rounded-2xl min-w-[calc(100vw-2rem)] snap-start cursor-pointer touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold transition-transform duration-500 ease-out hover:-translate-y-1.5 sm:h-[440px] sm:min-w-[360px] lg:h-[480px] lg:min-w-[370px] xl:min-w-[390px]"
+              className="group block h-[370px] rounded-2xl min-w-[calc(100vw-2rem)] snap-start cursor-pointer touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold transition-transform duration-500 ease-out hover:-translate-y-1.5 sm:h-[380px] sm:min-w-[360px] lg:h-[400px] lg:min-w-[370px] xl:min-w-[390px]"
             >
               <article
                 className="relative flex size-full overflow-hidden rounded-2xl border border-cream/15 bg-coffee shadow-2xl shadow-black/25 transition-colors duration-500 group-hover:border-gold/60"

@@ -38,10 +38,10 @@ export const metadata = createMetadata({
   ogImageAlt: 'Ethiopian landscape with mountain light',
 })
 
-// The 10-day and 8-day Omo tours share a cover photo, so the homepage shows Bale's wolves for the first.
+// The 10-day and 8-day Omo tours share a cover photo, so the homepage gives the first its own.
 const homeTourImages: Record<string, string> = {
   '10-day-omo-valley-bale-mountains-cultural-adventure':
-    'https://res.cloudinary.com/divimnzxa/image/upload/v1782373759/Trekking_at_Bale_Mountains_3_Days_konkwz.jpg',
+    '/images/home/omo-valley-portrait.webp',
 }
 
 export default async function Page() {

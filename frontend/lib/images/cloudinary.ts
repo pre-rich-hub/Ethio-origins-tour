@@ -3,7 +3,6 @@ const CLOUDINARY_UPLOAD_SEGMENT = '/image/upload/'
 export const cloudinaryTransforms = {
   hero: 'f_auto,q_auto:eco,w_1600,c_fill,g_auto',
   card: 'f_auto,q_auto:eco,w_640,h_480,c_fill,g_auto',
-  wide: 'f_auto,q_auto:good,w_1000,h_640,c_fill,g_auto',
   gallery: 'f_auto,q_auto:eco,w_800,h_620,c_fill,g_auto',
   thumbnail: 'f_auto,q_auto:eco,w_240,h_180,c_fill,g_auto',
   menu: 'f_auto,q_auto:eco,w_560,h_320,c_fill,g_auto',

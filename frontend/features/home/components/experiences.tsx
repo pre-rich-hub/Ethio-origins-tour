@@ -17,9 +17,6 @@ export type ExperienceCard = {
   description: string
 }
 
-// Rows alternate wide and narrow cards on large screens.
-const columns = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7', 'lg:col-span-6', 'lg:col-span-6']
-
 export function Experiences({ items }: { items: ExperienceCard[] }) {
   const { t } = useLanguage()
 
@@ -32,13 +29,13 @@ export function Experiences({ items }: { items: ExperienceCard[] }) {
           description={t.experiences.description}
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
           {items.map((exp, index) => (
             <Reveal
               key={exp.title}
               effect="curtain"
-              delay={(index % 2) * 1.5}
-              className={`h-[430px] sm:h-[460px] ${columns[index % columns.length]}`}
+              delay={index % 3}
+              className="h-[370px] sm:h-[360px]"
             >
               <Link
                 href={`/tours/${exp.slug}`}
@@ -46,10 +43,10 @@ export function Experiences({ items }: { items: ExperienceCard[] }) {
                 className="group relative flex size-full cursor-pointer touch-manipulation overflow-hidden rounded-2xl bg-coffee shadow-[0_24px_50px_-28px_rgba(24,55,43,0.55)] transition-[transform,box-shadow] duration-700 ease-out hover:-translate-y-1.5 hover:shadow-[0_40px_70px_-30px_rgba(24,55,43,0.75)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
                 <Image
-                  src={cloudinaryImage(exp.image || '/placeholder.svg', cloudinaryTransforms.wide)}
+                  src={cloudinaryImage(exp.image || '/placeholder.svg', cloudinaryTransforms.card)}
                   alt={exp.title}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 710px"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="absolute inset-0 size-full object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.07]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/78 via-coffee/18 to-transparent transition-colors duration-500 group-hover:from-black/88 group-hover:via-coffee/28" />
@@ -71,7 +68,7 @@ export function Experiences({ items }: { items: ExperienceCard[] }) {
 
                   <div className="grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-700 ease-out sm:grid-rows-[0fr] sm:opacity-0 sm:group-hover:grid-rows-[1fr] sm:group-hover:opacity-100 sm:group-focus-visible:grid-rows-[1fr] sm:group-focus-visible:opacity-100">
                     <p className="max-w-lg overflow-hidden font-sans text-sm font-light leading-relaxed text-cream/86">
-                      <span className="block pt-3">{exp.description}</span>
+                      <span className="mt-3 line-clamp-2 sm:line-clamp-none">{exp.description}</span>
                     </p>
                   </div>
                   </div>
