@@ -55,6 +55,9 @@ export const translations = {
       primaryCta: 'Explore Tours',
       secondaryCta: 'Talk to Expert',
       scroll: 'Scroll down',
+      scenes: ['Lalibela', 'Simien Mountains', 'Wild Ethiopia', 'Omo Valley', 'Danakil Depression', 'The Highlands', 'Gondar'],
+      pause: 'Pause slideshow',
+      play: 'Play slideshow',
     },
     trust: [
       'Travelers Hosted',
@@ -458,6 +461,9 @@ export const translations = {
       primaryCta: 'Touren entdecken',
       secondaryCta: 'Reise planen',
       scroll: 'Nach unten scrollen',
+      scenes: ['Lalibela', 'Simien-Gebirge', 'Wildes Äthiopien', 'Omo-Tal', 'Danakil-Senke', 'Das Hochland', 'Gondar'],
+      pause: 'Diashow anhalten',
+      play: 'Diashow abspielen',
     },
     trust: [
       'Betreute Reisende',
@@ -861,6 +867,9 @@ export const translations = {
       primaryCta: 'Explorar tours',
       secondaryCta: 'Planifica tu viaje',
       scroll: 'Desplazarse hacia abajo',
+      scenes: ['Lalibela', 'Montañas Simien', 'Etiopía salvaje', 'Valle del Omo', 'Depresión de Danakil', 'Las tierras altas', 'Gondar'],
+      pause: 'Pausar presentación',
+      play: 'Reproducir presentación',
     },
     trust: [
       'Viajeros recibidos',
@@ -1264,6 +1273,9 @@ export const translations = {
       primaryCta: 'Explorer les circuits',
       secondaryCta: 'Planifier votre voyage',
       scroll: 'Faire défiler',
+      scenes: ['Lalibela', 'Monts Simien', 'Éthiopie sauvage', 'Vallée de l’Omo', 'Dépression du Danakil', 'Les hauts plateaux', 'Gondar'],
+      pause: 'Mettre le diaporama en pause',
+      play: 'Lancer le diaporama',
     },
     trust: [
       'Voyageurs accueillis',

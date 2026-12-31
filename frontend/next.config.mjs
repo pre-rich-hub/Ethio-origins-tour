@@ -123,6 +123,17 @@ const nextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      {
+        // Public pages: browsers check for a new version on every visit. The
+        // default lets them show the previous deploy once before updating.
+        source: "/((?!_next/|api/|assets/|admin|login|.*\\..*).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, must-revalidate",
+          },
+        ],
+      },
     ];
   },
   async redirects() {

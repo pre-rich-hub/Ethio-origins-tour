@@ -182,3 +182,45 @@ html {
     transform: translateY(0);
   }
 }
+
+/* Homepage hero: each photo drifts like a slow camera move. Motion is opt-out for reduced-motion users. */
+@keyframes hero-push-in {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.16); }
+}
+
+@keyframes hero-pull-out {
+  from { transform: scale(1.18) translate3d(1%, 1%, 0); }
+  to { transform: scale(1.04); }
+}
+
+@keyframes hero-pan-left {
+  from { transform: scale(1.14) translate3d(2.5%, 0, 0); }
+  to { transform: scale(1.14) translate3d(-2.5%, 0, 0); }
+}
+
+@keyframes hero-pan-right {
+  from { transform: scale(1.14) translate3d(-2.5%, 0.5%, 0); }
+  to { transform: scale(1.14) translate3d(2.5%, -0.5%, 0); }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-camera {
+    animation: var(--hero-move) 9s linear both;
+    will-change: transform;
+  }
+
+  .hero-progress {
+    animation: hero-progress 6s linear both;
+  }
+
+  .hero-paused .hero-camera,
+  .hero-paused .hero-progress {
+    animation-play-state: paused;
+  }
+}
