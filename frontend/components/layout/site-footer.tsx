@@ -569,7 +569,8 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2.5 border-t border-cream/20 pb-6 pr-16 pt-4 lg:flex-row lg:items-center lg:justify-between lg:pb-4 min-[1500px]:pr-0">
+        {/* The space below keeps these lines clear of the floating review badge and chat buttons on phones. */}
+        <div className="flex flex-col items-center gap-2.5 border-t border-cream/20 pb-32 pt-4 text-center lg:flex-row lg:justify-between lg:pb-4 lg:pr-16 lg:text-left min-[1500px]:pr-0">
           <p className="font-sans text-xs text-cream/75">
             © {new Date().getFullYear()} Ethio Origins Tours. {t.footer.rights}
           </p>
@@ -584,7 +585,7 @@ export function SiteFooter() {
               Melba Technology
             </a>
           </p>
-          <div className="flex flex-wrap gap-x-7 gap-y-2">
+          <div className="flex flex-wrap justify-center gap-x-7 gap-y-2">
             {[
               { label: t.footer.terms, href: '/terms' },
               { label: t.footer.privacy, href: '/privacy' },
