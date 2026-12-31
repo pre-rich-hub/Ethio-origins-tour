@@ -21,19 +21,19 @@ export function TourContextLinks({ tour }: { tour: Tour }) {
   }
 
   return (
-    <section className="bg-stone py-12 md:py-16">
-      <div className="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-2 md:px-8">
+    <section className="py-12 md:py-16">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2 md:px-8">
         {relatedDestinations.length > 0 && (
           <div>
-            <p className="font-sans text-xs uppercase tracking-luxe text-gold">
+            <h2 className="font-serif text-2xl font-medium text-foreground">
               {t.toursPage.relatedDestinations}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            </h2>
+            <div className="mt-4 flex flex-wrap gap-2.5">
               {relatedDestinations.map((destination) => (
                 <Link
                   key={destination.slug}
                   href={`/destinations/${destination.slug}`}
-                  className="border border-border bg-card px-4 py-3 font-sans text-xs uppercase tracking-widest text-forest transition-colors hover:border-gold hover:text-gold"
+                  className="flex min-h-11 items-center rounded-full border border-border bg-card px-4 font-sans text-sm text-forest transition-colors hover:border-gold hover:bg-gold hover:text-coffee"
                 >
                   {destination.name}
                 </Link>
@@ -43,15 +43,15 @@ export function TourContextLinks({ tour }: { tour: Tour }) {
         )}
         {relatedCategories.length > 0 && (
           <div>
-            <p className="font-sans text-xs uppercase tracking-luxe text-gold">
+            <h2 className="font-serif text-2xl font-medium text-foreground">
               {t.toursPage.relatedTourStyles}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            </h2>
+            <div className="mt-4 flex flex-wrap gap-2.5">
               {relatedCategories.map((category) => (
                 <Link
                   key={category.slug}
                   href={`/tours/${category.slug}`}
-                  className="border border-border bg-card px-4 py-3 font-sans text-xs uppercase tracking-widest text-forest transition-colors hover:border-gold hover:text-gold"
+                  className="flex min-h-11 items-center rounded-full border border-border bg-card px-4 font-sans text-sm text-forest transition-colors hover:border-gold hover:bg-gold hover:text-coffee"
                 >
                   {category.name}
                 </Link>

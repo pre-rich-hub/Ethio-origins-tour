@@ -184,14 +184,8 @@ export default async function TourPage({ params }: TourPageProps) {
   const relatedTours = getRelatedTours(tour, availableTours)
 
   return (
-    <main className="bg-stone text-foreground">
-      <Navbar solid />
-      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 md:px-8">
-        <TourBreadcrumbs
-          currentHref={`/tours/${tour.slug}`}
-          tour={tour}
-        />
-      </div>
+    <main className="bg-background text-foreground">
+      <Navbar />
       <JsonLd
         data={createBreadcrumbSchema([
           { name: 'Home', path: '/' },
@@ -209,8 +203,8 @@ export default async function TourPage({ params }: TourPageProps) {
           price: tour.adultPrice,
         })}
       />
-      <TourDetailHero gallery={gallery} tour={tour} />
-      <TourDetailContent tour={tour} />
+      <TourDetailHero tour={tour} />
+      <TourDetailContent tour={tour} gallery={gallery} />
       <TourContextLinks tour={tour} />
       <RelatedTours relatedTours={relatedTours} />
       <SiteFooter />

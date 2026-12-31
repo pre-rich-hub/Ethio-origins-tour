@@ -1,22 +1,26 @@
 import Link from 'next/link'
 
-type BreadcrumbItem = {
+export type BreadcrumbItem = {
   label: string
   href: string
 }
 
-export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumbs({ items, onPhoto = false }: { items: BreadcrumbItem[]; onPhoto?: boolean }) {
   return (
-    <nav aria-label="Breadcrumb" className="font-sans text-xs uppercase tracking-widest">
-      <ol className="flex flex-wrap items-center gap-2 text-muted-foreground">
+    <nav aria-label="Breadcrumb" className={onPhoto ? 'font-sans text-sm' : 'font-sans text-xs uppercase tracking-widest'}>
+      <ol className={`flex flex-wrap items-center gap-2 ${onPhoto ? 'text-cream/80' : 'text-muted-foreground'}`}>
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1
 
           return (
-            <li key={item.href} className="flex items-center gap-2">
+            <li
+              key={item.href}
+              // The page title stands right below, so phones skip repeating it.
+              className={`items-center gap-2 ${onPhoto && isCurrent ? 'hidden sm:flex' : 'flex'}`}
+            >
               {index > 0 && <span aria-hidden="true">/</span>}
               {isCurrent ? (
-                <span aria-current="page" className="text-foreground">
+                <span aria-current="page" className={onPhoto ? 'text-cream' : 'text-foreground'}>
                   {item.label}
                 </span>
               ) : (

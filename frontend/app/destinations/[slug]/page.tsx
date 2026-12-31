@@ -5,16 +5,13 @@ import { SiteFooter } from '@/components/layout/site-footer'
 import { JsonLd } from '@/components/seo/json-ld'
 import {
   DestinationCta,
+  DestinationDetailContent,
   DestinationDetailHero,
-  DestinationOverview,
-  DestinationPersonalization,
-  DestinationSampleFlow,
-  DestinationTravelGuide,
   RelatedDestinationTours,
   RelatedDestinations,
   destinations,
 } from '@/features/destinations'
-import { getDestinationByRoute } from '@/lib/api/cms'
+import { getDestinationByRoute, getTours } from '@/lib/api/cms'
 import {
   createMetadata,
   createNotFoundMetadata,
@@ -23,7 +20,6 @@ import {
   createBreadcrumbSchema,
   createDestinationSchema,
 } from '@/lib/seo/schemas'
-import { DestinationBreadcrumbs } from './destination-breadcrumbs'
 
 type DestinationPageProps = {
   params: Promise<{
@@ -71,7 +67,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
     permanentRedirect(`/destinations/${destinationRedirects[slug]}`)
   }
 
-  const destination = await getDestinationByRoute(slug)
+  const [destination, availableTours] = await Promise.all([getDestinationByRoute(slug), getTours()])
 
   if (!destination) {
     notFound()
@@ -94,8 +90,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
 
   return (
     <main className="bg-background text-foreground">
-      <Navbar solid />
-      <DestinationBreadcrumbs destination={destination} />
+      <Navbar />
       <JsonLd
         data={createBreadcrumbSchema([
           { name: 'Home', path: '/' },
@@ -114,11 +109,8 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
         />
       ) : null}
       <DestinationDetailHero destination={destination} />
-      <DestinationOverview destination={destination} />
-      <DestinationTravelGuide destination={destination} />
-      <DestinationSampleFlow destination={destination} />
-      <DestinationPersonalization destination={destination} />
-      <RelatedDestinationTours destination={destination} />
+      <DestinationDetailContent destination={destination} />
+      <RelatedDestinationTours destination={destination} availableTours={availableTours} />
       <RelatedDestinations relatedDestinations={relatedDestinations} />
       <DestinationCta destination={destination} />
       <SiteFooter />

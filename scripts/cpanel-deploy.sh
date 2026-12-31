@@ -120,9 +120,12 @@ fi
 step "DONE: build $BUILD_ID is live"
 
 # Resize the admin's own photos now, so the first visitor does not wait for it.
-for path in / /tours /destinations /gallery /blog; do
-  curl -s -m 40 "$SITE$path" || true
-done | grep -oE '/_next/image\?url=%2Fapi[^" ]+' | sed 's/&amp;/\&/g' | grep -E 'w=(384|640|750|828|1080|1200)&' | sort -u > "$LOGDIR/photos.txt" || true
+{
+  for path in / /tours /destinations /gallery /blog; do echo "$SITE$path"; done
+  curl -s -m 40 "$SITE/sitemap.xml" | grep -oE "$SITE/tours/[a-z0-9-]+" | sort -u || true
+} | while read -r page; do
+  curl -s -m 40 "$page" || true
+done | grep -oE '/_next/image\?url=%2Fapi[^" ]+' | sed 's/&amp;/\&/g' | grep -E 'w=(640|750|828|1080|1200|1920)&' | sort -u > "$LOGDIR/photos.txt" || true
 while read -r photo; do
   curl -s -o /dev/null -m 40 -H 'Accept: image/webp' "$SITE$photo" || true
 done < "$LOGDIR/photos.txt"

@@ -30,9 +30,6 @@ const detailTemplates: Record<
     importantNote: string
     itineraryActivities: (title: string, destination: string, day: number) => string
     itineraryMeals: string
-    itineraryOvernight: (isLast: boolean) => string
-    itineraryTitle: (destination: string, day: number) => string
-    moment: (destination: string, index: number) => string
   }
 > = {
   DE: {
@@ -51,11 +48,6 @@ const detailTemplates: Record<
     itineraryActivities: (title, destination, day) =>
       `Tag ${day} wird rund um ${title} gestaltet, mit privater Begleitung, lokalem Kontext und einem angenehmen Reiserhythmus in der Region ${destination}.`,
     itineraryMeals: 'Nach bestätigtem Tagesplan',
-    itineraryOvernight: (isLast) =>
-      isLast ? 'Abreise oder Anschlussprogramm' : 'Flexibel nach bestätigter Route',
-    itineraryTitle: (destination, day) => `Tag ${day}: Geführtes Erlebnis in ${destination}`,
-    moment: (destination, index) =>
-      `Ausgewählter Höhepunkt ${index + 1} der privaten Reise in ${destination}`,
   },
   ES: {
     arrivalInfo: [
@@ -73,11 +65,6 @@ const detailTemplates: Record<
     itineraryActivities: (title, destination, day) =>
       `El día ${day} se organiza alrededor de ${title}, con acompañamiento privado, contexto local y un ritmo cómodo en la zona de ${destination}.`,
     itineraryMeals: 'Según el plan diario confirmado',
-    itineraryOvernight: (isLast) =>
-      isLast ? 'Salida o extensión del viaje' : 'Flexible según la ruta confirmada',
-    itineraryTitle: (destination, day) => `Día ${day}: Experiencia guiada en ${destination}`,
-    moment: (destination, index) =>
-      `Momento destacado ${index + 1} del viaje privado en ${destination}`,
   },
   FR: {
     arrivalInfo: [
@@ -95,11 +82,6 @@ const detailTemplates: Record<
     itineraryActivities: (title, destination, day) =>
       `Le jour ${day} est organisé autour de ${title}, avec accompagnement privé, contexte local et rythme confortable dans la région de ${destination}.`,
     itineraryMeals: 'Selon le programme journalier confirmé',
-    itineraryOvernight: (isLast) =>
-      isLast ? 'Départ ou extension du voyage' : 'Flexible selon l’itinéraire confirmé',
-    itineraryTitle: (destination, day) => `Jour ${day}: Expérience guidée à ${destination}`,
-    moment: (destination, index) =>
-      `Temps fort ${index + 1} du voyage privé à ${destination}`,
   },
 }
 
@@ -819,15 +801,12 @@ function localizeTourDetails<T extends Tour>(
   const templates = detailTemplates[language]
   const itinerary = tour.itinerary.map((item, index) => {
     const day = item.day ?? index + 1
-    const isLast = index === tour.itinerary.length - 1
 
     return {
       ...item,
       activities: templates.itineraryActivities(title, destination, day),
       meals:
         'meals' in item && item.meals ? templates.itineraryMeals : undefined,
-      overnight: templates.itineraryOvernight(isLast),
-      title: templates.itineraryTitle(destination, day),
     }
   })
 
@@ -837,9 +816,6 @@ function localizeTourDetails<T extends Tour>(
   } = {
     included: tour.included.length ? templates.included : [],
     itinerary,
-    moments: tour.moments.map((_, index) =>
-      templates.moment(destination, index),
-    ),
   } as Partial<T>
 
   if ('arrivalInfo' in tour && Array.isArray(tour.arrivalInfo)) {

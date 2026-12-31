@@ -85,6 +85,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-background">
       <body className="font-sans antialiased">
+        <link rel="preconnect" href="https://res.cloudinary.com" />
         <LanguageProvider>
           <JsonLd data={createOrganizationSchema()} />
           <JsonLd data={createTravelAgencySchema()} />

@@ -234,7 +234,7 @@ export function mapApiTour(apiTour: ApiTour): Tour {
     .filter(Boolean)
   const itinerary = apiTour.itinerary?.length
     ? apiTour.itinerary.map(normalizeItineraryItem)
-    : matchedFallback?.itinerary ?? template.itinerary
+    : matchedFallback?.itinerary ?? []
   const durationDays = apiTour.durationDays || itinerary.length
   const apiDestinations = apiTour.destinations?.length
     ? apiTour.destinations
@@ -246,11 +246,13 @@ export function mapApiTour(apiTour: ApiTour): Tour {
     : matchedFallback?.destination ?? 'Ethiopia'
   const categorySlugs = apiTour.categories.map((category) => categorySlug(category.name)).filter(Boolean)
   const description = apiTour.description || apiTour.overview || matchedFallback?.description || `Explore ${destination} with Ethio Origins Tour.`
-  const moments = itinerary.map((day) => day.title).filter(Boolean)
+  const moments = matchedFallback?.moments ?? []
   const highlights = apiTour.categories.map((category) => category.name).filter(Boolean).join(' · ') || destination
 
   return {
     ...template,
+    // Without details of its own, a tour must not show the notes of the tour it borrows its shape from.
+    ...(matchedFallback ? {} : { arrivalInfo: undefined, importantNote: undefined }),
     id: apiTour.id,
     slug,
     title: apiTour.name,
@@ -268,7 +270,7 @@ export function mapApiTour(apiTour: ApiTour): Tour {
     reviewCount: apiTour.noOfRates ?? 0,
     destination,
     bestFor: highlights,
-    moments: moments.length ? moments : [destination, ...apiTour.categories.map((category) => category.name)],
+    moments,
     included: apiTour.included ?? matchedFallback?.included ?? [],
     excluded: apiTour.excluded ?? matchedFallback?.excluded ?? [],
     itinerary,
