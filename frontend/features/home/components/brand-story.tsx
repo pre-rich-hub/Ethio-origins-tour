@@ -11,8 +11,8 @@ export function BrandStory() {
   return (
     <section id="philosophy" className="bg-background py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-5">
-          <div className="relative h-[400px] overflow-hidden rounded-md md:h-[540px]">
+        <Reveal effect="curtain" className="lg:col-span-5">
+          <div className="relative h-[400px] overflow-hidden rounded-2xl md:h-[600px]">
             <Image
               src={cloudinaryImage(
                 'https://res.cloudinary.com/divimnzxa/image/upload/v1782422779/IMG-20251228-WA0007_sef2nn.jpg',

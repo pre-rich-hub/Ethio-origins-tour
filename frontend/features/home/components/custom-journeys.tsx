@@ -8,6 +8,8 @@ import {
   ShieldCheck,
   UserRound,
 } from 'lucide-react'
+import { Parallax } from '@/components/shared/parallax'
+import { Reveal } from '@/components/shared/reveal'
 import { useLanguage } from '@/lib/i18n/language'
 import { homePhotoLoader } from '@/lib/images/home-photos'
 
@@ -53,6 +55,7 @@ export function CustomJourneys() {
       className="relative isolate overflow-hidden bg-coffee py-20 text-cream md:py-28"
     >
       <div className="absolute inset-0 z-0">
+        <Parallax>
         <Image
           loader={homePhotoLoader}
           src="/images/home/gondar-palace.webp"
@@ -61,12 +64,13 @@ export function CustomJourneys() {
           sizes="100vw"
           className="size-full object-cover object-[70%_40%]"
         />
+        </Parallax>
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(24,55,43,0.96),rgba(31,77,58,0.82)_48%,rgba(0,0,0,0.42))]" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-coffee/80 to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+        <Reveal className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
           <div className="max-w-2xl">
             <p className="mb-3 font-sans text-xs uppercase tracking-luxe text-gold">
               {t.custom.eyebrow}
@@ -79,13 +83,13 @@ export function CustomJourneys() {
           <p className="max-w-2xl text-pretty font-sans text-lg font-light leading-relaxed text-cream/82 md:text-xl">
             {t.custom.description}
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {translatedFeatures.map((f) => (
+          {translatedFeatures.map((f, index) => (
+            <Reveal key={f.title} delay={index}>
             <article
-              key={f.title}
-              className="group min-h-[310px] border border-cream/16 bg-cream/8 p-7 shadow-2xl shadow-black/10 backdrop-blur-sm transition-colors hover:border-gold/60 hover:bg-cream/12"
+              className="group h-full min-h-[310px] rounded-2xl border border-cream/16 bg-cream/8 p-7 shadow-2xl shadow-black/10 backdrop-blur-sm transition-[transform,background-color,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-gold/60 hover:bg-cream/12"
             >
               <div className="flex items-start justify-between gap-5">
                 <f.icon className="size-8 text-gold" strokeWidth={1.4} />
@@ -102,6 +106,7 @@ export function CustomJourneys() {
                 {f.text}
               </p>
             </article>
+            </Reveal>
           ))}
         </div>
 

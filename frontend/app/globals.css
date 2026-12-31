@@ -214,3 +214,58 @@ html {
     animation-play-state: paused;
   }
 }
+
+/* Homepage motion: content arrives once, photos unroll and settle. See Reveal. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translate3d(0, 1.75rem, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0ms) both;
+  }
+
+  .photo-settle {
+    animation: hero-push-in 9s linear both;
+  }
+
+  [data-reveal='wait'] {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0);
+  }
+
+  [data-reveal='in'] {
+    transition:
+      opacity 1s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  }
+
+  .reveal-curtain[data-reveal='wait'] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0 round 1rem);
+  }
+
+  .reveal-curtain[data-reveal='in'] {
+    clip-path: inset(0 round 1rem);
+    transition: clip-path 1.3s cubic-bezier(0.65, 0, 0.15, 1) var(--reveal-delay, 0ms);
+  }
+
+  .reveal-curtain[data-reveal='wait'] img {
+    transform: scale(1.2);
+  }
+
+  .reveal-curtain[data-reveal='in'] img {
+    transform: scale(1);
+    transition: transform 1.9s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

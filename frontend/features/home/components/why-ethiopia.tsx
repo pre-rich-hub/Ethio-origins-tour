@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { Parallax } from '@/components/shared/parallax'
 import { Reveal } from '@/components/shared/reveal'
 import { useLanguage } from '@/lib/i18n/language'
 import { cloudinaryImage, cloudinaryTransforms } from '@/lib/images/cloudinary'
@@ -22,8 +23,9 @@ export function WhyEthiopia() {
   return (
     <section id="about" className="bg-coffee py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-        <Reveal>
-          <div className="relative h-[420px] overflow-hidden rounded-md md:h-[560px]">
+        <Reveal effect="curtain">
+          <div className="relative h-[420px] overflow-hidden rounded-2xl md:h-[600px]">
+            <Parallax>
             <Image
               src={cloudinaryImage(
                 'https://res.cloudinary.com/divimnzxa/image/upload/v1782244137/adiss_ababa_Ethiopia_wj8emk.jpg',
@@ -34,11 +36,12 @@ export function WhyEthiopia() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
+            </Parallax>
             <div className="absolute inset-0 bg-gradient-to-t from-coffee/40 to-transparent" />
           </div>
         </Reveal>
 
-        <div>
+        <Reveal delay={2}>
           <p className="mb-3 font-sans text-xs uppercase tracking-luxe text-gold">
             {t.why.eyebrow}
           </p>
@@ -63,7 +66,7 @@ export function WhyEthiopia() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

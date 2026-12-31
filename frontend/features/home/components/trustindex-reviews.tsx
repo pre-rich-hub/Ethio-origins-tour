@@ -3,6 +3,7 @@
 import Image, { type ImageLoaderProps } from 'next/image'
 import { useCallback, useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
+import { Reveal } from '@/components/shared/reveal'
 import { useLanguage } from '@/lib/i18n/language'
 import { homePhotoLoader } from '@/lib/images/home-photos'
 import { siteConfig } from '@/lib/seo/site-config'
@@ -160,7 +161,7 @@ export function TrustindexReviews() {
     <>
       <section id="traveler-reviews" className="overflow-hidden bg-background py-16 md:py-24">
         <div className="mx-auto grid max-w-[1500px] gap-12 px-6 md:px-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16">
-          <div>
+          <Reveal>
             <p className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
               {t.testimonials.eyebrow}
             </p>
@@ -192,9 +193,9 @@ export function TrustindexReviews() {
               <TripadvisorOwl className="size-11" />
               <span className="font-sans text-xs font-bold">Tripadvisor</span>
             </a>
-          </div>
+          </Reveal>
 
-          <div className="relative min-w-0">
+          <Reveal delay={2} className="relative min-w-0">
             <button
               type="button"
               onClick={() => scrollReviews('previous')}
@@ -292,7 +293,7 @@ export function TrustindexReviews() {
                 <ChevronRight className="size-5" />
               </button>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

@@ -104,7 +104,7 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
   }
 
   const arrowClass =
-    'inline-flex size-11 items-center justify-center border border-cream/40 text-cream transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold'
+    'inline-flex size-11 items-center justify-center rounded-full border border-cream/40 text-cream transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold'
 
   return (
     <section
@@ -181,17 +181,17 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
                 })
               }
               aria-label={`Open dedicated page for ${d.name}`}
-              className="group block h-[400px] min-w-[calc(100vw-2rem)] snap-start cursor-pointer touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold transition-transform duration-500 ease-out hover:-translate-y-1.5 sm:h-[440px] sm:min-w-[360px] lg:h-[480px] lg:min-w-[370px] xl:min-w-[390px]"
+              className="group block h-[400px] rounded-2xl min-w-[calc(100vw-2rem)] snap-start cursor-pointer touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold transition-transform duration-500 ease-out hover:-translate-y-1.5 sm:h-[440px] sm:min-w-[360px] lg:h-[480px] lg:min-w-[370px] xl:min-w-[390px]"
             >
               <article
-                className="relative flex size-full overflow-hidden rounded-none border border-cream/18 bg-coffee shadow-2xl shadow-black/25 transition-colors duration-500 group-hover:border-gold/60"
+                className="relative flex size-full overflow-hidden rounded-2xl border border-cream/15 bg-coffee shadow-2xl shadow-black/25 transition-colors duration-500 group-hover:border-gold/60"
               >
                 <Image
                   src={cloudinaryImage(d.image || '/placeholder.svg', cloudinaryTransforms.card)}
                   alt={d.name}
                   fill
                   sizes="(max-width: 640px) calc(100vw - 2rem), 420px"
-                  className="absolute inset-0 size-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
+                  className="absolute inset-0 size-full object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.07]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20" />
                 <div className="absolute inset-0 bg-coffee/0 transition-colors duration-500 group-hover:bg-coffee/10" />
@@ -200,7 +200,7 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
                     {String((index % count) + 1).padStart(2, '0')}
                   </span>
                   {d.duration ? (
-                    <span className="border border-cream/25 bg-black/35 px-3 py-1.5 font-sans text-[0.6rem] font-bold uppercase tracking-[0.16em] text-cream backdrop-blur-sm sm:text-[0.62rem]">
+                    <span className="rounded-full border border-cream/25 bg-black/35 px-3 py-1.5 font-sans text-[0.6rem] font-bold uppercase tracking-[0.16em] text-cream backdrop-blur-sm sm:text-[0.62rem]">
                       {d.duration}
                     </span>
                   ) : null}
@@ -215,9 +215,11 @@ export function FeaturedDestinations({ items }: { items: Destination[] }) {
                   <p className="mt-2 line-clamp-3 max-w-[20rem] font-sans text-sm font-light leading-relaxed text-cream/80">
                     {d.description}
                   </p>
-                  <span className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 border border-cream/90 px-5 font-sans text-[0.64rem] font-bold uppercase tracking-[0.16em] text-cream transition-colors group-hover:border-gold group-hover:bg-gold group-hover:text-coffee sm:mt-6 sm:h-12 sm:w-auto sm:min-w-40 sm:text-[0.66rem] sm:tracking-[0.22em]">
+                  <span className="mt-5 flex items-center justify-between border-t border-cream/20 pt-4 font-sans text-[0.66rem] font-bold uppercase tracking-[0.18em] text-cream transition-colors duration-500 group-hover:text-gold sm:mt-6">
                     {t.destinations.exploreTrip}
-                    <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                    <span className="inline-flex size-10 items-center justify-center rounded-full border border-cream/50 text-cream transition-colors duration-500 group-hover:border-gold group-hover:bg-gold group-hover:text-coffee">
+                      <ArrowRight className="size-4 -rotate-45 transition-transform duration-500 ease-out group-hover:rotate-0" aria-hidden="true" />
+                    </span>
                   </span>
                 </div>
               </article>

@@ -97,6 +97,8 @@ const heroFrames = [
 
 const SCENE_MS = 6000
 
+const rise = (delay: number) => ({ '--rise-delay': `${delay}ms` }) as CSSProperties
+
 const heroLoader = ({ src, width }: ImageLoaderProps) =>
   src.startsWith('/images/home/')
     ? homePhotoLoader({ src, width })
@@ -205,29 +207,32 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-5xl justify-center px-4 py-16 text-center sm:py-12 sm:px-6 md:px-8">
         <div className="mx-auto max-w-4xl">
           <p
-            className="mb-5 flex items-center justify-center gap-2 font-sans text-[0.66rem] uppercase tracking-[0.2em] text-gold sm:gap-3 sm:text-xs sm:tracking-luxe md:text-sm"
+            className="hero-rise mb-5 flex items-center justify-center gap-2 font-sans text-[0.66rem] uppercase tracking-[0.2em] text-gold sm:gap-3 sm:text-xs sm:tracking-luxe md:text-sm"
           >
             {t.hero.eyebrow}
           </p>
           <h1
-            className="mx-auto max-w-[22rem] text-balance font-serif text-4xl font-medium leading-[0.98] text-cream min-[380px]:text-5xl sm:max-w-none sm:text-6xl md:text-7xl lg:text-8xl"
+            style={rise(120)}
+            className="hero-rise mx-auto max-w-[22rem] text-balance font-serif text-4xl font-medium leading-[0.98] text-cream min-[380px]:text-5xl sm:max-w-none sm:text-6xl md:text-7xl lg:text-8xl"
           >
             {t.hero.title}
           </h1>
           <p
-            className="mx-auto mt-5 max-w-[21rem] text-pretty font-sans text-sm font-light leading-relaxed text-cream/86 sm:mt-7 sm:max-w-2xl sm:text-base md:text-lg"
+            style={rise(260)}
+            className="hero-rise mx-auto mt-5 max-w-[21rem] text-pretty font-sans text-sm font-light leading-relaxed text-cream/86 sm:mt-7 sm:max-w-2xl sm:text-base md:text-lg"
           >
             {t.hero.description}
           </p>
           <div
-            className="mt-8 flex flex-col justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4"
+            style={rise(400)}
+            className="hero-rise mt-8 flex flex-col justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4"
           >
             <Link
               href="/tours"
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm bg-gold px-6 font-sans text-xs uppercase tracking-widest text-coffee transition-transform hover:-translate-y-0.5 sm:h-14 sm:w-auto sm:px-7 sm:text-sm"
+              className="group inline-flex h-12 w-full items-center justify-center gap-3 rounded-sm bg-gold px-6 font-sans text-xs uppercase tracking-widest text-coffee shadow-[0_18px_40px_-18px_rgba(201,162,39,0.9)] transition-[transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-16px_rgba(201,162,39,1)] sm:h-14 sm:w-auto sm:px-7 sm:text-sm"
             >
               {t.hero.primaryCta}
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1.5" />
             </Link>
             <a
               href="/contact"

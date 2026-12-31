@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Pause, Play, Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { Reveal } from '@/components/shared/reveal'
 import { useLanguage } from '@/lib/i18n/language'
 import { cloudinaryImage, cloudinaryTransforms } from '@/lib/images/cloudinary'
 
@@ -59,7 +60,7 @@ export function HomeGallery({ items }: { items: HomeGalleryImage[] }) {
               fill
               sizes="100vw"
               className={`object-cover object-[50%_35%] transition-opacity duration-1000 ease-in-out ${
-                isActive ? 'opacity-100' : 'opacity-0'
+                isActive ? 'photo-settle opacity-100' : index === scene.previous ? 'photo-settle opacity-0' : 'opacity-0'
               }`}
             />
           )
@@ -69,7 +70,7 @@ export function HomeGallery({ items }: { items: HomeGalleryImage[] }) {
       </div>
 
       <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-8 px-6 pb-28 pt-40 md:px-10 md:pb-24 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:pl-16 lg:pr-28">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="flex items-center gap-2 font-sans text-[0.68rem] font-bold uppercase tracking-[0.28em] text-gold">
             <Sparkles className="size-4" aria-hidden="true" />
             {t.gallery.eyebrow}
@@ -100,7 +101,7 @@ export function HomeGallery({ items }: { items: HomeGalleryImage[] }) {
               )}
             </button>
           </div>
-        </div>
+        </Reveal>
 
         <div className="grid w-full max-w-[17.5rem] shrink-0 grid-cols-6 sm:max-w-md gap-2 lg:w-[26rem] lg:grid-cols-3 lg:gap-3">
           {items.map((image, index) => (
@@ -112,7 +113,7 @@ export function HomeGallery({ items }: { items: HomeGalleryImage[] }) {
                 setIsPlaying(false)
               }}
               aria-current={scene.active === index || undefined}
-              className={`relative aspect-square overflow-hidden border transition-all duration-300 lg:aspect-video ${
+              className={`relative aspect-square overflow-hidden rounded-lg border transition-all duration-300 lg:aspect-video ${
                 scene.active === index
                   ? 'border-gold opacity-100'
                   : 'border-cream/30 opacity-65 hover:border-cream/60 hover:opacity-100'
