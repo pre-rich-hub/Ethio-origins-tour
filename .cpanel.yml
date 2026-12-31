@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/bash "$HOME/ethio-origins-src/scripts/cpanel-deploy.sh"
