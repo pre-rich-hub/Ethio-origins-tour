@@ -16,26 +16,68 @@ import {
   X,
 } from 'lucide-react'
 import { languages, useLanguage } from '@/lib/i18n/language'
+import { cloudinaryImage, cloudinaryTransforms } from '@/lib/images/cloudinary'
 import { siteConfig } from '@/lib/seo/site-config'
 
 const navDestinations: NavChild[] = [
-  { label: 'Lalibela', href: '/destinations/lalibela', meta: 'Amhara Highlands' },
-  { label: 'Omo Valley', href: '/destinations/omo-valley', meta: 'Southern Ethiopia' },
-  { label: 'Danakil Depression', href: '/destinations/danakil-depression', meta: 'Afar Region' },
-  { label: 'Bale Mountains', href: '/destinations/bale-mountains-national-park', meta: 'Oromia Highlands' },
+  {
+    label: 'Lalibela',
+    href: '/destinations/lalibela',
+    meta: 'Amhara Highlands',
+    image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782247186/Bet_Giyorgis_Rock-Hewn_Church_at_Lalibela___qffnvp.jpg',
+  },
+  {
+    label: 'Omo Valley',
+    href: '/destinations/omo-valley',
+    meta: 'Southern Ethiopia',
+    image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782246561/Private_Omo_Valley_Tours_From_Addis_Ababa_xvpppa.jpg',
+  },
+  {
+    label: 'Danakil Depression',
+    href: '/destinations/danakil-depression',
+    meta: 'Afar Region',
+    image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782248872/4996249580453896_lrt6x7.jpg',
+  },
+  {
+    label: 'Bale Mountains',
+    href: '/destinations/bale-mountains-national-park',
+    meta: 'Oromia Highlands',
+    image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782373759/Trekking_at_Bale_Mountains_3_Days_konkwz.jpg',
+  },
 ]
 
 const navTours: NavChild[] = [
-  { label: 'Omo Valley & Bale Mountains', href: '/tours/10-day-omo-valley-bale-mountains-cultural-adventure', meta: '10 Days' },
-  { label: 'Omo Valley Cultural Discovery', href: '/tours/8-day-omo-valley-cultural-discovery-tour', meta: '8 Days' },
-  { label: 'Lalibela Christmas Festival', href: '/tours/3-day-lalibela-genna-festival-tour', meta: '3 Days' },
-  { label: 'Danakil & Erta Ale Adventure', href: '/tours/4-day-danakil-depression-erta-ale-tour', meta: '4 Days' },
+  {
+    label: 'Omo Valley & Bale Mountains',
+    href: '/tours/10-day-omo-valley-bale-mountains-cultural-adventure',
+    meta: '10 Days',
+    image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782246561/40462096650629206_q68ntv.jpg',
+  },
+  {
+    label: 'Omo Valley Cultural Discovery',
+    href: '/tours/8-day-omo-valley-cultural-discovery-tour',
+    meta: '8 Days',
+    image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782375795/Dorze_Tribe_Ethiopia_ppus8s.jpg',
+  },
+  {
+    label: 'Lalibela Christmas Festival',
+    href: '/tours/3-day-lalibela-genna-festival-tour',
+    meta: '3 Days',
+    image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782247186/Bet_Giyorgis_Rock-Hewn_Church_at_Lalibela___qffnvp.jpg',
+  },
+  {
+    label: 'Danakil & Erta Ale Adventure',
+    href: '/tours/4-day-danakil-depression-erta-ale-tour',
+    meta: '4 Days',
+    image: 'https://res.cloudinary.com/divimnzxa/image/upload/v1782248873/Dallol_Ethiopia___%CC%97%CC%80__%E0%A9%88_z78ix6.jpg',
+  },
 ]
 
 type NavChild = {
   label: string
   href: string
   meta: string
+  image: string
 }
 
 type NavLink = {
@@ -52,6 +94,8 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
   const [scrolled, setScrolled] = useState(false)
   const scrolledRef = useRef(false)
   const [open, setOpen] = useState(false)
+  // Menu photos are only requested once a visitor reaches for the navigation.
+  const [menuImagesReady, setMenuImagesReady] = useState(false)
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false)
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null)
   const selectedLanguage =
@@ -159,7 +203,11 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
           />
         </Link>
 
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul
+          className="hidden items-center gap-8 lg:flex"
+          onPointerEnter={() => setMenuImagesReady(true)}
+          onFocus={() => setMenuImagesReady(true)}
+        >
           {links.map((l) => (
             <li key={l.href} className="group relative">
               <div className="flex items-center">
@@ -175,38 +223,49 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
               </div>
 
               {l.children && (
-                <div className="pointer-events-none absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-5 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-1 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-1 group-focus-within:opacity-100">
-                  <div className="overflow-hidden rounded-md border border-cream/15 bg-forest/92 shadow-2xl shadow-black/30 backdrop-blur-xl">
-                    <div className="border-b border-cream/10 px-5 py-4">
+                <div className="pointer-events-none absolute left-1/2 top-full z-50 w-[36rem] -translate-x-1/2 pt-5 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-1 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-1 group-focus-within:opacity-100">
+                  <div className="overflow-hidden rounded-md border border-cream/15 bg-forest/95 shadow-2xl shadow-black/30 backdrop-blur-xl">
+                    <div className="flex items-center justify-between gap-4 border-b border-cream/10 px-5 py-4">
                       <p className="font-sans text-[0.62rem] uppercase tracking-luxe text-gold">
                         {l.label}
                       </p>
+                      <a
+                        href={l.seeMoreHref ?? l.href}
+                        className="flex items-center gap-1.5 font-sans text-[0.65rem] uppercase tracking-widest text-cream/70 transition-colors hover:text-gold focus-visible:text-gold"
+                      >
+                        {l.seeMoreLabel ?? `${t.nav.all} ${l.label}`}
+                        <ArrowUpRight className="size-3.5" />
+                      </a>
                     </div>
-                    <div className="p-2">
+                    <div className="grid grid-cols-2 gap-3 p-3">
                       {l.children
                         .slice(0, l.previewLimit ?? l.children.length)
                         .map((child) => (
-                        <a
-                          key={child.href + child.label}
-                          href={child.href}
-                          className="block rounded-sm px-4 py-3 transition-colors hover:bg-cream/8 focus:bg-cream/8"
-                        >
-                          <span className="block font-serif text-lg leading-tight text-cream">
-                            {child.label}
-                          </span>
-                          <span className="mt-1 block font-sans text-[0.65rem] uppercase tracking-widest text-cream/52">
-                            {child.meta}
-                          </span>
-                        </a>
-                      ))}
-                      {l.children.length > (l.previewLimit ?? l.children.length) && (
-                        <a
-                          href={l.seeMoreHref}
-                          className="mt-1 block border-t border-cream/10 px-4 py-3 font-sans text-xs uppercase tracking-widest text-gold transition-colors hover:bg-cream/8 hover:text-cream"
-                        >
-                          {l.seeMoreLabel}
-                        </a>
-                      )}
+                          <a
+                            key={child.href + child.label}
+                            href={child.href}
+                            className="group/card relative block h-36 overflow-hidden rounded-sm bg-coffee outline-none ring-gold transition-shadow hover:ring-1 focus-visible:ring-2"
+                          >
+                            {menuImagesReady && (
+                              <Image
+                                src={cloudinaryImage(child.image, cloudinaryTransforms.menu)}
+                                alt=""
+                                fill
+                                sizes="280px"
+                                className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
+                              />
+                            )}
+                            <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/5" />
+                            <span className="absolute inset-x-4 bottom-3">
+                              <span className="block font-sans text-[0.62rem] font-medium uppercase tracking-widest text-cream/90">
+                                {child.meta}
+                              </span>
+                              <span className="mt-1 block font-serif text-lg leading-tight text-cream">
+                                {child.label}
+                              </span>
+                            </span>
+                          </a>
+                        ))}
                     </div>
                   </div>
                 </div>
@@ -404,13 +463,24 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
                                   key={child.href + child.label}
                                   href={child.href}
                                   onClick={closeMobileMenu}
-                                  className="group/child flex items-center justify-between gap-4 rounded-sm px-3 py-3 transition-colors hover:bg-cream/5"
+                                  className="group/child flex items-center gap-4 rounded-sm px-3 py-2.5 transition-colors hover:bg-cream/5"
                                 >
-                                  <span className="font-sans text-sm text-cream/78 transition-colors group-hover/child:text-cream">
-                                    {child.label}
+                                  <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-sm bg-coffee">
+                                    <Image
+                                      src={cloudinaryImage(child.image, cloudinaryTransforms.thumbnail)}
+                                      alt=""
+                                      fill
+                                      sizes="80px"
+                                      className="object-cover"
+                                    />
                                   </span>
-                                  <span className="shrink-0 font-sans text-[0.58rem] uppercase tracking-widest text-cream/35">
-                                    {child.meta}
+                                  <span className="min-w-0">
+                                    <span className="block font-sans text-sm leading-snug text-cream/85 transition-colors group-hover/child:text-cream">
+                                      {child.label}
+                                    </span>
+                                    <span className="mt-1 block font-sans text-[0.58rem] uppercase tracking-widest text-cream/50">
+                                      {child.meta}
+                                    </span>
                                   </span>
                                 </a>
                               ))}
