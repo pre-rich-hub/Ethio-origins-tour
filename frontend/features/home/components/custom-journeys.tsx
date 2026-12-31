@@ -61,18 +61,17 @@ export function CustomJourneys() {
           src="/images/home/gondar-palace.webp"
           alt="Royal castles of Gondar in warm evening light"
           fill
-          sizes="100vw"
+          // The section is very tall on phones, so the photo is shown far wider than the screen.
+          sizes="(max-width: 768px) 400vw, 100vw"
           className="size-full object-cover object-[70%_40%]"
         />
         </Parallax>
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(24,55,43,0.96),rgba(31,77,58,0.82)_48%,rgba(0,0,0,0.42))]" />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-coffee/80 to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 [text-shadow:0_1px_3px_rgba(0,0,0,0.75),0_0_14px_rgba(0,0,0,0.45)]">
         <Reveal className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
           <div className="max-w-2xl">
-            <p className="mb-3 font-sans text-xs uppercase tracking-luxe text-gold">
+            <p className="mb-3 font-sans text-xs font-bold uppercase tracking-luxe text-gold">
               {t.custom.eyebrow}
             </p>
             <h2 className="text-balance font-serif text-4xl font-medium leading-tight text-cream md:text-6xl">
@@ -80,7 +79,7 @@ export function CustomJourneys() {
             </h2>
           </div>
 
-          <p className="max-w-2xl text-pretty font-sans text-lg font-light leading-relaxed text-cream/82 md:text-xl">
+          <p className="max-w-2xl text-pretty font-sans text-lg font-light leading-relaxed text-cream md:text-xl">
             {t.custom.description}
           </p>
         </Reveal>
@@ -89,7 +88,7 @@ export function CustomJourneys() {
           {translatedFeatures.map((f, index) => (
             <Reveal key={f.title} delay={index}>
             <article
-              className="group h-full min-h-[310px] rounded-2xl border border-cream/16 bg-cream/8 p-7 shadow-2xl shadow-black/10 backdrop-blur-sm transition-[transform,background-color,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-gold/60 hover:bg-cream/12"
+              className="group h-full min-h-[310px] rounded-2xl border border-cream/16 bg-forest/70 p-7 backdrop-blur-sm transition-[transform,background-color,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-gold/60 hover:bg-forest/85"
             >
               <div className="flex items-start justify-between gap-5">
                 <f.icon className="size-8 text-gold" strokeWidth={1.4} />

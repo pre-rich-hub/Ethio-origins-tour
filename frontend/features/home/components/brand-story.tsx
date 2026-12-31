@@ -3,25 +3,24 @@
 import Image from 'next/image'
 import { Reveal } from '@/components/shared/reveal'
 import { useLanguage } from '@/lib/i18n/language'
-import { cloudinaryImage, cloudinaryTransforms } from '@/lib/images/cloudinary'
+
+const storyPhoto =
+  'https://res.cloudinary.com/divimnzxa/image/upload/f_auto,q_auto:good,w_1400/v1782422821/IMG-20260125-WA0025_fxc4nh.jpg'
 
 export function BrandStory() {
   const { t } = useLanguage()
 
   return (
-    <section id="philosophy" className="bg-background py-20 md:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16">
+    <section id="philosophy" className="bg-background py-14 md:py-16">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 lg:grid-cols-12 lg:gap-14">
         <Reveal effect="curtain" className="lg:col-span-5">
-          <div className="relative h-[400px] overflow-hidden rounded-2xl md:h-[600px]">
+          <div className="relative h-[320px] overflow-hidden rounded-2xl bg-stone md:h-[460px]">
             <Image
-              src={cloudinaryImage(
-                'https://res.cloudinary.com/divimnzxa/image/upload/v1782422779/IMG-20251228-WA0007_sef2nn.jpg',
-                cloudinaryTransforms.portrait,
-              )}
-              alt="An expert guide and travelers walking an Ethiopian highland ridge at golden hour"
+              src={storyPhoto}
+              alt="An Ethio Origins guide with two travelers at the edge of the Ethiopian highlands"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover"
+              className="object-cover object-[50%_60%]"
             />
           </div>
         </Reveal>
@@ -33,7 +32,7 @@ export function BrandStory() {
           <h2 className="text-balance font-serif text-3xl font-medium leading-tight text-foreground md:text-5xl">
             {t.story.title}
           </h2>
-          <div className="mt-6 space-y-5 font-sans text-base font-light leading-relaxed text-muted-foreground">
+          <div className="mt-5 space-y-4 font-sans text-base font-light leading-relaxed text-muted-foreground">
             <Reveal delay={0.5}>
               <p>
                 {t.story.paragraphs[0]}
