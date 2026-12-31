@@ -2,70 +2,48 @@
 
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { HomePhoto } from '@/components/shared/home-photo'
 import { useLanguage } from '@/lib/i18n/language'
-import Image from 'next/image'
-import { cloudinaryImage, cloudinaryTransforms } from '@/lib/images/cloudinary'
+
+const rise = (delay: number) => ({ '--rise-delay': `${delay}ms` }) as CSSProperties
 
 export function ContactHero() {
   const { t } = useLanguage()
 
   return (
-    <section className="relative isolate flex min-h-[620px] items-end overflow-hidden bg-coffee pt-28 md:min-h-[680px]">
-      <Image
-        src={cloudinaryImage(
-          'https://res.cloudinary.com/divimnzxa/image/upload/v1782305234/Debre_Libanos_anvjli.jpg',
-          cloudinaryTransforms.hero,
-        )}
-        alt="Ethiopian mountain landscape at sunset"
+    <section className="relative isolate flex min-h-[600px] items-end overflow-hidden bg-coffee pb-36 pt-32 text-cream md:min-h-[82svh] md:pb-48">
+      <HomePhoto
+        name="simien"
+        alt="Rock towers of the Simien Mountains"
         fill
         priority
         sizes="100vw"
-        className="absolute inset-0 z-0 size-full object-cover"
+        className="-z-10 object-cover object-[42%_50%]"
       />
-      <div className="absolute inset-0 z-0 bg-[linear-gradient(90deg,rgba(24,55,43,0.96)_0%,rgba(31,77,58,0.82)_46%,rgba(26,26,26,0.42)_100%)]" />
-      <div className="absolute inset-x-0 top-0 z-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,42,32,0.86)_0%,rgba(18,42,32,0.55)_50%,rgba(0,0,0,0.12)_100%)]" />
+      <div className="absolute inset-x-0 top-0 -z-10 h-44 bg-gradient-to-b from-black/50 to-transparent" />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-16 md:px-8 md:pb-20">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-widest text-cream/75 transition-colors hover:text-gold"
+          className="hero-rise inline-flex items-center gap-2 font-sans text-sm text-cream/80 transition-colors hover:text-gold"
         >
           <ArrowLeft className="size-4" />
           {t.contactPage.heroBack}
         </Link>
-        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
-          <div className="max-w-4xl">
-            <p className="font-sans text-xs uppercase tracking-luxe text-gold md:text-sm">
-              {t.contactPage.eyebrow}
-            </p>
-            <h1 className="mt-5 text-balance font-serif text-5xl font-medium leading-[0.98] text-cream sm:text-6xl md:text-7xl">
-              {t.contactPage.title}
-            </h1>
-            <p className="mt-7 max-w-2xl text-pretty font-sans text-base font-light leading-relaxed text-cream/85 md:text-lg">
-              {t.contactPage.description}
-            </p>
-          </div>
-
-          <div className="border border-cream/18 bg-cream/10 p-5 text-cream shadow-2xl shadow-black/25 backdrop-blur-md">
-            <p className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.24em] text-gold">
-              {t.contactPage.privatePlanning}
-            </p>
-            <div className="mt-5 grid grid-cols-2 gap-4 border-t border-cream/15 pt-5">
-              <div>
-                <p className="font-serif text-3xl leading-none">24h</p>
-                <p className="mt-2 font-sans text-[0.65rem] uppercase tracking-widest text-cream/62">
-                  {t.contactPage.replyWindow}
-                </p>
-              </div>
-              <div>
-                <p className="font-serif text-3xl leading-none">100%</p>
-                <p className="mt-2 font-sans text-[0.65rem] uppercase tracking-widest text-cream/62">
-                  {t.contactPage.tailorMade}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <h1
+          style={rise(120)}
+          className="hero-rise mt-7 max-w-4xl text-balance font-serif text-5xl font-medium leading-[1.02] sm:text-6xl md:text-7xl"
+        >
+          {t.contactPage.title}
+        </h1>
+        <p
+          style={rise(260)}
+          className="hero-rise mt-6 max-w-2xl text-pretty font-sans text-base font-light leading-relaxed text-cream/90 md:text-lg"
+        >
+          {t.contactPage.description}
+        </p>
       </div>
     </section>
   )

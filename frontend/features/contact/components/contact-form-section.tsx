@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, Clock } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { useLanguage } from '@/lib/i18n/language'
@@ -13,13 +13,39 @@ import { trackSeoEvent } from '@/lib/analytics/events'
 import { contactMethods } from '../data/contact-methods'
 
 const inputClass =
-  'w-full border border-border bg-cream px-4 py-3.5 font-sans text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-gold'
+  'w-full border-0 border-b border-coffee/30 bg-transparent px-0 py-3 font-sans text-base text-foreground outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-muted-foreground/80 hover:border-coffee/60 focus:border-gold focus:shadow-[0_1px_0_0_var(--gold)] aria-[invalid=true]:border-red-700'
 
 function FieldLabel({ children }: { children: ReactNode }) {
+  return <span className="block font-sans text-sm font-semibold text-foreground">{children}</span>
+}
+
+/** Choices shown as buttons: one tap instead of opening a list. */
+function Choices({
+  legend,
+  name,
+  options,
+  type,
+}: {
+  legend: string
+  name: string
+  options: readonly string[]
+  type: 'checkbox' | 'radio'
+}) {
   return (
-    <span className="mb-2 block font-sans text-[0.68rem] font-semibold uppercase tracking-widest text-muted-foreground">
-      {children}
-    </span>
+    <fieldset className="min-w-0">
+      <legend className="font-sans text-sm font-semibold text-foreground">{legend}</legend>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((option) => (
+          <label
+            key={option}
+            className="relative inline-flex min-h-11 cursor-pointer touch-manipulation items-center rounded-full border border-coffee/25 px-4 font-sans text-sm text-foreground transition-colors duration-300 hover:border-forest has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-cream has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold"
+          >
+            <input name={name} value={option} type={type} className="sr-only" />
+            {option}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   )
 }
 
@@ -100,7 +126,7 @@ export function ContactFormSection({ selectedTour }: { selectedTour?: string }) 
       form.reset()
       setRenderedAt(Date.now())
       setStatus('success')
-      setMessage('Thank you. Your inquiry has been sent successfully.')
+      setMessage(t.contactPage.form.success)
       trackSeoEvent('contact_submit_success', {
         route: '/contact',
         ctaLocation: 'contact_form_email',
@@ -116,16 +142,14 @@ export function ContactFormSection({ selectedTour }: { selectedTour?: string }) 
   }
 
   return (
-    <section className="py-20 md:py-28">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 md:px-8 lg:grid-cols-[minmax(0,1fr)_410px]">
-        <form
-          onSubmit={handleSubmit}
-          className="border border-border bg-card p-6 shadow-xl shadow-coffee/5 md:p-10"
-        >
-          <div className="grid gap-5 md:grid-cols-2">
+    <section className="relative z-10 pb-20 md:pb-28">
+      <div className="mx-auto max-w-7xl sm:px-6 md:px-8">
+        <div className="-mt-20 grid overflow-hidden bg-card shadow-[0_40px_90px_-40px_rgba(0,0,0,0.45)] sm:rounded-2xl md:-mt-28 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <form onSubmit={handleSubmit} className="relative px-4 py-10 sm:p-10 lg:p-14">
+          <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
             {selectedTour ? (
-              <div className="border border-gold/40 bg-gold/10 p-4 md:col-span-2">
-                <span className="block font-sans text-[0.68rem] font-semibold uppercase tracking-widest text-muted-foreground">
+              <div className="rounded-lg bg-gold/15 p-5 md:col-span-2">
+                <span className="block font-sans text-sm text-muted-foreground">
                   Selected tour
                 </span>
                 <span className="mt-1 block font-serif text-xl text-foreground">
@@ -142,6 +166,7 @@ export function ContactFormSection({ selectedTour }: { selectedTour?: string }) 
                 maxLength={80}
                 minLength={2}
                 name="name"
+                autoComplete="name"
                 placeholder={t.contactPage.form.namePlaceholder}
                 required
               />
@@ -159,6 +184,7 @@ export function ContactFormSection({ selectedTour }: { selectedTour?: string }) 
                 className={inputClass}
                 maxLength={120}
                 name="email"
+                autoComplete="email"
                 type="email"
                 placeholder="you@example.com"
                 required
@@ -177,6 +203,8 @@ export function ContactFormSection({ selectedTour }: { selectedTour?: string }) 
                 className={inputClass}
                 maxLength={40}
                 name="phone"
+                type="tel"
+                autoComplete="tel"
                 placeholder="+1 000 000 0000"
               />
               {errors.phone ? (
@@ -212,59 +240,35 @@ export function ContactFormSection({ selectedTour }: { selectedTour?: string }) 
             />
           </label>
 
-          <div className="mt-7">
-            <FieldLabel>{t.contactPage.form.journeyStyle}</FieldLabel>
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {t.contactPage.tripStyles.map((style) => (
-                <label
-                  key={style}
-                  className="flex items-center gap-3 border border-border bg-stone/60 px-4 py-3 font-sans text-sm text-foreground"
-                >
-                  <input
-                    name="journeyStyle"
-                    value={style}
-                    type="checkbox"
-                    className="size-4 accent-[var(--gold)]"
-                  />
-                  {style}
-                </label>
-              ))}
-            </div>
+          <div className="mt-10 grid gap-9">
+            <Choices
+              legend={t.contactPage.form.journeyStyle}
+              name="journeyStyle"
+              options={t.contactPage.tripStyles}
+              type="checkbox"
+            />
+            <Choices
+              legend={t.contactPage.form.travelers}
+              name="travelers"
+              options={t.contactPage.form.travelerOptions}
+              type="radio"
+            />
+            <Choices
+              legend={t.contactPage.form.tripLength}
+              name="tripLength"
+              options={t.contactPage.form.durationOptions}
+              type="radio"
+            />
           </div>
 
-          <div className="mt-7 grid gap-5 md:grid-cols-2">
-            <label>
-              <FieldLabel>{t.contactPage.form.travelers}</FieldLabel>
-              <select className={inputClass} name="travelers" defaultValue="">
-                <option value="" disabled>
-                  {t.contactPage.form.groupPlaceholder}
-                </option>
-                {t.contactPage.form.travelerOptions.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              <FieldLabel>{t.contactPage.form.tripLength}</FieldLabel>
-              <select className={inputClass} name="tripLength" defaultValue="">
-                <option value="" disabled>
-                  {t.contactPage.form.durationPlaceholder}
-                </option>
-                {t.contactPage.form.durationOptions.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          <label className="mt-7 block">
+          <label className="mt-10 block">
             <FieldLabel>{t.contactPage.form.message}</FieldLabel>
             <textarea
               aria-describedby={errors.message ? 'contact-message-error' : undefined}
               aria-invalid={Boolean(errors.message)}
-              className={inputClass}
+              className={`${inputClass} resize-y`}
               name="message"
-              rows={6}
+              rows={4}
               placeholder={t.contactPage.form.messagePlaceholder}
             />
             {errors.message ? (
@@ -289,63 +293,52 @@ export function ContactFormSection({ selectedTour }: { selectedTour?: string }) 
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="mt-8 inline-flex h-14 w-full items-center justify-center gap-3 bg-forest px-7 font-sans text-sm uppercase tracking-widest text-cream transition-colors hover:bg-coffee sm:w-auto"
+            className="group mt-10 inline-flex h-14 w-full items-center justify-center gap-3 rounded-sm bg-forest px-9 font-sans text-xs font-bold uppercase tracking-widest text-cream transition-colors duration-500 hover:bg-gold hover:text-coffee focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold disabled:opacity-60 sm:w-auto"
           >
             {status === 'loading' ? t.contactPage.form.sending : t.contactPage.form.submit}
-            <ArrowRight className="size-4" />
+            <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1.5" />
           </button>
         </form>
 
-        <aside className="space-y-6">
-          <div className="border border-border bg-forest p-7 text-cream">
-            <p className="font-sans text-xs uppercase tracking-luxe text-gold">
-              {t.contactPage.direct.eyebrow}
-            </p>
-            <h2 className="mt-4 font-serif text-3xl font-medium leading-tight">
-              {t.contactPage.direct.title}
-            </h2>
-            <p className="mt-4 font-sans text-sm font-light leading-relaxed text-cream/72">
-              {t.contactPage.direct.description}
-            </p>
-            <div className="mt-7 space-y-3">
-              {contactMethods.map((method) => (
+        <aside className="flex flex-col bg-forest px-4 py-12 text-cream sm:p-10 lg:p-12">
+          <h2 className="font-serif text-3xl font-medium leading-tight md:text-4xl">
+            {t.contactPage.direct.title}
+          </h2>
+          <p className="mt-4 font-sans text-base font-light leading-relaxed text-cream/80">
+            {t.contactPage.direct.description}
+          </p>
+          <ul className="mt-8 divide-y divide-cream/15 border-y border-cream/15">
+            {contactMethods.map((method) => (
+              <li key={method.label}>
                 <a
-                  key={method.label}
                   href={method.href}
                   target={method.href.startsWith('http') ? '_blank' : undefined}
-                  rel={
-                    method.href.startsWith('http')
-                      ? 'noopener noreferrer'
-                      : undefined
-                  }
-                  className="flex items-start gap-3 border border-cream/12 bg-cream/5 p-4 transition-colors hover:border-gold/60"
+                  rel={method.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className="group flex items-center gap-4 py-5 transition-colors duration-300 hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
                 >
-                  <method.icon className="mt-0.5 size-5 shrink-0 text-gold" />
-                  <span>
-                    <span className="block font-sans text-[0.66rem] uppercase tracking-widest text-cream/55">
+                  <method.icon className="size-6 shrink-0 text-gold" />
+                  <span className="min-w-0">
+                    <span className="block font-sans text-sm text-cream/70">
                       {t.contactPage.direct.methods[
                         method.label as keyof typeof t.contactPage.direct.methods
                       ] ?? method.label}
                     </span>
-                    <span className="mt-1 block font-sans text-sm text-cream">
+                    <span className="mt-0.5 block break-words font-sans text-lg leading-snug">
                       {method.value}
                     </span>
                   </span>
                 </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="border border-border bg-card p-7">
-            <Clock className="size-8 text-gold" />
-            <h3 className="mt-5 font-serif text-2xl font-medium text-foreground">
-              {t.contactPage.direct.responseTitle}
-            </h3>
-            <p className="mt-3 font-sans text-sm font-light leading-relaxed text-muted-foreground">
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 lg:mt-auto lg:pt-10">
+            <h3 className="font-serif text-2xl font-medium">{t.contactPage.direct.responseTitle}</h3>
+            <p className="mt-2 font-sans text-base font-light leading-relaxed text-cream/80">
               {t.contactPage.direct.responseText}
             </p>
           </div>
         </aside>
+        </div>
       </div>
     </section>
   )
