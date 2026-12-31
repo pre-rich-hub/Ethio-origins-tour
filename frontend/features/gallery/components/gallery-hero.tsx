@@ -1,99 +1,102 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Camera } from 'lucide-react'
-import { useLanguage } from '@/lib/i18n/language'
-import { cloudinaryImage, cloudinaryTransforms } from '@/lib/images/cloudinary'
-import { galleryImages } from '../data/gallery-images'
+import { ArrowDown, ArrowLeft } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { HomePhoto } from '@/components/shared/home-photo'
+
+const rails = [
+  {
+    motion: 'gallery-rail-up',
+    photos: [
+      { name: 'lalibela', alt: 'Church of St. George in Lalibela at sunset', position: '45% 50%' },
+      { name: 'timkat', alt: 'Timkat crowds at the bath of Fasilides in Gondar', position: '42% 50%' },
+      { name: 'blue-nile-falls', alt: 'Blue Nile Falls', position: '62% 50%' },
+      { name: 'gondar', alt: 'Fasilides Castle in Gondar', position: '48% 50%' },
+    ],
+  },
+  {
+    motion: 'gallery-rail-down',
+    photos: [
+      { name: 'omo-valley-portrait', alt: 'Painted faces in the Omo Valley', position: '50% 50%' },
+      { name: 'erta-ale', alt: 'Lava inside the Erta Ale volcano', position: '50% 50%' },
+      { name: 'simien', alt: 'Rock towers of the Simien Mountains', position: '40% 50%' },
+      { name: 'lake-assale', alt: 'Lake Assale at dusk', position: '32% 50%' },
+    ],
+  },
+]
+
+const rise = (delay: number) => ({ '--rise-delay': `${delay}ms` }) as CSSProperties
+
+function RailPhoto({ photo, eager }: { photo: (typeof rails)[number]['photos'][number]; eager: boolean }) {
+  const shared = {
+    fill: true,
+    sizes: '(max-width: 1024px) 80vw, 45vw',
+    loading: eager ? ('eager' as const) : ('lazy' as const),
+    className: 'object-cover',
+    style: { objectPosition: photo.position },
+  }
+
+  return photo.name === 'omo-valley-portrait' ? (
+    <Image src="/images/home/omo-valley-portrait.webp" alt={photo.alt} {...shared} sizes="(max-width: 1024px) 45vw, 25vw" />
+  ) : (
+    <HomePhoto name={photo.name} alt={photo.alt} {...shared} />
+  )
+}
 
 export function GalleryHero() {
-  const { t } = useLanguage()
-  const featuredImages = [galleryImages[0], galleryImages[5], galleryImages[3]]
-
   return (
-    <section className="relative isolate overflow-hidden bg-coffee pt-28 text-cream md:pt-36">
-      <Image
-        src={cloudinaryImage(
-          'https://res.cloudinary.com/divimnzxa/image/upload/v1782247186/Bet_Giyorgis_Rock-Hewn_Church_at_Lalibela___qffnvp.jpg',
-          cloudinaryTransforms.hero,
-        )}
-        alt="Rock-hewn church of Lalibela in warm light"
-        fill
-        priority
-        sizes="100vw"
-        className="absolute inset-0 z-0 size-full object-cover"
-      />
-      <div className="absolute inset-0 z-0 bg-[linear-gradient(90deg,rgba(12,18,15,0.96)_0%,rgba(24,55,43,0.82)_42%,rgba(0,0,0,0.28)_100%)]" />
+    <section className="relative isolate overflow-hidden bg-coffee text-cream lg:h-[100svh] lg:min-h-[640px]">
+      {/* Keeps the menu readable where it runs over the photos. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-44 bg-gradient-to-b from-coffee via-coffee/70 to-transparent lg:block" />
+      <div className="mx-auto grid h-full max-w-[1600px] lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+        <div className="flex flex-col px-4 pb-12 pt-32 sm:px-6 md:pt-40 lg:justify-center lg:pb-10 lg:pl-16 lg:pr-0">
+          <Link
+            href="/"
+            className="hero-rise inline-flex w-fit items-center gap-2 font-sans text-sm text-cream/75 transition-colors hover:text-gold"
+          >
+            <ArrowLeft className="size-4" />
+            Back Home
+          </Link>
+          <h1
+            style={rise(120)}
+            className="hero-rise mt-8 text-balance font-serif text-5xl font-medium leading-[1.02] text-cream sm:text-6xl xl:text-7xl"
+          >
+            Discover Ethiopia Through Our Gallery
+          </h1>
+          <p
+            style={rise(260)}
+            className="hero-rise mt-7 max-w-xl text-pretty font-sans text-base font-light leading-relaxed text-cream/84 md:text-lg"
+          >
+            A cinematic collection of landscapes, traditions, wildlife, architecture, and human
+            connections photographed across Ethiopia&apos;s most extraordinary regions.
+          </p>
+          <div style={rise(400)} className="hero-rise mt-9">
+            <a
+              href="#collection"
+              className="group inline-flex h-14 items-center justify-center gap-3 rounded-sm bg-gold px-7 font-sans text-xs font-bold uppercase tracking-widest text-coffee transition-colors duration-500 hover:bg-cream"
+            >
+              Explore Frames
+              <ArrowDown className="size-4 transition-transform duration-500 group-hover:translate-y-1" />
+            </a>
+          </div>
+        </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-14 sm:px-6 md:px-8 md:pb-20">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 font-sans text-[0.68rem] uppercase tracking-[0.16em] text-cream/75 transition-colors hover:text-gold sm:text-xs sm:tracking-widest"
-        >
-          <ArrowLeft className="size-4" />
-          Back Home
-        </Link>
-
-        <div className="grid min-h-[calc(100vh-12rem)] gap-10 py-14 lg:grid-cols-[0.92fr_1.08fr] lg:items-end lg:py-20">
-          <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-3 font-sans text-xs uppercase tracking-luxe text-gold md:text-sm">
-              <Camera className="size-4" />
-              A Visual Diary
-            </p>
-            <h1 className="mt-5 text-balance font-serif text-6xl font-medium leading-[0.88] text-cream sm:text-7xl md:text-8xl">
-              Discover Ethiopia Through Our Gallery
-            </h1>
-            <p className="mt-7 max-w-2xl text-pretty font-sans text-base font-light leading-relaxed text-cream/84 md:text-lg">
-              A cinematic collection of landscapes, traditions, wildlife,
-              architecture, and human connections photographed across
-              Ethiopia&apos;s most extraordinary regions.
-            </p>
-
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="#collection"
-                className="inline-flex items-center justify-center gap-3 bg-gold px-7 py-4 font-sans text-[0.7rem] font-bold uppercase tracking-[0.18em] text-forest transition-colors hover:bg-cream"
-              >
-                Explore Frames
-                <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center border border-cream/30 px-7 py-4 font-sans text-[0.7rem] font-bold uppercase tracking-[0.18em] text-cream transition-colors hover:border-gold hover:text-gold"
-              >
-                {t.finalCta.primary}
-              </Link>
+        <div className="relative grid h-[62vh] grid-cols-2 gap-3 overflow-hidden px-4 [mask-image:linear-gradient(transparent,black_10%,black_90%,transparent)] sm:gap-4 sm:px-6 lg:h-full lg:pr-8 lg:[mask-image:none]">
+          {rails.map((rail, railIndex) => (
+            <div key={rail.motion} className="relative overflow-hidden">
+              <div className={`absolute inset-x-0 top-0 ${rail.motion}`}>
+                {[...rail.photos, ...rail.photos].map((photo, index) => (
+                  <div
+                    key={`${photo.name}-${index}`}
+                    aria-hidden={index >= rail.photos.length || undefined}
+                    className="relative mb-3 aspect-[3/4] overflow-hidden rounded-2xl sm:mb-4"
+                  >
+                    <RailPhoto photo={photo} eager={railIndex + index < 2} />
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-3 lg:gap-4">
-            {featuredImages.map((image, index) => (
-              <figure
-                key={image.src}
-                className={`group relative min-h-[280px] overflow-hidden border border-cream/16 bg-black shadow-2xl shadow-black/35 sm:min-h-[360px] ${
-                  index === 1 ? 'lg:-translate-y-10' : 'lg:translate-y-5'
-                }`}
-              >
-                <Image
-                  src={cloudinaryImage(image.src, cloudinaryTransforms.card)}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 18vw"
-                  className="absolute inset-0 size-full object-cover transition-transform duration-[1.4s] group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/10 to-transparent" />
-                <figcaption className="absolute inset-x-0 bottom-0 p-5">
-                  <p className="font-sans text-[0.58rem] font-bold uppercase tracking-[0.22em] text-gold">
-                    {image.place}
-                  </p>
-                  <h3 className="mt-2 font-serif text-2xl font-medium leading-none text-cream">
-                    {image.title}
-                  </h3>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>
