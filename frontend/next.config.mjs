@@ -59,6 +59,14 @@ getValidatedSiteUrl()
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  // Set by scripts/cpanel-deploy.sh: keeps the build inside shared-hosting limits.
+  ...(process.env.LOW_MEMORY_BUILD === "1" && {
+    experimental: {
+      cpus: 1,
+      webpackBuildWorker: false,
+      webpackMemoryOptimizations: true,
+    },
+  }),
   poweredByHeader: false,
   images: {
     remotePatterns: [
